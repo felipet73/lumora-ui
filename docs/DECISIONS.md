@@ -33,8 +33,16 @@ Consecuencias: `@lumora/ui-react` depende de `@radix-ui/react-tooltip`; estilos 
 
 ## 2026-02-16
 Decision: Module boundaries con tagging Nx (`scope:*`, `type:*`) y regla `@nx/enforce-module-boundaries`.
-Motivo: Evitar deuda arquitectónica y acoplamientos entre apps/libs durante crecimiento del monorepo.
+Motivo: Evitar deuda arquitectonica y acoplamientos entre apps/libs durante crecimiento del monorepo.
 Consecuencias:
 - Apps (`scope:app`, `type:app`) solo pueden depender de libs (`type:lib`).
 - `scope:ui-react` solo puede depender de `scope:tokens` y `scope:styles`.
 - `scope:ui-syncfusion` solo puede depender de `scope:ui-react`, `scope:tokens`, `scope:styles`.
+
+## 2026-02-16
+Decision: Syncfusion adapters strategy (wrappers + scoped overrides).
+Motivo: Garantizar integracion consistente por tema y evitar uso crudo de Syncfusion en apps.
+Consecuencias:
+- Las apps consumen solo wrappers `Lumora*` de `@lumora/ui-syncfusion`.
+- Overrides visuales van en `syncfusion-overrides.css` bajo scope `.lu-syncfusion`.
+- Overrides usan exclusivamente tokens (`var(--*)`) para preservar coherencia entre temas.

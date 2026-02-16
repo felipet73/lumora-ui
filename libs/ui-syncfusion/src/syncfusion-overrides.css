@@ -1,0 +1,83 @@
+.lu-syncfusion {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.lu-syncfusion .e-control {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.lu-syncfusion table,
+.lu-syncfusion ul,
+.lu-syncfusion li,
+.lu-syncfusion th,
+.lu-syncfusion td {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.lu-syncfusion tr:hover,
+.lu-syncfusion .e-appointment:hover,
+.lu-syncfusion .e-row:hover {
+  background: color-mix(in oklab, var(--surface) 80%, var(--accent) 20%);
+}
+
+.lu-syncfusion .e-selection,
+.lu-syncfusion .e-active,
+.lu-syncfusion [aria-selected="true"] {
+  background: color-mix(in oklab, var(--surface) 68%, var(--accent) 32%);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.lu-syncfusion :focus-visible,
+.lu-syncfusion .e-focused {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.lu-syncfusion-header {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.lu-syncfusion-body {
+  padding: 12px;
+}
+
+.lu-syncfusion .e-grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lu-syncfusion .e-grid th,
+.lu-syncfusion .e-grid td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+}
+
+.lu-syncfusion .e-schedule {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.lu-syncfusion .e-appointment {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--surface);
+}

@@ -1,26 +1,27 @@
 {
-  "name": "@lumora/storybook",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint \"src/**/*.{ts,tsx}\"",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "echo test:@lumora/storybook"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.3",
-    "vite": "^5.4.19"
-  },
-  "dependencies": {
-    "@lumora/styles": "workspace:*",
-    "@lumora/tokens": "workspace:*",
-    "@lumora/ui-react": "workspace:*",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  }
+    "name":  "@lumora/storybook",
+    "version":  "0.0.0",
+    "private":  true,
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "vite build",
+                    "lint":  "eslint \"src/**/*.{ts,tsx}\"",
+                    "typecheck":  "tsc -p tsconfig.json --noEmit",
+                    "test":  "echo test:@lumora/storybook"
+                },
+    "devDependencies":  {
+                            "@types/react":  "^18.3.12",
+                            "@types/react-dom":  "^18.3.1",
+                            "@vitejs/plugin-react":  "^4.3.3",
+                            "vite":  "^5.4.19"
+                        },
+    "dependencies":  {
+                         "@lumora/styles":  "workspace:*",
+                         "@lumora/tokens":  "workspace:*",
+                         "@lumora/ui-react":  "workspace:*",
+                         "react":  "^18.3.1",
+                         "react-dom":  "^18.3.1",
+                         "@lumora/ui-syncfusion":  "workspace:*"
+                     }
 }

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@lumora/tokens/themes.css';
 import '@lumora/styles/base.css';
 import '@lumora/ui-react/styles.css';
+import '@lumora/ui-syncfusion/syncfusion-overrides.css';
 import { type ThemeName } from '@lumora/ui-react';
 import { setTheme, THEMES } from '@lumora/tokens';
 import { AllStories } from './stories/AllStories';

@@ -11,10 +11,12 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./syncfusion-overrides.css": "./src/syncfusion-overrides.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "src/syncfusion-overrides.css"
   ],
   "scripts": {
     "dev": "echo dev:@lumora/ui-syncfusion",
@@ -22,5 +24,18 @@
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "echo test:@lumora/ui-syncfusion"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19.0.0",
+    "react-dom": "^18.3.1 || ^19.0.0"
+  },
+  "dependencies": {
+    "@lumora/styles": "workspace:*",
+    "@lumora/tokens": "workspace:*",
+    "@lumora/ui-react": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1"
   }
 }
