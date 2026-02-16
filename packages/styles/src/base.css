@@ -4,11 +4,16 @@
 }
 
 .lu-card {
-  background: var(--surface);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: var(--radius-default);
+  border-radius: 12px;
   box-shadow: var(--shadow);
+}
+
+.lu-card:hover {
+  box-shadow: 0 0 12px var(--glow-strong);
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
 }
 
 .lu-panel {
@@ -30,7 +35,7 @@
 }
 
 .lu-button-base:hover {
-  border-color: var(--accent);
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
   box-shadow: 0 0 12px var(--glow-strong);
 }
 
@@ -75,7 +80,7 @@
 }
 
 .lu-input-base:hover {
-  border-color: var(--accent);
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
 }
 
 .lu-input-base:focus-visible {

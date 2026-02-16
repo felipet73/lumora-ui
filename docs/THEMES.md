@@ -2,7 +2,7 @@
 
 ## Temas v1
 - `white`
-- `dark`
+- `dark` (neutro con glow blanco)
 - `dark-blue`
 - `dark-green`
 
@@ -10,6 +10,7 @@
 Los temas viven en `packages/tokens/src/themes.css`.
 
 ```css
+:root { color-scheme: dark; }
 :root[data-theme="dark"] { ... }
 :root[data-theme="white"] { ... }
 :root[data-theme="dark-blue"] { ... }
@@ -26,3 +27,4 @@ setTheme('dark-blue');
 ## Regla de consumo
 - Componentes y estilos base consumen solo `var(--token)`.
 - Cambios visuales entre temas se logran cambiando `data-theme` en `:root`.
+- `dark` es el fallback runtime por defecto.

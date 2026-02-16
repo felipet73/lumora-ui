@@ -9,8 +9,8 @@ export function isThemeName(value: string): value is ThemeName {
 }
 
 export function getTheme(root: HTMLElement = document.documentElement): ThemeName {
-  const value = root.getAttribute(THEME_ATTRIBUTE) ?? 'white';
-  return isThemeName(value) ? value : 'white';
+  const value = root.getAttribute(THEME_ATTRIBUTE) ?? 'dark';
+  return isThemeName(value) ? value : 'dark';
 }
 
 export function setTheme(theme: ThemeName, root: HTMLElement = document.documentElement): void {

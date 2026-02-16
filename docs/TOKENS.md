@@ -42,3 +42,24 @@
   border-color: var(--accent-strong);
 }
 ```
+
+## Patron base de componentes
+```css
+.lu-card {
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  border-radius: 12px;
+}
+
+.lu-card:hover {
+  box-shadow: 0 0 12px var(--glow-strong);
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
+}
+
+.lu-focus:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+```
