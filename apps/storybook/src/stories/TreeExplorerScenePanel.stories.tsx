@@ -5,7 +5,7 @@ import { makeTreeDataset } from './treeExplorerData';
 export function TreeExplorerScenePanelStory() {
   const dataset = useMemo(() => makeTreeDataset(1200), []);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [expandedIds, setExpandedIds] = useState<string[]>(dataset.expandedIds.slice(0, 380));
+  const [expandedIds, setExpandedIds] = useState<string[]>(dataset.expandedIds);
   const [scene, setScene] = useState('Scenes');
 
   return (

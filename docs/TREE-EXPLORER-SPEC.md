@@ -31,8 +31,10 @@ Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects"
 - `expanded`: `Set<string>` por ID.
 - `selected`: `Set<string>` por ID.
 - Anchor de seleccion para rangos Shift.
+- Estado inicial recomendado: colapsado, expandiendo solo escenas raiz para evitar costo inicial alto.
 - Operaciones soportadas:
   - Click: seleccion unica.
+  - Click en chevron: toggle expand/collapse sin alterar seleccion.
   - Ctrl/Cmd + click: toggle por fila.
   - Shift + click: seleccion de rango visible.
   - Doble click: expand/collapse + `onActivate`.

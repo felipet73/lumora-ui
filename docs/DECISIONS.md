@@ -60,3 +60,10 @@ Motivo: Evitar errores por `dist` desactualizado (por ejemplo exports nuevos no 
 Consecuencias:
 - Storybook consume codigo fuente de libs para feedback inmediato en UI.
 - Los subpaths CSS (`@lumora/ui-react/styles.css`, `@lumora/ui-syncfusion/syncfusion-overrides.css`) se mantienen via `exports`.
+
+## 2026-02-16
+Decision: TreeExplorer inicia colapsado (solo roots minimos expandidos en stories de stress).
+Motivo: Evitar costo inicial de render y percepcion de freeze en datasets grandes.
+Consecuencias:
+- El usuario expande nodos bajo demanda.
+- Las demos de 50k priorizan interaccion fluida desde el primer frame.

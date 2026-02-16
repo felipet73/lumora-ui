@@ -36,9 +36,6 @@ export function makeTreeDataset(totalNodes: number): TreeDataset {
     } else {
       childrenById[parentId] ??= [];
       childrenById[parentId].push(id);
-      if (!expandedIds.includes(parentId)) {
-        expandedIds.push(parentId);
-      }
     }
 
     // Keep adding branching nodes so the tree remains navigable with depth variation.
@@ -52,6 +49,6 @@ export function makeTreeDataset(totalNodes: number): TreeDataset {
     nodesById,
     childrenById,
     rootIds,
-    expandedIds
+    expandedIds: rootIds.slice(0, Math.min(4, rootIds.length))
   };
 }

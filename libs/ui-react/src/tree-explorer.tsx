@@ -63,6 +63,7 @@ type TreeRowProps = {
   rightSlot?: ReactNode;
   onClick: (event: MouseEvent, id: string) => void;
   onDoubleClick: (id: string, hasChildren: boolean) => void;
+  onToggle: (id: string, hasChildren: boolean) => void;
   registerRowRef: (id: string, element: HTMLButtonElement | null) => void;
 };
 
@@ -81,6 +82,7 @@ const TreeRow = memo(function TreeRow({
   rightSlot,
   onClick,
   onDoubleClick,
+  onToggle,
   registerRowRef
 }: TreeRowProps) {
   return (
@@ -96,7 +98,15 @@ const TreeRow = memo(function TreeRow({
       onDoubleClick={() => onDoubleClick(id, hasChildren)}
       data-id={id}
     >
-      <span className="lu-tree-row-toggle" aria-hidden="true">
+      <span
+        className="lu-tree-row-toggle"
+        aria-hidden="true"
+        data-role="toggle"
+        onClick={(event) => {
+          event.stopPropagation();
+          onToggle(id, hasChildren);
+        }}
+      >
         {hasChildren ? (expanded || queryActive ? 'v' : '>') : ''}
       </span>
       <span className="lu-tree-row-icon" aria-hidden="true">
@@ -319,6 +329,10 @@ export function TreeExplorer({
 
   const handleRowClick = useCallback(
     (event: MouseEvent, id: string) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('[data-role="toggle"]')) {
+        return;
+      }
       if (event.shiftKey) {
         selectRange(id);
         return;
@@ -346,6 +360,16 @@ export function TreeExplorer({
       onActivate?.(id);
     },
     [onActivate, toggleExpand]
+  );
+
+  const handleRowToggle = useCallback(
+    (id: string, hasChildren: boolean) => {
+      if (!hasChildren) {
+        return;
+      }
+      toggleExpand(id);
+    },
+    [toggleExpand]
   );
 
   const registerRowRef = useCallback((id: string, element: HTMLButtonElement | null) => {
@@ -526,6 +550,7 @@ export function TreeExplorer({
                 rightSlot={renderRightSlot?.(node)}
                 onClick={handleRowClick}
                 onDoubleClick={handleRowDoubleClick}
+                onToggle={handleRowToggle}
                 registerRowRef={registerRowRef}
               />
             );
