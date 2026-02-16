@@ -6,6 +6,7 @@ node_modules/
 coverage/
 dist/
 .tmp/
+.nx/
 
 # OS/Editor
 .DS_Store

@@ -1,0 +1,36 @@
+{
+  "name": "styles",
+  "projectType": "library",
+  "root": "libs/styles",
+  "sourceRoot": "libs/styles/src",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/styles",
+        "command": "corepack pnpm run build"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/styles",
+        "command": "corepack pnpm run lint"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/styles",
+        "command": "corepack pnpm run typecheck"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/styles",
+        "command": "corepack pnpm run test"
+      }
+    }
+  }
+}

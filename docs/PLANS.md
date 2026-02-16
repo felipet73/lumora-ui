@@ -17,16 +17,24 @@
 - [x] Preparar paquetes publicables con build placeholder (`tsup`)
 - [x] Preparar apps placeholder (`storybook`, `playground-next`)
 - [x] Registrar changeset minimo para baseline de tooling
-- [ ] Integrar Storybook real
+- [x] Integrar Storybook real
 - [ ] Integrar Next real
 
 ## Migracion a Nx
 - [x] Crear punto de rollback pre-migracion (`pre-nx-migration`)
 - [x] Capturar baseline funcional en `docs/MIGRATION-NX.md`
 - [x] Validar estado actual (`install`, `build`, `typecheck`, `lint`)
-- [ ] Introducir configuracion Nx sin cambiar output visual
-- [ ] Mapear targets Nx equivalentes a scripts actuales
-- [ ] Revalidar baseline visual/funcional post-migracion
+- [x] Introducir configuracion Nx sin cambiar output visual
+- [x] Mapear targets Nx equivalentes a scripts actuales
+- [x] Revalidar baseline visual/funcional post-migracion
+
+## M2 - Nx libs/apps alignment
+- [x] Mover `packages/*` a `libs/*`
+- [x] Mantener `apps/storybook` y `apps/playground-next`
+- [x] Crear/ajustar `project.json` por app/lib con targets `build/lint/typecheck/test`
+- [x] Ajustar imports/paths para compilar
+- [x] Mantener README por libreria
+- [x] Crear changeset de refactor de estructura
 
 ## Registro de iteraciones
 ### Iteracion 0
@@ -46,13 +54,13 @@ Alcance:
 Entregables:
 - Tooling baseline (pnpm, turbo, TypeScript, ESLint, Prettier)
 - Paquetes y apps en modo placeholder ejecutable
-- Cambioset inicial de baseline
+- Changeset inicial de baseline
 
 ### Migracion a Nx
 Alcance:
-- Preparacion de migracion sin cambios en UI ni estilos.
+- Preparacion y ejecucion de migracion a Nx sin cambios visuales.
 
 Entregables:
-- Documento de baseline + riesgos + rollback.
-- Punto seguro pre-migracion.
-- Checklist de ejecucion para migracion controlada.
+- Estructura `apps/` y `libs/` con proyectos Nx.
+- Targets Nx equivalentes para build/lint/typecheck/test.
+- Validacion end-to-end del baseline visual y tecnico.
