@@ -1,20 +1,26 @@
-﻿# COMPONENT STANDARDS (v1)
+# COMPONENT STANDARDS (v1)
 
-## Layout & densidad
-- Alturas: sm 36px / md 40px / lg 44px
-- Radius: 12px (default), 10px (compact)
-- Border: 1px var(--border)
-- Focus: outline 2px var(--focus) con offset 2px
+## Layout y densidad
+- Alturas: sm 36px / md 40px / lg 44px.
+- Radius: 12px default, 10px compact.
+- Border: `1px solid var(--border)`.
+- Focus: `outline 2px solid var(--focus)` con offset 2px.
 
-## Estados
-- Hover: aumenta glow + borde hacia accent
-- Active: leve “press” (transform translateY(1px)) opcional
-- Disabled: baja opacidad y deshabilita interacciones
+## Tokens obligatorios
+- No usar colores hardcodeados en componentes.
+- Componentes React deben depender de `@lumora/tokens` + `@lumora/styles`.
+- Cualquier estado visual (hover/active/disabled/focus) usa `var(--token)`.
 
-## Shadows / Glow
-- Base: var(--shadow)
-- Hover: 0 0 12px var(--glow-strong)
+## Comportamiento base por componente
+- `Button/IconButton`: variantes neutral/accent + tamaños sm/md/lg.
+- `Input/SearchInput`: estados hover/focus tokenizados.
+- `Tabs`: trigger accesible con `aria-selected` y panel asociado.
+- `Panel/SidebarShell`: layout reusable para dock/explorer.
+- `ListRow`: base interactiva para explorers.
+- `Tooltip`: primitivo accesible mediante Radix.
+- `ThemeProvider`: solo aplica `data-theme` en `documentElement`.
 
 ## Accesibilidad
-- focus-visible obligatorio
-- navegación teclado en componentes interactivos
+- `focus-visible` obligatorio.
+- Roles ARIA en Tabs.
+- `IconButton` requiere label accesible.

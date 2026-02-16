@@ -11,10 +11,12 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./styles.css": "./src/ui-react.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "src/ui-react.css"
   ],
   "scripts": {
     "dev": "echo dev:@lumora/ui-react",
@@ -22,5 +24,19 @@
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "echo test:@lumora/ui-react"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1 || ^19.0.0",
+    "react-dom": "^18.3.1 || ^19.0.0"
+  },
+  "dependencies": {
+    "@lumora/tokens": "workspace:*",
+    "@radix-ui/react-tooltip": "^1.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

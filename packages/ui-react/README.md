@@ -1,12 +1,39 @@
 # @lumora/ui-react
 
-## Purpose
-Contiene componentes React propios del sistema de diseno Lumora.
+## Proposito
+Componentes React base de Lumora alineados a tokens y estilos compartidos.
 
-## API
-- `src/index.ts` (placeholder inicial).
+## Instalacion
+```bash
+pnpm add @lumora/ui-react @lumora/tokens @lumora/styles
+```
 
-## Examples
+## Estilos requeridos
 ```tsx
-import { } from '@lumora/ui-react';
+import '@lumora/tokens/themes.css';
+import '@lumora/styles/base.css';
+import '@lumora/ui-react/styles.css';
+```
+
+## API v1
+- `ThemeProvider`
+- `Button`, `IconButton`
+- `Input`, `SearchInput`
+- `Tabs`
+- `Panel`, `SidebarShell`
+- `ListRow`
+- `Tooltip`
+
+## Ejemplo
+```tsx
+import { ThemeProvider, Button, SearchInput } from '@lumora/ui-react';
+
+export function Demo() {
+  return (
+    <ThemeProvider theme="dark">
+      <Button variant="accent">Guardar</Button>
+      <SearchInput placeholder="Buscar" />
+    </ThemeProvider>
+  );
+}
 ```

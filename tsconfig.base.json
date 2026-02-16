@@ -14,6 +14,12 @@
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "baseUrl": "."
+    "baseUrl": ".",
+    "paths": {
+      "@lumora/tokens": ["packages/tokens/src/index.ts"],
+      "@lumora/styles": ["packages/styles/src/index.ts"],
+      "@lumora/ui-react": ["packages/ui-react/src/index.ts"],
+      "@lumora/ui-syncfusion": ["packages/ui-syncfusion/src/index.ts"]
+    }
   }
 }

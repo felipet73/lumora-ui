@@ -1,0 +1,171 @@
+.lu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.lu-btn-sm { min-height: var(--control-sm); }
+.lu-btn-md { min-height: var(--control-md); }
+.lu-btn-lg { min-height: var(--control-lg); }
+
+.lu-icon-button {
+  width: var(--control-md);
+  min-height: var(--control-md);
+  padding: 0;
+}
+
+.lu-input-shell {
+  display: grid;
+  gap: 6px;
+}
+
+.lu-input-label {
+  color: var(--text2);
+  font-size: 0.9rem;
+}
+
+.lu-search {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  padding-inline: 10px;
+}
+
+.lu-search:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.lu-search-icon {
+  color: var(--muted);
+  user-select: none;
+}
+
+.lu-search-input {
+  border: none;
+  background: transparent;
+  min-height: var(--control-md);
+  color: var(--text);
+}
+
+.lu-search-input:focus {
+  outline: none;
+}
+
+.lu-tabs {
+  display: grid;
+  gap: 10px;
+}
+
+.lu-tabs-list {
+  display: inline-flex;
+  gap: 8px;
+  background: color-mix(in oklab, var(--surface2) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  padding: 6px;
+}
+
+.lu-tab-trigger {
+  min-height: var(--control-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text2);
+  border-radius: var(--radius-compact);
+  padding-inline: 12px;
+  cursor: pointer;
+}
+
+.lu-tab-trigger[aria-selected="true"] {
+  color: var(--text);
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.lu-tab-panel {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  border-radius: var(--radius-default);
+  padding: 14px;
+}
+
+.lu-panel {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+  border-radius: var(--radius-default);
+  box-shadow: var(--shadow);
+}
+
+.lu-panel-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+}
+
+.lu-panel-body {
+  padding: 14px;
+}
+
+.lu-sidebar-shell {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  min-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.lu-sidebar {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent);
+  border-right: 1px solid var(--border);
+  padding: 10px;
+}
+
+.lu-sidebar-content {
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  padding: 14px;
+}
+
+.lu-list-row {
+  width: 100%;
+  min-height: var(--control-md);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+  color: var(--text);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.lu-list-row:hover {
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-tooltip-content {
+  max-width: 220px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface2) 94%, transparent);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.lu-tooltip-arrow {
+  fill: color-mix(in oklab, var(--surface2) 94%, transparent);
+}

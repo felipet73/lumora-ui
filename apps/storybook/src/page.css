@@ -1,79 +1,57 @@
-:root {
-  color-scheme: light dark;
-}
-
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: "Segoe UI", "Inter", sans-serif;
   background: var(--bg);
   color: var(--text);
+  font-family: "Segoe UI", "Inter", sans-serif;
 }
 
-.foundation-shell {
-  max-width: 1100px;
+.story-shell {
+  max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
   display: grid;
   gap: 20px;
 }
 
-.foundation-header {
-  padding: 20px;
+.story-header {
+  padding: 16px;
   display: flex;
   justify-content: space-between;
+  gap: 14px;
   align-items: center;
-  gap: 20px;
 }
 
-.foundation-header h1 {
+.story-header h1 { margin: 0; }
+
+.story-theme-picker {
+  display: grid;
+  gap: 6px;
+  color: var(--text2);
+}
+
+.story-subtitle {
+  margin: 8px 0 0;
+  color: var(--text2);
+}
+
+.story-theme-card {
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.story-theme-header h2 {
   margin: 0;
+  text-transform: capitalize;
 }
 
-.foundation-actions {
-  display: flex;
-  align-items: center;
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.story-stack {
+  display: grid;
   gap: 10px;
-}
-
-.foundation-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
-}
-
-.foundation-card {
-  padding: 20px;
-}
-
-.foundation-card h2 {
-  margin: 0 0 16px;
-}
-
-.token-list {
-  display: grid;
-  gap: 8px;
-}
-
-.token-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 1px solid var(--border);
-  background: var(--surface2);
-  border-radius: var(--radius-compact);
-  padding: 10px 12px;
-}
-
-.token-chip {
-  width: 64px;
-  height: 20px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-
-.foundation-stack {
-  display: grid;
-  gap: 12px;
 }

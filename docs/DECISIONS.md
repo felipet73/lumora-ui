@@ -25,3 +25,8 @@ Consecuencias: Cada cambio publicable debe incluir archivo en `.changeset/`; la 
 Decision: Bundling por paquete con `tsup` y estrategia de exports dual (ESM+CJS+types).
 Motivo: Entregables publicables desde el inicio con consumo amplio (toolchains ESM y CJS).
 Consecuencias: Cada paquete publica `dist/index.js`, `dist/index.cjs` y `dist/index.d.ts` mediante `exports` en `package.json`.
+
+## 2026-02-16
+Decision: Tooltip en `@lumora/ui-react` implementado con primitives de Radix.
+Motivo: Accesibilidad y comportamiento de overlay consistente sin reimplementar primitives complejas.
+Consecuencias: `@lumora/ui-react` depende de `@radix-ui/react-tooltip`; estilos visuales permanecen tokenizados en CSS propio.
