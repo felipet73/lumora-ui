@@ -15,3 +15,8 @@ Consecuencias: Todo componente debe consumir var(--token); no hardcode.
 Decisión: Monorepo con pnpm workspaces + Turborepo como task runner.
 Motivo: Orquestación simple de scripts cross-package y escalabilidad para apps/packages.
 Consecuencias: Los scripts raíz delegan en `turbo run`; cada workspace define scripts estándar (`dev`, `build`, `lint`, `typecheck`, `test`).
+
+## 2026-02-16
+Decisión: Versionado y publicación con Changesets (`@changesets/cli`).
+Motivo: Control explícito de versiones por paquete, changelogs y releases reproducibles en monorepo.
+Consecuencias: Cada cambio publicable debe incluir archivo en `.changeset/`; la publicación se hace vía `pnpm release`.
