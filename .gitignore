@@ -1,0 +1,19 @@
+﻿# Node
+node_modules/
+.pnpm-store/
+
+# Build
+coverage/
+dist/
+.tmp/
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env
+.env
+.env.*
+!.env.example

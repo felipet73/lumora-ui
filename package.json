@@ -1,0 +1,14 @@
+﻿{
+  "name": "lumora-ui",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "description": "LumoraNET UI monorepo scaffold",
+  "scripts": {
+    "plan:show": "powershell -NoProfile -Command Get-Content docs/PLANS.md",
+    "decisions:show": "powershell -NoProfile -Command Get-Content docs/DECISIONS.md",
+    "lint": "echo \"TODO: configure lint\"",
+    "test": "echo \"TODO: configure tests\"",
+    "typecheck": "echo \"TODO: configure typecheck\""
+  }
+}
