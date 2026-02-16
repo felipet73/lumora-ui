@@ -24,6 +24,10 @@ import '@lumora/ui-react/styles.css';
 - `ListRow`
 - `Tooltip`
 
+## Dependencias permitidas (Nx boundaries)
+- Puede depender de: `@lumora/tokens`, `@lumora/styles`.
+- No puede depender de apps.
+
 ## Ejemplo
 ```tsx
 import { ThemeProvider, Button, SearchInput } from '@lumora/ui-react';

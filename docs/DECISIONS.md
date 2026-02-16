@@ -30,3 +30,11 @@ Consecuencias: Cada paquete publica `dist/index.js`, `dist/index.cjs` y `dist/in
 Decision: Tooltip en `@lumora/ui-react` implementado con primitives de Radix.
 Motivo: Accesibilidad y comportamiento de overlay consistente sin reimplementar primitives complejas.
 Consecuencias: `@lumora/ui-react` depende de `@radix-ui/react-tooltip`; estilos visuales permanecen tokenizados en CSS propio.
+
+## 2026-02-16
+Decision: Module boundaries con tagging Nx (`scope:*`, `type:*`) y regla `@nx/enforce-module-boundaries`.
+Motivo: Evitar deuda arquitectónica y acoplamientos entre apps/libs durante crecimiento del monorepo.
+Consecuencias:
+- Apps (`scope:app`, `type:app`) solo pueden depender de libs (`type:lib`).
+- `scope:ui-react` solo puede depender de `scope:tokens` y `scope:styles`.
+- `scope:ui-syncfusion` solo puede depender de `scope:ui-react`, `scope:tokens`, `scope:styles`.

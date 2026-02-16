@@ -12,6 +12,10 @@ Define clases base de UI reutilizables consumiendo solo `var(--token)`.
 - `.lu-tag`
 - `.lu-panel`
 
+## Dependencias permitidas (Nx boundaries)
+- Puede depender de: `@lumora/tokens`.
+- No puede depender de apps ni de otras libs de UI.
+
 ## Ejemplo
 ```tsx
 import '@lumora/tokens/themes.css';

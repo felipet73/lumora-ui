@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import nxPlugin from '@nx/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
 import prettier from 'eslint-config-prettier';
@@ -28,10 +29,40 @@ export default [
       }
     },
     plugins: {
-      '@typescript-eslint': tsPlugin
+      '@typescript-eslint': tsPlugin,
+      '@nx': nxPlugin
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          enforceBuildableLibDependency: true,
+          allow: [],
+          depConstraints: [
+            {
+              sourceTag: 'type:app',
+              onlyDependOnLibsWithTags: ['type:lib']
+            },
+            {
+              sourceTag: 'scope:ui-react',
+              onlyDependOnLibsWithTags: ['scope:tokens', 'scope:styles']
+            },
+            {
+              sourceTag: 'scope:ui-syncfusion',
+              onlyDependOnLibsWithTags: ['scope:ui-react', 'scope:tokens', 'scope:styles']
+            },
+            {
+              sourceTag: 'scope:tokens',
+              onlyDependOnLibsWithTags: []
+            },
+            {
+              sourceTag: 'scope:styles',
+              onlyDependOnLibsWithTags: ['scope:tokens']
+            }
+          ]
+        }
+      ],
       'no-undef': 'off',
       'no-console': 'off'
     }

@@ -7,6 +7,9 @@ Define los tokens semanticos y temas v1 para LumoraNET UI.
 - `themes.css` con temas: `white`, `dark`, `dark-blue`, `dark-green`.
 - Helpers runtime: `setTheme`, `getTheme`, `cycleTheme`, `THEMES`.
 
+## Dependencias permitidas (Nx boundaries)
+- No debe depender de otras libs internas.
+
 ## Uso en React
 ```tsx
 import '@lumora/tokens/themes.css';
