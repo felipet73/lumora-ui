@@ -14,7 +14,7 @@
     "format:check": "prettier --check .",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish",
+    "release": "pnpm build && echo Release prepared. Publishing is manual via: pnpm changeset publish",
     "plan:show": "powershell -NoProfile -Command Get-Content docs/PLANS.md",
     "decisions:show": "powershell -NoProfile -Command Get-Content docs/DECISIONS.md"
   },
