@@ -1,0 +1,13 @@
+{
+  "name": "@lumora/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo dev:@lumora/storybook",
+    "build": "echo build:@lumora/storybook",
+    "lint": "echo lint:@lumora/storybook",
+    "typecheck": "echo typecheck:@lumora/storybook",
+    "test": "echo test:@lumora/storybook"
+  }
+}

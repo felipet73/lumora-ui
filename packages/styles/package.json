@@ -1,0 +1,13 @@
+{
+  "name": "@lumora/styles",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "echo dev:@lumora/styles",
+    "build": "echo build:@lumora/styles",
+    "lint": "echo lint:@lumora/styles",
+    "typecheck": "echo typecheck:@lumora/styles",
+    "test": "echo test:@lumora/styles"
+  }
+}

@@ -1,8 +1,8 @@
 ﻿# PLANS (LumoraNET UI)
 
 ## Iteración 0 — Bootstrap del repo
-- [ ] Crear estructura base del monorepo
-- [ ] Definir tooling (pnpm + turbo + changesets)
+- [x] Crear estructura base del monorepo
+- [x] Definir tooling (pnpm + turbo + changesets)
 - [ ] Definir contrato de tokens y 4 temas
 - [ ] Montar Storybook
 - [ ] Crear UI core React
@@ -14,9 +14,11 @@
 ### Iteración 0
 Alcance:
 - Repo inicial + docs + prompts + configs base
+- Monorepo funcional con `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json` y workspaces placeholder
 
 Entregables:
 - Estructura de carpetas
 - Documentos en docs/
 - Prompts en prompts/
 - README + configs
+- `package.json` + `tsconfig.json` por app/package

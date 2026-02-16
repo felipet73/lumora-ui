@@ -1,0 +1,13 @@
+{
+  "name": "@lumora/tokens",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "echo dev:@lumora/tokens",
+    "build": "echo build:@lumora/tokens",
+    "lint": "echo lint:@lumora/tokens",
+    "typecheck": "echo typecheck:@lumora/tokens",
+    "test": "echo test:@lumora/tokens"
+  }
+}

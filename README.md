@@ -3,22 +3,28 @@
 Design system y librería de componentes para microfrontends (React/Next hoy, Angular futuro),
 con tokens (CSS variables), temas (white/dark/dark-blue/dark-green) y adaptadores Syncfusion.
 
-## Getting started (Punto 0)
-1) Instala Node 20+ y pnpm.
-2) Luego sigue los pasos en docs/PLANS.md.
+## Getting Started
+1) Instala Node 20+ y pnpm 9+.
+2) Desde la raíz del repo, ejecuta `pnpm install`.
+3) Ejecuta scripts del monorepo según necesidad.
 
-## Objetivos
-- Tokens y temas como “source of truth”
-- UI React propia publicable a NPM
-- Wrappers Syncfusion alineados visualmente
-- Documentación viva (Storybook) + control (Changesets + ADR)
+## Scripts raíz
+- `pnpm dev`: ejecuta `turbo run dev --parallel`
+- `pnpm build`: ejecuta `turbo run build`
+- `pnpm lint`: ejecuta `turbo run lint`
+- `pnpm typecheck`: ejecuta `turbo run typecheck`
+- `pnpm test`: ejecuta `turbo run test`
+
+## Validación rápida
+- `pnpm install`
+- `pnpm -r build`
 
 ## Estructura
-- packages/tokens: CSS vars y contrato de tokens
-- packages/styles: estilos base (classes utilitarias Lumora)
-- packages/ui-react: componentes propios
-- packages/ui-syncfusion: wrappers Syncfusion
-- apps/storybook: docs visuales
-- apps/playground-next: integración real
-- docs/: especificaciones y decisiones
-- prompts/: prompts versionados para Codex
+- `apps/storybook`: placeholder de documentación visual.
+- `apps/playground-next`: placeholder de integración real.
+- `packages/tokens`: contrato de tokens y temas.
+- `packages/styles`: estilos base Lumora.
+- `packages/ui-react`: componentes React.
+- `packages/ui-syncfusion`: wrappers Syncfusion.
+- `docs/`: especificaciones y decisiones.
+- `prompts/`: prompts versionados para Codex.

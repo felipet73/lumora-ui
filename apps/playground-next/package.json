@@ -1,0 +1,13 @@
+{
+  "name": "@lumora/playground-next",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo dev:@lumora/playground-next",
+    "build": "echo build:@lumora/playground-next",
+    "lint": "echo lint:@lumora/playground-next",
+    "typecheck": "echo typecheck:@lumora/playground-next",
+    "test": "echo test:@lumora/playground-next"
+  }
+}

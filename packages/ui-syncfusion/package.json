@@ -1,0 +1,13 @@
+{
+  "name": "@lumora/ui-syncfusion",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "echo dev:@lumora/ui-syncfusion",
+    "build": "echo build:@lumora/ui-syncfusion",
+    "lint": "echo lint:@lumora/ui-syncfusion",
+    "typecheck": "echo typecheck:@lumora/ui-syncfusion",
+    "test": "echo test:@lumora/ui-syncfusion"
+  }
+}

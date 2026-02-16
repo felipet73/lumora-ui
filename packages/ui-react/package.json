@@ -1,0 +1,13 @@
+{
+  "name": "@lumora/ui-react",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "dev": "echo dev:@lumora/ui-react",
+    "build": "echo build:@lumora/ui-react",
+    "lint": "echo lint:@lumora/ui-react",
+    "typecheck": "echo typecheck:@lumora/ui-react",
+    "test": "echo test:@lumora/ui-react"
+  }
+}
