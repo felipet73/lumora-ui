@@ -1,0 +1,85 @@
+.lu-focus:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.lu-card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  box-shadow: var(--shadow);
+}
+
+.lu-panel {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+}
+
+.lu-button-base {
+  min-height: var(--control-md);
+  padding-inline: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+}
+
+.lu-button-base:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-button-base:active {
+  transform: translateY(1px);
+}
+
+.lu-button-base:disabled,
+.lu-disabled {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.lu-button-accent {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+  color: var(--bg);
+}
+
+.lu-tag {
+  background: var(--surface2);
+  color: var(--text2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding-inline: 10px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lu-input-base {
+  min-height: var(--control-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  background: var(--surface);
+  color: var(--text);
+  padding-inline: 12px;
+}
+
+.lu-input-base::placeholder {
+  color: var(--muted);
+}
+
+.lu-input-base:hover {
+  border-color: var(--accent);
+}
+
+.lu-input-base:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px var(--glow);
+}

@@ -1,12 +1,27 @@
 # @lumora/styles
 
-## Purpose
-Centraliza estilos base y utilidades visuales compartidas.
+## Proposito
+Define clases base de UI reutilizables consumiendo solo `var(--token)`.
 
-## API
-- `src/index.ts` (placeholder inicial).
+## Clases incluidas
+- `.lu-card`
+- `.lu-focus`
+- `.lu-button-base`
+- `.lu-button-accent`
+- `.lu-input-base`
+- `.lu-tag`
+- `.lu-panel`
 
-## Examples
-```ts
-import '@lumora/styles';
+## Ejemplo
+```tsx
+import '@lumora/tokens/themes.css';
+import '@lumora/styles/base.css';
+
+export function Card() {
+  return (
+    <section className="lu-card" style={{ padding: 16 }}>
+      <button className="lu-button-base lu-focus">Accion</button>
+    </section>
+  );
+}
 ```

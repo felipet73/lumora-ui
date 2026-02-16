@@ -11,10 +11,12 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./base.css": "./src/base.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "src/base.css"
   ],
   "scripts": {
     "dev": "echo dev:@lumora/styles",

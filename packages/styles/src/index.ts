@@ -1,1 +1,1 @@
-﻿export {};
+export const baseStylesheet = '@lumora/styles/base.css';

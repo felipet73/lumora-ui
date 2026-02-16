@@ -4,10 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "echo dev:@lumora/storybook",
-    "build": "echo build:@lumora/storybook",
+    "dev": "vite",
+    "build": "vite build",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "echo test:@lumora/storybook"
+  },
+  "devDependencies": {
+    "vite": "^5.4.19"
+  },
+  "dependencies": {
+    "@lumora/styles": "workspace:*",
+    "@lumora/tokens": "workspace:*"
   }
 }

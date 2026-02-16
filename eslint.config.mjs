@@ -20,13 +20,19 @@ export default [
     languageOptions: {
       parser: tsParser,
       ecmaVersion: 'latest',
-      sourceType: 'module'
+      sourceType: 'module',
+      globals: {
+        document: 'readonly',
+        window: 'readonly',
+        HTMLElement: 'readonly'
+      }
     },
     plugins: {
       '@typescript-eslint': tsPlugin
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
+      'no-undef': 'off',
       'no-console': 'off'
     }
   },

@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.foundation-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.foundation-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.foundation-header h1 {
+  margin: 0;
+}
+
+.foundation-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.foundation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.foundation-card {
+  padding: 20px;
+}
+
+.foundation-card h2 {
+  margin: 0 0 16px;
+}
+
+.token-list {
+  display: grid;
+  gap: 8px;
+}
+
+.token-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  border-radius: var(--radius-compact);
+  padding: 10px 12px;
+}
+
+.token-chip {
+  width: 64px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.foundation-stack {
+  display: grid;
+  gap: 12px;
+}
