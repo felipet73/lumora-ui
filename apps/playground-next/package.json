@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "echo dev:@lumora/playground-next",
     "build": "echo build:@lumora/playground-next",
-    "lint": "echo lint:@lumora/playground-next",
-    "typecheck": "echo typecheck:@lumora/playground-next",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "echo test:@lumora/playground-next"
   }
 }
