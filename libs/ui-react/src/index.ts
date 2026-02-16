@@ -7,5 +7,6 @@ export * from './tabs';
 export * from './panel';
 export * from './sidebar-shell';
 export * from './list-row';
+export * from './tree-explorer';
 export * from './tooltip';
 export type { ThemeName } from '@lumora/tokens';

@@ -1,1 +1,57 @@
-﻿# TREE-EXPLORER-SPEC
+# TREE-EXPLORER-SPEC
+
+## Objetivo
+Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects", con interaccion de seleccion avanzada y soporte de temas via tokens.
+
+## Arquitectura
+- Estrategia: lista aplanada (`flat list`) con `depth` por nodo.
+- Virtualizacion: `@tanstack/react-virtual` con `overscan` para scroll fluido.
+- Renderizado: filas absolutas dentro de contenedor virtualizado, sin DOM anidado profundo.
+
+## Contrato de datos publico
+- `nodesById: Record<string, { id, name, type, parentId? }>`
+- `childrenById: Record<string, string[]>`
+- `rootIds: string[]`
+- `expandedIds?: string[]`
+- `selectedIds?: string[]`
+- Callbacks:
+  - `onExpandedChange(ids: string[])`
+  - `onSelectedChange(ids: string[])`
+  - `onRename?(id: string, name: string)`
+  - `onActivate?(id: string)`
+- Renderers opcionales:
+  - `getIcon(type)`
+  - `renderIcon(node)`
+  - `renderRightSlot(node)`
+
+## Interaccion y estado
+- `expanded`: `Set<string>` por ID.
+- `selected`: `Set<string>` por ID.
+- Anchor de seleccion para rangos Shift.
+- Operaciones soportadas:
+  - Click: seleccion unica.
+  - Ctrl/Cmd + click: toggle por fila.
+  - Shift + click: seleccion de rango visible.
+  - Doble click: expand/collapse + `onActivate`.
+  - Teclado:
+    - `ArrowUp/ArrowDown`: mover seleccion.
+    - `ArrowLeft`: colapsar o ir a parent.
+    - `ArrowRight`: expandir o ir al primer child.
+    - `Ctrl/Cmd + A`: seleccionar visibles.
+
+## Busqueda
+- Debounce de `200ms`.
+- Filtro por nombre + tipo.
+- En resultados se incluyen ancestros para preservar contexto visual.
+- Al cambiar seleccion, el item se hace "reveal" via `scrollToIndex`.
+
+## Complejidad esperada
+- Aplanado: `O(n)` sobre nodos recorridos.
+- Filtro: `O(n)` sobre candidatos.
+- Seleccion rango: `O(k)` para el rango visible.
+- Memoria: `O(n)` para estructuras `Map/Set` auxiliares.
+
+## Limites esperados
+- Target de trabajo: hasta 50k nodos.
+- Con virtualizacion activa solo se renderiza la ventana visible + overscan.
+- Condicion de aceptacion: scroll y seleccion sin freeze perceptible en entorno de desarrollo Storybook.

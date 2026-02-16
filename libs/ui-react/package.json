@@ -30,6 +30,7 @@
     "react-dom": "^18.3.1 || ^19.0.0"
   },
   "dependencies": {
+    "@tanstack/react-virtual": "^3.13.12",
     "@lumora/tokens": "workspace:*",
     "@radix-ui/react-tooltip": "^1.2.8"
   },

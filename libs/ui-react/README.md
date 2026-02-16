@@ -22,6 +22,7 @@ import '@lumora/ui-react/styles.css';
 - `Tabs`
 - `Panel`, `SidebarShell`
 - `ListRow`
+- `TreeExplorer`
 - `Tooltip`
 
 ## Dependencias permitidas (Nx boundaries)
@@ -38,6 +39,37 @@ export function Demo() {
       <Button variant="accent">Guardar</Button>
       <SearchInput placeholder="Buscar" />
     </ThemeProvider>
+  );
+}
+```
+
+## TreeExplorer (virtualizado)
+```tsx
+import { TreeExplorer, type TreeExplorerNode } from '@lumora/ui-react';
+
+const nodesById: Record<string, TreeExplorerNode> = {
+  scene: { id: 'scene', name: 'Main Scene', type: 'scene' },
+  group: { id: 'group', name: 'Environment', type: 'group', parentId: 'scene' },
+  mesh: { id: 'mesh', name: 'Floor', type: 'mesh', parentId: 'group' }
+};
+
+const childrenById = {
+  scene: ['group'],
+  group: ['mesh'],
+  mesh: []
+};
+
+export function ExplorerDemo() {
+  return (
+    <TreeExplorer
+      nodesById={nodesById}
+      childrenById={childrenById}
+      rootIds={['scene']}
+      expandedIds={['scene', 'group']}
+      selectedIds={['mesh']}
+      onExpandedChange={(ids) => console.log(ids)}
+      onSelectedChange={(ids) => console.log(ids)}
+    />
   );
 }
 ```

@@ -169,3 +169,112 @@
 .lu-tooltip-arrow {
   fill: color-mix(in oklab, var(--surface2) 94%, transparent);
 }
+
+.lu-tree-explorer {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  min-height: 420px;
+}
+
+.lu-tree-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.lu-tree-scene-select {
+  width: 100%;
+}
+
+.lu-tree-tabs {
+  display: inline-flex;
+  gap: 8px;
+  background: color-mix(in oklab, var(--surface2) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  padding: 6px;
+}
+
+.lu-tree-tabs .lu-tab-trigger {
+  min-width: 88px;
+}
+
+.lu-tree-tabs .lu-tab-trigger.is-active {
+  color: var(--text);
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.lu-tree-list {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  min-height: 260px;
+}
+
+.lu-tree-list-inner {
+  position: relative;
+  width: 100%;
+}
+
+.lu-tree-row {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  display: grid;
+  grid-template-columns: 14px 20px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-compact);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  padding-inline-end: 10px;
+}
+
+.lu-tree-row:hover {
+  background: color-mix(in oklab, var(--surface2) 75%, var(--accent) 25%);
+  border-color: color-mix(in oklab, var(--border) 40%, var(--accent) 60%);
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.lu-tree-row.is-selected {
+  background: color-mix(in oklab, var(--surface2) 68%, var(--accent) 32%);
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-tree-row-toggle {
+  color: var(--text2);
+  font-size: 0.72rem;
+}
+
+.lu-tree-row-icon {
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface2) 88%, transparent);
+  color: var(--text2);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.lu-tree-row-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-tree-row-right {
+  color: var(--text2);
+}

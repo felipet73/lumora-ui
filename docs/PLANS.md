@@ -3,11 +3,11 @@
 ## Iteracion 0 - Bootstrap del repo
 - [x] Crear estructura base del monorepo
 - [x] Definir tooling (pnpm + turbo + changesets)
-- [ ] Definir contrato de tokens y 4 temas
-- [ ] Montar Storybook
-- [ ] Crear UI core React
-- [ ] Crear wrappers Syncfusion
-- [ ] Implementar TreeExplorer virtualizado
+- [x] Definir contrato de tokens y 4 temas
+- [x] Montar Storybook
+- [x] Crear UI core React
+- [x] Crear wrappers Syncfusion
+- [x] Implementar TreeExplorer virtualizado
 - [ ] CI + release
 
 ## Iteracion 1 - Tooling baseline funcional
@@ -35,6 +35,17 @@
 - [x] Ajustar imports/paths para compilar
 - [x] Mantener README por libreria
 - [x] Crear changeset de refactor de estructura
+
+## Iteracion 2 - TreeExplorer virtualizado
+- [x] Implementar `TreeExplorer` en `libs/ui-react` con lista aplanada + virtualizacion
+- [x] Soportar seleccion avanzada (single, Ctrl/Cmd toggle, Shift rango)
+- [x] Soportar expand/collapse por ID y navegacion por teclado
+- [x] Agregar busqueda con debounce (200ms) y filtro por nombre/tipo
+- [x] Estilizar con tokens y clases Lumora sin hardcodes
+- [x] Documentar arquitectura y limites en `docs/TREE-EXPLORER-SPEC.md`
+- [x] Actualizar `docs/COMPONENT-STANDARDS.md` con estados del explorer
+- [x] Crear stories `TreeExplorer/50k` y `TreeExplorer/ScenePanel`
+- [x] Registrar ADR y changeset del paso
 
 ## Registro de iteraciones
 ### Iteracion 0

@@ -46,3 +46,10 @@ Consecuencias:
 - Las apps consumen solo wrappers `Lumora*` de `@lumora/ui-syncfusion`.
 - Overrides visuales van en `syncfusion-overrides.css` bajo scope `.lu-syncfusion`.
 - Overrides usan exclusivamente tokens (`var(--*)`) para preservar coherencia entre temas.
+## 2026-02-16
+Decision: TreeExplorer architecture con lista aplanada + virtualizacion.
+Motivo: Sostener rendimiento estable para datasets grandes (hasta 50k nodos) sin freeze por profundidad/volumen.
+Consecuencias:
+- El render usa estructura flattened (`id`, `depth`) en lugar de DOM anidado.
+- La seleccion por rango y la navegacion de teclado operan sobre indices visibles.
+- La busqueda conserva contexto incluyendo ancestros y aplica reveal con scroll virtualizado.

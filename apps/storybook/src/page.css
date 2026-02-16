@@ -99,3 +99,7 @@ body {
 .foundation-sample-card p {
   margin: 0;
 }
+
+.lu-tree-scene-panel {
+  min-height: 480px;
+}

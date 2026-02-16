@@ -12,15 +12,23 @@
 - Cualquier estado visual (hover/active/disabled/focus) usa `var(--token)`.
 
 ## Comportamiento base por componente
-- `Button/IconButton`: variantes neutral/accent + tamaños sm/md/lg.
+- `Button/IconButton`: variantes neutral/accent + tamanos sm/md/lg.
 - `Input/SearchInput`: estados hover/focus tokenizados.
 - `Tabs`: trigger accesible con `aria-selected` y panel asociado.
 - `Panel/SidebarShell`: layout reusable para dock/explorer.
 - `ListRow`: base interactiva para explorers.
+- `TreeExplorer`: lista aplanada virtualizada, sin arbol DOM profundo.
 - `Tooltip`: primitivo accesible mediante Radix.
 - `ThemeProvider`: solo aplica `data-theme` en `documentElement`.
+
+## Estados TreeExplorer
+- Hover row: incremento sutil de glow y borde hacia accent.
+- Selected row: fondo blend con `var(--accent)` + `var(--glow-strong)`.
+- Focus row/container: `focus-visible` obligatorio.
+- Expand/collapse: indicador visual por fila y accion por doble click/flechas.
 
 ## Accesibilidad
 - `focus-visible` obligatorio.
 - Roles ARIA en Tabs.
 - `IconButton` requiere label accesible.
+- Navegacion por teclado en listas interactivas (`ArrowUp/Down/Left/Right`).
