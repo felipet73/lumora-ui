@@ -1,4 +1,5 @@
 import {
+  memo,
   useCallback,
   useEffect,
   useMemo,
@@ -12,6 +13,9 @@ import {
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { IconButton } from './icon-button';
 import { SearchInput } from './search-input';
+
+const ROW_HEIGHT = 34;
+const ROW_OVERSCAN = 12;
 
 export type TreeExplorerNode = {
   id: string;
@@ -46,7 +50,63 @@ type FlatNode = {
   depth: number;
 };
 
+type TreeRowProps = {
+  id: string;
+  depth: number;
+  start: number;
+  selected: boolean;
+  expanded: boolean;
+  queryActive: boolean;
+  hasChildren: boolean;
+  node: TreeExplorerNode;
+  icon: ReactNode;
+  rightSlot?: ReactNode;
+  onClick: (event: MouseEvent, id: string) => void;
+  onDoubleClick: (id: string, hasChildren: boolean) => void;
+  registerRowRef: (id: string, element: HTMLButtonElement | null) => void;
+};
+
 const ASSET_TYPES = new Set(['asset', 'material', 'texture', 'image', 'audio', 'video', 'font', 'file']);
+
+const TreeRow = memo(function TreeRow({
+  id,
+  depth,
+  start,
+  selected,
+  expanded,
+  queryActive,
+  hasChildren,
+  node,
+  icon,
+  rightSlot,
+  onClick,
+  onDoubleClick,
+  registerRowRef
+}: TreeRowProps) {
+  return (
+    <button
+      ref={(element) => registerRowRef(id, element)}
+      type="button"
+      className={['lu-tree-row', 'lu-focus', selected ? 'is-selected' : ''].filter(Boolean).join(' ')}
+      style={{
+        transform: `translateY(${start}px)`,
+        paddingInlineStart: `${10 + depth * 14}px`
+      }}
+      onClick={(event) => onClick(event, id)}
+      onDoubleClick={() => onDoubleClick(id, hasChildren)}
+      data-id={id}
+    >
+      <span className="lu-tree-row-toggle" aria-hidden="true">
+        {hasChildren ? (expanded || queryActive ? 'v' : '>') : ''}
+      </span>
+      <span className="lu-tree-row-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="lu-tree-row-label">{node.name}</span>
+      <span className="lu-tree-row-right">{rightSlot}</span>
+    </button>
+  );
+});
 
 function isAssetNode(node: TreeExplorerNode) {
   return ASSET_TYPES.has(node.type.toLowerCase());
@@ -79,7 +139,7 @@ function collectAncestorIds(nodeId: string, nodesById: Record<string, TreeExplor
 function flattenTree(
   rootIds: string[],
   childrenById: Record<string, string[]>,
-  allowedIds: Set<string> | null,
+  allowedIds: Set<string>,
   expanded: Set<string>,
   includeCollapsedChildren: boolean
 ) {
@@ -87,7 +147,7 @@ function flattenTree(
   const stack: Array<{ id: string; depth: number }> = rootIds.slice().reverse().map((id) => ({ id, depth: 0 }));
   while (stack.length > 0) {
     const current = stack.pop() as { id: string; depth: number };
-    if (allowedIds && !allowedIds.has(current.id)) {
+    if (!allowedIds.has(current.id)) {
       continue;
     }
     output.push({ id: current.id, depth: current.depth });
@@ -130,6 +190,7 @@ export function TreeExplorer({
   const [activeTab, setActiveTab] = useState<'objects' | 'assets'>('objects');
   const [queryInput, setQueryInput] = useState('');
   const [query, setQuery] = useState('');
+  const rowRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
   useEffect(() => {
     if (isExpandedControlled) {
@@ -150,8 +211,14 @@ export function TreeExplorer({
     return () => window.clearTimeout(timer);
   }, [queryInput]);
 
-  const expandedSet = isExpandedControlled ? normalizeSet(expandedIds) : internalExpanded;
-  const selectedSet = isSelectedControlled ? normalizeSet(selectedIds) : internalSelected;
+  const expandedSet = useMemo(
+    () => (isExpandedControlled ? normalizeSet(expandedIds) : internalExpanded),
+    [isExpandedControlled, expandedIds, internalExpanded]
+  );
+  const selectedSet = useMemo(
+    () => (isSelectedControlled ? normalizeSet(selectedIds) : internalSelected),
+    [isSelectedControlled, selectedIds, internalSelected]
+  );
 
   const filteredNodeIds = useMemo(() => {
     const tabCandidates = Object.values(nodesById).filter((node) =>
@@ -175,16 +242,17 @@ export function TreeExplorer({
     return withAncestors;
   }, [activeTab, nodesById, query]);
 
-  const visible = useMemo(
+  // Cache de visibles: solo depende de data + expanded + search/tab.
+  const visibleRows = useMemo(
     () => flattenTree(rootIds, childrenById, filteredNodeIds, expandedSet, query.length > 0),
     [rootIds, childrenById, filteredNodeIds, expandedSet, query]
   );
 
   const indexById = useMemo(() => {
     const result = new Map<string, number>();
-    visible.forEach((item, index) => result.set(item.id, index));
+    visibleRows.forEach((item, index) => result.set(item.id, index));
     return result;
-  }, [visible]);
+  }, [visibleRows]);
 
   const emitExpanded = useCallback(
     (next: Set<string>) => {
@@ -242,11 +310,11 @@ export function TreeExplorer({
       const [from, to] = start < end ? [start, end] : [end, start];
       const next = new Set<string>();
       for (let idx = from; idx <= to; idx += 1) {
-        next.add(visible[idx].id);
+        next.add(visibleRows[idx].id);
       }
       emitSelected(next, selectedAnchor);
     },
-    [selectedAnchor, indexById, visible, selectSingle, emitSelected]
+    [selectedAnchor, indexById, visibleRows, selectSingle, emitSelected]
   );
 
   const handleRowClick = useCallback(
@@ -270,55 +338,87 @@ export function TreeExplorer({
     [emitSelected, selectRange, selectSingle, selectedSet]
   );
 
+  const handleRowDoubleClick = useCallback(
+    (id: string, hasChildren: boolean) => {
+      if (hasChildren) {
+        toggleExpand(id);
+      }
+      onActivate?.(id);
+    },
+    [onActivate, toggleExpand]
+  );
+
+  const registerRowRef = useCallback((id: string, element: HTMLButtonElement | null) => {
+    if (!element) {
+      rowRefs.current.delete(id);
+      return;
+    }
+    rowRefs.current.set(id, element);
+  }, []);
+
   const parentRef = useRef<HTMLDivElement | null>(null);
   const rowVirtualizer = useVirtualizer({
-    count: visible.length,
+    count: visibleRows.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 36,
-    overscan: 12
+    estimateSize: () => ROW_HEIGHT,
+    overscan: ROW_OVERSCAN
   });
 
   const virtualItems = rowVirtualizer.getVirtualItems();
   const totalSize = rowVirtualizer.getTotalSize();
 
   useEffect(() => {
-    const targetId = selectedAnchor && indexById.has(selectedAnchor) ? selectedAnchor : visible[0]?.id;
+    if (!query || visibleRows.length === 0) {
+      return;
+    }
+    const anchorVisible = selectedAnchor ? indexById.has(selectedAnchor) : false;
+    if (!anchorVisible) {
+      selectSingle(visibleRows[0].id);
+    }
+  }, [query, visibleRows, selectedAnchor, indexById, selectSingle]);
+
+  useEffect(() => {
+    const targetId = selectedAnchor && indexById.has(selectedAnchor) ? selectedAnchor : visibleRows[0]?.id;
     if (!targetId) {
       return;
     }
     const index = indexById.get(targetId);
-    if (index !== undefined) {
-      rowVirtualizer.scrollToIndex(index, { align: 'auto' });
+    if (index === undefined) {
+      return;
     }
-  }, [selectedAnchor, indexById, rowVirtualizer, visible]);
+    rowVirtualizer.scrollToIndex(index, { align: 'auto' });
+    window.requestAnimationFrame(() => {
+      rowRefs.current.get(targetId)?.focus();
+    });
+  }, [selectedAnchor, indexById, rowVirtualizer, visibleRows]);
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
       if (event.target instanceof HTMLInputElement) {
         return;
       }
-      if (visible.length === 0) {
+      if (visibleRows.length === 0) {
         return;
       }
-      const currentId = selectedAnchor && indexById.has(selectedAnchor) ? selectedAnchor : visible[0].id;
+      const currentId = selectedAnchor && indexById.has(selectedAnchor) ? selectedAnchor : visibleRows[0].id;
       const currentIndex = indexById.get(currentId) ?? 0;
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'a') {
         event.preventDefault();
-        emitSelected(new Set(visible.map((item) => item.id)), currentId);
+        emitSelected(new Set(visibleRows.map((item) => item.id)), currentId);
         return;
       }
 
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        const nextIndex = Math.min(currentIndex + 1, visible.length - 1);
-        selectSingle(visible[nextIndex].id);
+        const nextIndex = Math.min(currentIndex + 1, visibleRows.length - 1);
+        selectSingle(visibleRows[nextIndex].id);
         return;
       }
       if (event.key === 'ArrowUp') {
         event.preventDefault();
         const nextIndex = Math.max(currentIndex - 1, 0);
-        selectSingle(visible[nextIndex].id);
+        selectSingle(visibleRows[nextIndex].id);
         return;
       }
       if (event.key === 'ArrowLeft') {
@@ -346,7 +446,7 @@ export function TreeExplorer({
         selectSingle(children[0]);
       }
     },
-    [childrenById, emitSelected, expandedSet, indexById, nodesById, selectSingle, selectedAnchor, toggleExpand, visible]
+    [childrenById, emitSelected, expandedSet, indexById, nodesById, selectSingle, selectedAnchor, toggleExpand, visibleRows]
   );
 
   const selectedScene = scene ?? scenes[0] ?? 'Scene';
@@ -404,41 +504,30 @@ export function TreeExplorer({
       <div className="lu-tree-list" ref={parentRef}>
         <div className="lu-tree-list-inner" style={{ height: `${totalSize}px` }}>
           {virtualItems.map((virtualItem) => {
-            const item = visible[virtualItem.index];
+            const item = visibleRows[virtualItem.index];
             const node = nodesById[item.id];
             if (!node) {
               return null;
             }
             const hasChildren = (childrenById[node.id]?.length ?? 0) > 0;
-            const isSelected = selectedSet.has(node.id);
             const icon = renderIcon ? renderIcon(node) : getIcon ? getIcon(node.type) : defaultIcon(node.type);
             return (
-              <button
+              <TreeRow
                 key={virtualItem.key}
-                type="button"
-                className={['lu-tree-row', 'lu-focus', isSelected ? 'is-selected' : ''].filter(Boolean).join(' ')}
-                style={{
-                  transform: `translateY(${virtualItem.start}px)`,
-                  paddingInlineStart: `${10 + item.depth * 14}px`
-                }}
-                onClick={(event) => handleRowClick(event, node.id)}
-                onDoubleClick={() => {
-                  if (hasChildren) {
-                    toggleExpand(node.id);
-                  }
-                  onActivate?.(node.id);
-                }}
-                data-id={node.id}
-              >
-                <span className="lu-tree-row-toggle" aria-hidden="true">
-                  {hasChildren ? (expandedSet.has(node.id) || query ? 'v' : '>') : ''}
-                </span>
-                <span className="lu-tree-row-icon" aria-hidden="true">
-                  {icon}
-                </span>
-                <span className="lu-tree-row-label">{node.name}</span>
-                <span className="lu-tree-row-right">{renderRightSlot?.(node)}</span>
-              </button>
+                id={node.id}
+                node={node}
+                depth={item.depth}
+                start={virtualItem.start}
+                hasChildren={hasChildren}
+                selected={selectedSet.has(node.id)}
+                expanded={expandedSet.has(node.id)}
+                queryActive={query.length > 0}
+                icon={icon}
+                rightSlot={renderRightSlot?.(node)}
+                onClick={handleRowClick}
+                onDoubleClick={handleRowDoubleClick}
+                registerRowRef={registerRowRef}
+              />
             );
           })}
         </div>

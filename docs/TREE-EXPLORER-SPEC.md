@@ -7,6 +7,9 @@ Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects"
 - Estrategia: lista aplanada (`flat list`) con `depth` por nodo.
 - Virtualizacion: `@tanstack/react-virtual` con `overscan` para scroll fluido.
 - Renderizado: filas absolutas dentro de contenedor virtualizado, sin DOM anidado profundo.
+- Cache de visibles: `visibleRows` se recalcula solo cuando cambia `data`, `expanded` o `search/tab`.
+- Fila fija: `34px` por fila para mantener estimacion estable y evitar layout thrashing.
+- Filas memoizadas: componente `Row` con `React.memo` y props minimas (`id`, `depth`, `selected`, `expanded`).
 
 ## Contrato de datos publico
 - `nodesById: Record<string, { id, name, type, parentId? }>`
@@ -43,7 +46,7 @@ Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects"
 - Debounce de `200ms`.
 - Filtro por nombre + tipo.
 - En resultados se incluyen ancestros para preservar contexto visual.
-- Al cambiar seleccion, el item se hace "reveal" via `scrollToIndex`.
+- Al cambiar seleccion, el item se hace "reveal" via `scrollToIndex` y recibe focus programatico.
 
 ## Complejidad esperada
 - Aplanado: `O(n)` sobre nodos recorridos.

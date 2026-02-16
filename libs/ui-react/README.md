@@ -73,3 +73,9 @@ export function ExplorerDemo() {
   );
 }
 ```
+
+Notas de rendimiento:
+- Lista aplanada + virtualizacion (`@tanstack/react-virtual`).
+- Altura de fila fija (34px) para calculo estable del viewport.
+- Filas memoizadas (`React.memo`) para reducir re-render en scroll/seleccion.
+- Search con debounce (200ms) y `reveal + focus` del item seleccionado.

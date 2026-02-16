@@ -22,6 +22,7 @@
 - `ThemeProvider`: solo aplica `data-theme` en `documentElement`.
 
 ## Estados TreeExplorer
+- Altura de row fija: 34px (rango aceptado 32-36px) para virtualizacion eficiente.
 - Hover row: incremento sutil de glow y borde hacia accent.
 - Selected row: fondo blend con `var(--accent)` + `var(--glow-strong)`.
 - Focus row/container: `focus-visible` obligatorio.

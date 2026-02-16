@@ -53,3 +53,10 @@ Consecuencias:
 - El render usa estructura flattened (`id`, `depth`) en lugar de DOM anidado.
 - La seleccion por rango y la navegacion de teclado operan sobre indices visibles.
 - La busqueda conserva contexto incluyendo ancestros y aplica reveal con scroll virtualizado.
+
+## 2026-02-16
+Decision: Storybook resuelve `@lumora/*` por alias a `libs/*/src` en desarrollo.
+Motivo: Evitar errores por `dist` desactualizado (por ejemplo exports nuevos no presentes en hot reload).
+Consecuencias:
+- Storybook consume codigo fuente de libs para feedback inmediato en UI.
+- Los subpaths CSS (`@lumora/ui-react/styles.css`, `@lumora/ui-syncfusion/syncfusion-overrides.css`) se mantienen via `exports`.
