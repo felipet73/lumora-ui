@@ -55,3 +55,47 @@ body {
   display: grid;
   gap: 10px;
 }
+
+.foundation-story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.foundation-token-list {
+  display: grid;
+  gap: 8px;
+}
+
+.foundation-token-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface2) 92%, transparent);
+  padding: 8px 10px;
+}
+
+.foundation-token-chip {
+  width: 56px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.foundation-samples {
+  display: grid;
+  gap: 10px;
+}
+
+.foundation-sample-card {
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.foundation-sample-card h4,
+.foundation-sample-card p {
+  margin: 0;
+}

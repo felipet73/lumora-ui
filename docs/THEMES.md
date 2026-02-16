@@ -7,7 +7,7 @@
 - `dark-green`
 
 ## Implementacion
-Los temas viven en `packages/tokens/src/themes.css`.
+Los temas viven en `libs/tokens/src/themes.css`.
 
 ```css
 :root { color-scheme: dark; }
@@ -23,6 +23,9 @@ import { setTheme } from '@lumora/tokens';
 
 setTheme('dark-blue');
 ```
+
+En Storybook (`apps/storybook/src/main.tsx`), el selector de Theme preview aplica
+`data-theme` directamente sobre `document.documentElement` (`html`).
 
 ## Regla de consumo
 - Componentes y estilos base consumen solo `var(--token)`.

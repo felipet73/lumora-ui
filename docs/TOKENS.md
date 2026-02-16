@@ -63,3 +63,10 @@
   outline-offset: 2px;
 }
 ```
+
+## Foundations en Storybook
+- Ruta tecnica: `apps/storybook/src/stories/Foundations.stories.tsx`.
+- Incluye:
+  - visualizacion de tokens base,
+  - ejemplo de `.lu-card`,
+  - ejemplo de foco accesible con `.lu-focus`.
