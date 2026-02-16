@@ -1,13 +1,22 @@
-﻿# PLANS
+﻿# PLANS (LumoraNET UI)
 
-## Step 0 - Bootstrap monorepo skeleton
-- [x] Create base folder structure (`docs/`, `prompts/`, `configs/`, `apps/`, `packages/`, `tooling/`).
-- [x] Add root reproducibility files (`README.md`, `package.json`, `.gitignore`, `.editorconfig`, `tsconfig.base.json`).
-- [x] Add initial docs templates (`DECISIONS`, `ARCHITECTURE`, `CONTRIBUTING`, `CHANGELOG`).
-- [x] Add prompts set (`00`..`10`) with initial scope and expected outputs.
-- [x] Keep implementation out: no UI components yet.
+## Iteración 0 — Bootstrap del repo
+- [ ] Crear estructura base del monorepo
+- [ ] Definir tooling (pnpm + turbo + changesets)
+- [ ] Definir contrato de tokens y 4 temas
+- [ ] Montar Storybook
+- [ ] Crear UI core React
+- [ ] Crear wrappers Syncfusion
+- [ ] Implementar TreeExplorer virtualizado
+- [ ] CI + release
 
-## Next steps (not executed in this step)
-- [ ] Initialize workspace tooling (pnpm workspace, optionally turbo) and validate scripts.
-- [ ] Create first app and shared package shells.
-- [ ] Add quality gates (lint, format, typecheck) with CI pipeline.
+## Registro de iteraciones
+### Iteración 0
+Alcance:
+- Repo inicial + docs + prompts + configs base
+
+Entregables:
+- Estructura de carpetas
+- Documentos en docs/
+- Prompts en prompts/
+- README + configs
