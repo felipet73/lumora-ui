@@ -246,8 +246,8 @@
   width: var(--lu-indent, 0px);
   background: repeating-linear-gradient(
     90deg,
-    transparent 0 10px,
-    color-mix(in oklab, var(--border) 72%, transparent) 10px 11px
+    transparent 0 8px,
+    color-mix(in oklab, var(--border) 72%, transparent) 8px 9px
   );
   pointer-events: none;
   z-index: 0;
@@ -261,7 +261,7 @@
   display: grid;
   grid-template-columns: 14px 20px minmax(0, 1fr) 64px 20px;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
   color: var(--text);
   text-align: left;
   padding-inline-end: 10px;
@@ -338,16 +338,17 @@
 
 .lu-tree-row-label-wrap {
   min-width: 0;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .lu-tree-row-label {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
 }
 
 .lu-tree-row-label-icons {

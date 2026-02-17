@@ -124,6 +124,7 @@ const TreeRow = memo(function TreeRow({
       role="button"
       tabIndex={-1}
       draggable
+      title={name}
       className={[
         'lu-tree-row',
         'lu-focus',
@@ -136,7 +137,7 @@ const TreeRow = memo(function TreeRow({
         .join(' ')}
       style={{
         transform: `translateY(${start}px)`,
-        ['--lu-indent' as string]: `${depth * 12}px`,
+        ['--lu-indent' as string]: `${depth * 9}px`,
         ['--lu-depth' as string]: String(depth)
       }}
       onClick={(event) => onClick(event, id)}
