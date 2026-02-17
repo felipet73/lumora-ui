@@ -52,3 +52,67 @@ export function makeTreeDataset(totalNodes: number): TreeDataset {
     expandedIds: rootIds.slice(0, Math.min(4, rootIds.length))
   };
 }
+
+export function moveNodes(
+  nodesById: Record<string, TreeExplorerNode>,
+  childrenById: Record<string, string[]>,
+  rootIds: string[],
+  sourceIds: string[],
+  targetId: string
+) {
+  const nextNodesById: Record<string, TreeExplorerNode> = {};
+  for (const [id, node] of Object.entries(nodesById)) {
+    nextNodesById[id] = { ...node };
+  }
+  const nextChildrenById: Record<string, string[]> = {};
+  for (const [id, children] of Object.entries(childrenById)) {
+    nextChildrenById[id] = [...children];
+  }
+  const moving = new Set(sourceIds);
+
+  for (const sourceId of sourceIds) {
+    const currentParentId = nextNodesById[sourceId]?.parentId;
+    if (!currentParentId) {
+      const rootIndex = rootIds.indexOf(sourceId);
+      if (rootIndex >= 0) {
+        rootIds.splice(rootIndex, 1);
+      }
+    } else {
+      nextChildrenById[currentParentId] = (nextChildrenById[currentParentId] ?? []).filter((id) => id !== sourceId);
+    }
+  }
+
+  const filteredSources = sourceIds.filter((sourceId) => sourceId !== targetId && !isAncestor(sourceId, targetId, nodesById));
+  if (filteredSources.length === 0) {
+    return {
+      nodesById,
+      childrenById,
+      rootIds
+    };
+  }
+
+  nextChildrenById[targetId] ??= [];
+  for (const sourceId of filteredSources) {
+    if (moving.has(sourceId)) {
+      nextNodesById[sourceId] = { ...nextNodesById[sourceId], parentId: targetId };
+      nextChildrenById[targetId].push(sourceId);
+    }
+  }
+
+  return {
+    nodesById: nextNodesById,
+    childrenById: nextChildrenById,
+    rootIds
+  };
+}
+
+function isAncestor(sourceId: string, targetId: string, nodesById: Record<string, TreeExplorerNode>) {
+  let cursor = nodesById[targetId];
+  while (cursor?.parentId) {
+    if (cursor.parentId === sourceId) {
+      return true;
+    }
+    cursor = nodesById[cursor.parentId];
+  }
+  return false;
+}

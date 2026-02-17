@@ -102,4 +102,5 @@ body {
 
 .lu-tree-scene-panel {
   min-height: 480px;
+  min-width: 460px;
 }

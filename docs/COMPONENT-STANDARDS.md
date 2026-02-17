@@ -23,10 +23,13 @@
 
 ## Estados TreeExplorer
 - Altura de row fija: 34px (rango aceptado 32-36px) para virtualizacion eficiente.
+- Icono de expand/collapse: `+` y `-`.
+- Tipografia compacta para labels densas (aprox 0.82rem).
 - Hover row: incremento sutil de glow y borde hacia accent.
 - Selected row: fondo blend con `var(--accent)` + `var(--glow-strong)`.
 - Focus row/container: `focus-visible` obligatorio.
 - Expand/collapse: indicador visual por fila y accion por doble click/flechas.
+- Drag/drop: estado visual de `dragging` y `drop-target` tokenizado.
 
 ## Accesibilidad
 - `focus-visible` obligatorio.

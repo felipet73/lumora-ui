@@ -67,3 +67,11 @@ Motivo: Evitar costo inicial de render y percepcion de freeze en datasets grande
 Consecuencias:
 - El usuario expande nodos bajo demanda.
 - Las demos de 50k priorizan interaccion fluida desde el primer frame.
+
+## 2026-02-16
+Decision: TreeExplorer adopta interaccion editor-like (lineas de nivel, +/-, multi-icon, menu por item, drag&drop multi-seleccion).
+Motivo: Acercar UX a exploradores de escena 3D sin romper contrato virtualizado.
+Consecuencias:
+- Se amplian props publicas con `onMoveNodes`, `getItemIcons`, `getItemOptions`, `onItemOptionSelect`.
+- El estilo de fila prioriza densidad visual y jerarquia (tipografia compacta + niveles).
+- El movimiento de nodos queda controlado externamente por el consumidor.

@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type DragEvent,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode
@@ -24,6 +25,11 @@ export type TreeExplorerNode = {
   parentId?: string;
 };
 
+export type TreeItemOption = {
+  id: string;
+  label: string;
+};
+
 export type TreeExplorerProps = {
   nodesById: Record<string, TreeExplorerNode>;
   childrenById: Record<string, string[]>;
@@ -34,8 +40,12 @@ export type TreeExplorerProps = {
   onSelectedChange?: (ids: string[]) => void;
   onRename?: (id: string, name: string) => void;
   onActivate?: (id: string) => void;
+  onMoveNodes?: (sourceIds: string[], targetId: string) => void;
   getIcon?: (type: string) => ReactNode;
   renderIcon?: (node: TreeExplorerNode) => ReactNode;
+  getItemIcons?: (node: TreeExplorerNode) => ReactNode[];
+  getItemOptions?: (node: TreeExplorerNode) => TreeItemOption[];
+  onItemOptionSelect?: (node: TreeExplorerNode, optionId: string) => void;
   renderRightSlot?: (node: TreeExplorerNode) => ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -58,12 +68,21 @@ type TreeRowProps = {
   expanded: boolean;
   queryActive: boolean;
   hasChildren: boolean;
-  node: TreeExplorerNode;
-  icon: ReactNode;
+  dragging: boolean;
+  dropTarget: boolean;
+  name: string;
+  mainIcon: ReactNode;
+  extraIcons: ReactNode[];
+  options: TreeItemOption[];
   rightSlot?: ReactNode;
   onClick: (event: MouseEvent, id: string) => void;
   onDoubleClick: (id: string, hasChildren: boolean) => void;
   onToggle: (id: string, hasChildren: boolean) => void;
+  onDragStart: (event: DragEvent, id: string) => void;
+  onDragOver: (event: DragEvent, id: string) => void;
+  onDrop: (event: DragEvent, id: string) => void;
+  onDragEnd: () => void;
+  onOptionSelect: (nodeId: string, optionId: string) => void;
   registerRowRef: (id: string, element: HTMLButtonElement | null) => void;
 };
 
@@ -77,29 +96,52 @@ const TreeRow = memo(function TreeRow({
   expanded,
   queryActive,
   hasChildren,
-  node,
-  icon,
+  dragging,
+  dropTarget,
+  name,
+  mainIcon,
+  extraIcons,
+  options,
   rightSlot,
   onClick,
   onDoubleClick,
   onToggle,
+  onDragStart,
+  onDragOver,
+  onDrop,
+  onDragEnd,
+  onOptionSelect,
   registerRowRef
 }: TreeRowProps) {
   return (
     <button
       ref={(element) => registerRowRef(id, element)}
       type="button"
-      className={['lu-tree-row', 'lu-focus', selected ? 'is-selected' : ''].filter(Boolean).join(' ')}
+      draggable
+      className={[
+        'lu-tree-row',
+        'lu-focus',
+        selected ? 'is-selected' : '',
+        dragging ? 'is-dragging' : '',
+        dropTarget ? 'is-drop-target' : ''
+      ]
+        .filter(Boolean)
+        .join(' ')}
       style={{
         transform: `translateY(${start}px)`,
-        paddingInlineStart: `${10 + depth * 14}px`
+        paddingInlineStart: `${10 + depth * 14}px`,
+        ['--lu-depth' as string]: String(depth)
       }}
       onClick={(event) => onClick(event, id)}
       onDoubleClick={() => onDoubleClick(id, hasChildren)}
+      onDragStart={(event) => onDragStart(event, id)}
+      onDragOver={(event) => onDragOver(event, id)}
+      onDrop={(event) => onDrop(event, id)}
+      onDragEnd={onDragEnd}
       data-id={id}
     >
       <span
-        className="lu-tree-row-toggle"
+        className={['lu-tree-row-toggle', expanded ? 'is-open' : ''].filter(Boolean).join(' ')}
         aria-hidden="true"
         data-role="toggle"
         onClick={(event) => {
@@ -107,13 +149,43 @@ const TreeRow = memo(function TreeRow({
           onToggle(id, hasChildren);
         }}
       >
-        {hasChildren ? (expanded || queryActive ? 'v' : '>') : ''}
+        {hasChildren ? (expanded || queryActive ? '-' : '+') : ''}
       </span>
-      <span className="lu-tree-row-icon" aria-hidden="true">
-        {icon}
+      <span className="lu-tree-row-icons" aria-hidden="true">
+        <span className="lu-tree-row-icon">{mainIcon}</span>
+        {extraIcons.slice(0, 3).map((icon, index) => (
+          <span className="lu-tree-row-icon lu-tree-row-icon-alt" key={`${id}-icon-${index}`}>
+            {icon}
+          </span>
+        ))}
       </span>
-      <span className="lu-tree-row-label">{node.name}</span>
+      <span className="lu-tree-row-label" title={name}>
+        {name}
+      </span>
       <span className="lu-tree-row-right">{rightSlot}</span>
+      {options.length > 0 ? (
+        <select
+          className="lu-tree-row-menu lu-focus"
+          aria-label={`Actions for ${name}`}
+          defaultValue=""
+          onClick={(event) => event.stopPropagation()}
+          onChange={(event) => {
+            event.stopPropagation();
+            if (!event.target.value) {
+              return;
+            }
+            onOptionSelect(id, event.target.value);
+            event.target.value = '';
+          }}
+        >
+          <option value="">...</option>
+          {options.map((option) => (
+            <option key={option.id} value={option.id}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      ) : null}
     </button>
   );
 });
@@ -173,6 +245,17 @@ function flattenTree(
   return output;
 }
 
+function parseDraggedIds(event: DragEvent) {
+  const raw = event.dataTransfer.getData('text/plain');
+  if (!raw) {
+    return [];
+  }
+  return raw
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+}
+
 export function TreeExplorer({
   nodesById,
   childrenById,
@@ -182,8 +265,12 @@ export function TreeExplorer({
   onExpandedChange,
   onSelectedChange,
   onActivate,
+  onMoveNodes,
   getIcon,
   renderIcon,
+  getItemIcons,
+  getItemOptions,
+  onItemOptionSelect,
   renderRightSlot,
   className = '',
   style,
@@ -200,6 +287,8 @@ export function TreeExplorer({
   const [activeTab, setActiveTab] = useState<'objects' | 'assets'>('objects');
   const [queryInput, setQueryInput] = useState('');
   const [query, setQuery] = useState('');
+  const [draggingIds, setDraggingIds] = useState<string[]>([]);
+  const [dropTargetId, setDropTargetId] = useState<string | null>(null);
   const rowRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
 
   useEffect(() => {
@@ -252,7 +341,6 @@ export function TreeExplorer({
     return withAncestors;
   }, [activeTab, nodesById, query]);
 
-  // Cache de visibles: solo depende de data + expanded + search/tab.
   const visibleRows = useMemo(
     () => flattenTree(rootIds, childrenById, filteredNodeIds, expandedSet, query.length > 0),
     [rootIds, childrenById, filteredNodeIds, expandedSet, query]
@@ -330,7 +418,7 @@ export function TreeExplorer({
   const handleRowClick = useCallback(
     (event: MouseEvent, id: string) => {
       const target = event.target as HTMLElement | null;
-      if (target?.closest('[data-role="toggle"]')) {
+      if (target?.closest('[data-role="toggle"]') || target?.closest('.lu-tree-row-menu')) {
         return;
       }
       if (event.shiftKey) {
@@ -370,6 +458,61 @@ export function TreeExplorer({
       toggleExpand(id);
     },
     [toggleExpand]
+  );
+
+  const handleRowDragStart = useCallback(
+    (event: DragEvent, id: string) => {
+      const sourceIds = selectedSet.has(id) && selectedSet.size > 0 ? Array.from(selectedSet) : [id];
+      setDraggingIds(sourceIds);
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', sourceIds.join(','));
+    },
+    [selectedSet]
+  );
+
+  const handleRowDragOver = useCallback(
+    (event: DragEvent, id: string) => {
+      if (draggingIds.includes(id)) {
+        return;
+      }
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      setDropTargetId(id);
+    },
+    [draggingIds]
+  );
+
+  const handleRowDrop = useCallback(
+    (event: DragEvent, targetId: string) => {
+      event.preventDefault();
+      const sourceIds = parseDraggedIds(event);
+      const moving = sourceIds.length > 0 ? sourceIds : draggingIds;
+      if (moving.length === 0 || moving.includes(targetId)) {
+        setDropTargetId(null);
+        setDraggingIds([]);
+        return;
+      }
+      onMoveNodes?.(moving, targetId);
+      setDropTargetId(null);
+      setDraggingIds([]);
+    },
+    [draggingIds, onMoveNodes]
+  );
+
+  const handleRowDragEnd = useCallback(() => {
+    setDropTargetId(null);
+    setDraggingIds([]);
+  }, []);
+
+  const handleOptionSelect = useCallback(
+    (nodeId: string, optionId: string) => {
+      const node = nodesById[nodeId];
+      if (!node) {
+        return;
+      }
+      onItemOptionSelect?.(node, optionId);
+    },
+    [nodesById, onItemOptionSelect]
   );
 
   const registerRowRef = useCallback((id: string, element: HTMLButtonElement | null) => {
@@ -418,7 +561,7 @@ export function TreeExplorer({
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      if (event.target instanceof HTMLInputElement) {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) {
         return;
       }
       if (visibleRows.length === 0) {
@@ -534,23 +677,32 @@ export function TreeExplorer({
               return null;
             }
             const hasChildren = (childrenById[node.id]?.length ?? 0) > 0;
-            const icon = renderIcon ? renderIcon(node) : getIcon ? getIcon(node.type) : defaultIcon(node.type);
+            const mainIcon = renderIcon ? renderIcon(node) : getIcon ? getIcon(node.type) : defaultIcon(node.type);
             return (
               <TreeRow
                 key={virtualItem.key}
                 id={node.id}
-                node={node}
+                name={node.name}
                 depth={item.depth}
                 start={virtualItem.start}
                 hasChildren={hasChildren}
                 selected={selectedSet.has(node.id)}
                 expanded={expandedSet.has(node.id)}
                 queryActive={query.length > 0}
-                icon={icon}
+                dragging={draggingIds.includes(node.id)}
+                dropTarget={dropTargetId === node.id}
+                mainIcon={mainIcon}
+                extraIcons={getItemIcons?.(node) ?? []}
+                options={getItemOptions?.(node) ?? []}
                 rightSlot={renderRightSlot?.(node)}
                 onClick={handleRowClick}
                 onDoubleClick={handleRowDoubleClick}
                 onToggle={handleRowToggle}
+                onDragStart={handleRowDragStart}
+                onDragOver={handleRowDragOver}
+                onDrop={handleRowDrop}
+                onDragEnd={handleRowDragEnd}
+                onOptionSelect={handleOptionSelect}
                 registerRowRef={registerRowRef}
               />
             );

@@ -69,6 +69,10 @@ export function ExplorerDemo() {
       selectedIds={['mesh']}
       onExpandedChange={(ids) => console.log(ids)}
       onSelectedChange={(ids) => console.log(ids)}
+      onMoveNodes={(sourceIds, targetId) => console.log(sourceIds, targetId)}
+      getItemIcons={(node) => (node.type === 'mesh' ? ['M', 'L'] : [])}
+      getItemOptions={() => [{ id: 'rename', label: 'Rename' }]}
+      onItemOptionSelect={(node, optionId) => console.log(node.id, optionId)}
     />
   );
 }
@@ -81,3 +85,5 @@ Notas de rendimiento:
 - Search con debounce (200ms) y `reveal + focus` del item seleccionado.
 - Expand/collapse por doble click y por click en chevron (toggle explicito por fila).
 - Recomendado iniciar con pocos nodos expandidos en datasets grandes.
+- Soporta drag & drop (uno o varios seleccionados) via `onMoveNodes`.
+- Soporta hasta 3 iconos adicionales por item (`getItemIcons`) y menu por fila (`getItemOptions`).

@@ -25,7 +25,11 @@ Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects"
 - Renderers opcionales:
   - `getIcon(type)`
   - `renderIcon(node)`
+  - `getItemIcons(node)` (hasta 3 iconos adicionales por row)
+  - `getItemOptions(node)` + `onItemOptionSelect(node, optionId)` para dropdown por item
   - `renderRightSlot(node)`
+- DnD:
+  - `onMoveNodes(sourceIds, targetId)` para mover uno o varios items al destino.
 
 ## Interaccion y estado
 - `expanded`: `Set<string>` por ID.
@@ -37,6 +41,7 @@ Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects"
   - Click en chevron: toggle expand/collapse sin alterar seleccion.
   - Ctrl/Cmd + click: toggle por fila.
   - Shift + click: seleccion de rango visible.
+  - Drag & drop: arrastra seleccion actual (o item activo) y suelta sobre destino.
   - Doble click: expand/collapse + `onActivate`.
   - Teclado:
     - `ArrowUp/ArrowDown`: mover seleccion.
@@ -60,3 +65,5 @@ Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects"
 - Target de trabajo: hasta 50k nodos.
 - Con virtualizacion activa solo se renderiza la ventana visible + overscan.
 - Condicion de aceptacion: scroll y seleccion sin freeze perceptible en entorno de desarrollo Storybook.
+- UI editor-like:
+  - Row ancha, tipografia compacta, lineas de nivel, icono expand `+/-`, transicion sutil en toggle.

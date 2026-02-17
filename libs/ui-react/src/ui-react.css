@@ -175,6 +175,7 @@
   gap: 10px;
   padding: 10px;
   min-height: 420px;
+  min-width: 420px;
 }
 
 .lu-tree-header {
@@ -213,12 +214,13 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-default);
   background: color-mix(in oklab, var(--surface) 92%, transparent);
-  min-height: 260px;
+  min-height: 300px;
 }
 
 .lu-tree-list-inner {
   position: relative;
   width: 100%;
+  transition: height 180ms ease;
 }
 
 .lu-tree-row {
@@ -227,7 +229,7 @@
   width: 100%;
   height: 34px;
   display: grid;
-  grid-template-columns: 14px 20px 1fr auto;
+  grid-template-columns: 14px auto minmax(220px, 1fr) auto auto;
   align-items: center;
   gap: 8px;
   border: 1px solid transparent;
@@ -236,6 +238,7 @@
   color: var(--text);
   text-align: left;
   padding-inline-end: 10px;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease, transform 140ms ease;
 }
 
 .lu-tree-row:hover {
@@ -250,9 +253,44 @@
   box-shadow: 0 0 12px var(--glow-strong);
 }
 
+.lu-tree-row.is-drop-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-tree-row.is-dragging {
+  opacity: 0.65;
+}
+
 .lu-tree-row-toggle {
   color: var(--text2);
   font-size: 0.72rem;
+  min-width: 12px;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.lu-tree-row-toggle.is-open {
+  transform: scale(1.05);
+  color: var(--text);
+}
+
+.lu-tree-row::before {
+  content: '';
+  position: absolute;
+  inset: 6px auto 6px 0;
+  width: calc(var(--lu-depth, 0) * 14px);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 12px,
+    color-mix(in oklab, var(--border) 72%, transparent) 12px 13px
+  );
+  pointer-events: none;
+}
+
+.lu-tree-row-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .lu-tree-row-icon {
@@ -269,12 +307,30 @@
   font-weight: 700;
 }
 
+.lu-tree-row-icon-alt {
+  min-width: 16px;
+  min-height: 16px;
+  font-size: 0.58rem;
+}
+
 .lu-tree-row-label {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-size: 0.82rem;
 }
 
 .lu-tree-row-right {
   color: var(--text2);
+}
+
+.lu-tree-row-menu {
+  min-height: 24px;
+  max-width: 132px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface2) 90%, transparent);
+  color: var(--text2);
+  font-size: 0.74rem;
+  padding-inline: 6px;
 }
