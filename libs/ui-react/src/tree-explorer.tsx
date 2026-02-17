@@ -1,5 +1,6 @@
 import {
   memo,
+  startTransition,
   useCallback,
   useEffect,
   useMemo,
@@ -74,6 +75,7 @@ type TreeRowProps = {
   mainIcon: ReactNode;
   extraIcons: ReactNode[];
   options: TreeItemOption[];
+  menuOpen: boolean;
   rightSlot?: ReactNode;
   onClick: (event: MouseEvent, id: string) => void;
   onDoubleClick: (id: string, hasChildren: boolean) => void;
@@ -83,7 +85,8 @@ type TreeRowProps = {
   onDrop: (event: DragEvent, id: string) => void;
   onDragEnd: () => void;
   onOptionSelect: (nodeId: string, optionId: string) => void;
-  registerRowRef: (id: string, element: HTMLButtonElement | null) => void;
+  onMenuToggle: (nodeId: string) => void;
+  registerRowRef: (id: string, element: HTMLDivElement | null) => void;
 };
 
 const ASSET_TYPES = new Set(['asset', 'material', 'texture', 'image', 'audio', 'video', 'font', 'file']);
@@ -102,6 +105,7 @@ const TreeRow = memo(function TreeRow({
   mainIcon,
   extraIcons,
   options,
+  menuOpen,
   rightSlot,
   onClick,
   onDoubleClick,
@@ -111,25 +115,28 @@ const TreeRow = memo(function TreeRow({
   onDrop,
   onDragEnd,
   onOptionSelect,
+  onMenuToggle,
   registerRowRef
 }: TreeRowProps) {
   return (
-    <button
+    <div
       ref={(element) => registerRowRef(id, element)}
-      type="button"
+      role="button"
+      tabIndex={-1}
       draggable
       className={[
         'lu-tree-row',
         'lu-focus',
         selected ? 'is-selected' : '',
         dragging ? 'is-dragging' : '',
-        dropTarget ? 'is-drop-target' : ''
+        dropTarget ? 'is-drop-target' : '',
+        menuOpen ? 'is-menu-open' : ''
       ]
         .filter(Boolean)
         .join(' ')}
       style={{
         transform: `translateY(${start}px)`,
-        paddingInlineStart: `${10 + depth * 14}px`,
+        ['--lu-indent' as string]: `${depth * 12}px`,
         ['--lu-depth' as string]: String(depth)
       }}
       onClick={(event) => onClick(event, id)}
@@ -140,53 +147,69 @@ const TreeRow = memo(function TreeRow({
       onDragEnd={onDragEnd}
       data-id={id}
     >
-      <span
-        className={['lu-tree-row-toggle', expanded ? 'is-open' : ''].filter(Boolean).join(' ')}
-        aria-hidden="true"
-        data-role="toggle"
-        onClick={(event) => {
-          event.stopPropagation();
-          onToggle(id, hasChildren);
-        }}
-      >
-        {hasChildren ? (expanded || queryActive ? '-' : '+') : ''}
-      </span>
-      <span className="lu-tree-row-icons" aria-hidden="true">
-        <span className="lu-tree-row-icon">{mainIcon}</span>
-        {extraIcons.slice(0, 3).map((icon, index) => (
-          <span className="lu-tree-row-icon lu-tree-row-icon-alt" key={`${id}-icon-${index}`}>
-            {icon}
-          </span>
-        ))}
-      </span>
-      <span className="lu-tree-row-label" title={name}>
-        {name}
-      </span>
-      <span className="lu-tree-row-right">{rightSlot}</span>
-      {options.length > 0 ? (
-        <select
-          className="lu-tree-row-menu lu-focus"
-          aria-label={`Actions for ${name}`}
-          defaultValue=""
-          onClick={(event) => event.stopPropagation()}
-          onChange={(event) => {
+      <div className="lu-tree-row-shell">
+        <span
+          className={['lu-tree-row-toggle', expanded ? 'is-open' : ''].filter(Boolean).join(' ')}
+          aria-hidden="true"
+          data-role="toggle"
+          onClick={(event) => {
             event.stopPropagation();
-            if (!event.target.value) {
-              return;
-            }
-            onOptionSelect(id, event.target.value);
-            event.target.value = '';
+            onToggle(id, hasChildren);
           }}
         >
-          <option value="">...</option>
-          {options.map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      ) : null}
-    </button>
+          {hasChildren ? (expanded || queryActive ? '-' : '+') : ''}
+        </span>
+        <span className="lu-tree-row-icon" aria-hidden="true">
+          {mainIcon}
+        </span>
+        <span className="lu-tree-row-label-wrap">
+          <span className="lu-tree-row-label" title={name}>
+            {name}
+          </span>
+          <span className="lu-tree-row-label-icons" aria-hidden="true">
+            {extraIcons.slice(0, 3).map((icon, index) => (
+              <span className="lu-tree-row-icon lu-tree-row-icon-alt" key={`${id}-icon-${index}`}>
+                {icon}
+              </span>
+            ))}
+          </span>
+        </span>
+        <span className="lu-tree-row-right">{rightSlot}</span>
+        {options.length > 0 ? (
+          <span className="lu-tree-row-menu-wrap">
+            <button
+              type="button"
+              className="lu-tree-row-menu-trigger lu-focus"
+              aria-label={`Open menu for ${name}`}
+              data-role="menu-trigger"
+              onClick={(event) => {
+                event.stopPropagation();
+                onMenuToggle(id);
+              }}
+            >
+              ...
+            </button>
+            <div
+              className={['lu-tree-row-menu', menuOpen ? 'is-open' : ''].filter(Boolean).join(' ')}
+              onClick={(event) => event.stopPropagation()}
+            >
+              {options.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  className="lu-tree-row-menu-item"
+                  onClick={() => onOptionSelect(id, option.id)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </span>
+        ) : (
+          <span />
+        )}
+      </div>
+    </div>
   );
 });
 
@@ -196,14 +219,30 @@ function isAssetNode(node: TreeExplorerNode) {
 
 function defaultIcon(type: string) {
   const key = type.toLowerCase();
-  if (key.includes('light')) return 'L';
-  if (key.includes('mesh')) return 'M';
-  if (key.includes('camera')) return 'C';
-  if (key.includes('group')) return 'G';
-  if (key.includes('material')) return 'MT';
-  if (key.includes('texture')) return 'TX';
-  if (key.includes('scene')) return 'SC';
-  return 'N';
+  const glyph = key.includes('scene')
+    ? 'S'
+    : key.includes('light')
+      ? 'L'
+      : key.includes('group')
+        ? 'G'
+        : key.includes('camera')
+          ? 'C'
+          : key.includes('mesh')
+            ? 'M'
+            : key.includes('material')
+              ? 'MT'
+              : key.includes('texture')
+                ? 'TX'
+                : 'N';
+
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <text x="12" y="15.2" textAnchor="middle" fontSize="8" fill="currentColor" stroke="none">
+        {glyph}
+      </text>
+    </svg>
+  );
 }
 
 function normalizeSet(ids?: string[]) {
@@ -256,6 +295,8 @@ function parseDraggedIds(event: DragEvent) {
     .filter(Boolean);
 }
 
+type NavigationDirection = 'up' | 'down';
+
 export function TreeExplorer({
   nodesById,
   childrenById,
@@ -287,9 +328,13 @@ export function TreeExplorer({
   const [activeTab, setActiveTab] = useState<'objects' | 'assets'>('objects');
   const [queryInput, setQueryInput] = useState('');
   const [query, setQuery] = useState('');
+  const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
   const [draggingIds, setDraggingIds] = useState<string[]>([]);
   const [dropTargetId, setDropTargetId] = useState<string | null>(null);
-  const rowRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const rowRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const holdDirectionRef = useRef<NavigationDirection | null>(null);
+  const holdRafRef = useRef<number | null>(null);
+  const holdLastTsRef = useRef(0);
 
   useEffect(() => {
     if (isExpandedControlled) {
@@ -309,6 +354,15 @@ export function TreeExplorer({
     const timer = window.setTimeout(() => setQuery(queryInput.trim().toLowerCase()), 200);
     return () => window.clearTimeout(timer);
   }, [queryInput]);
+
+  useEffect(() => {
+    if (!menuOpenId) {
+      return;
+    }
+    const onPointerDown = () => setMenuOpenId(null);
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => window.removeEventListener('pointerdown', onPointerDown);
+  }, [menuOpenId]);
 
   const expandedSet = useMemo(
     () => (isExpandedControlled ? normalizeSet(expandedIds) : internalExpanded),
@@ -366,11 +420,13 @@ export function TreeExplorer({
   const emitSelected = useCallback(
     (next: Set<string>, nextAnchor: string | null) => {
       const ids = Array.from(next);
-      if (!isSelectedControlled) {
-        setInternalSelected(next);
-      }
-      setSelectedAnchor(nextAnchor);
-      onSelectedChange?.(ids);
+      startTransition(() => {
+        if (!isSelectedControlled) {
+          setInternalSelected(next);
+        }
+        setSelectedAnchor(nextAnchor);
+        onSelectedChange?.(ids);
+      });
     },
     [isSelectedControlled, onSelectedChange]
   );
@@ -410,7 +466,7 @@ export function TreeExplorer({
       for (let idx = from; idx <= to; idx += 1) {
         next.add(visibleRows[idx].id);
       }
-      emitSelected(next, selectedAnchor);
+      startTransition(() => emitSelected(next, selectedAnchor));
     },
     [selectedAnchor, indexById, visibleRows, selectSingle, emitSelected]
   );
@@ -418,9 +474,10 @@ export function TreeExplorer({
   const handleRowClick = useCallback(
     (event: MouseEvent, id: string) => {
       const target = event.target as HTMLElement | null;
-      if (target?.closest('[data-role="toggle"]') || target?.closest('.lu-tree-row-menu')) {
+      if (target?.closest('[data-role="toggle"]') || target?.closest('[data-role="menu-trigger"]') || target?.closest('.lu-tree-row-menu')) {
         return;
       }
+      setMenuOpenId(null);
       if (event.shiftKey) {
         selectRange(id);
         return;
@@ -510,18 +567,34 @@ export function TreeExplorer({
       if (!node) {
         return;
       }
+      setMenuOpenId(null);
       onItemOptionSelect?.(node, optionId);
     },
     [nodesById, onItemOptionSelect]
   );
 
-  const registerRowRef = useCallback((id: string, element: HTMLButtonElement | null) => {
+  const handleMenuToggle = useCallback((nodeId: string) => {
+    setMenuOpenId((prev) => (prev === nodeId ? null : nodeId));
+  }, []);
+
+  const registerRowRef = useCallback((id: string, element: HTMLDivElement | null) => {
     if (!element) {
       rowRefs.current.delete(id);
       return;
     }
     rowRefs.current.set(id, element);
   }, []);
+
+  const stopHoldNavigation = useCallback(() => {
+    holdDirectionRef.current = null;
+    holdLastTsRef.current = 0;
+    if (holdRafRef.current !== null) {
+      window.cancelAnimationFrame(holdRafRef.current);
+      holdRafRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => stopHoldNavigation, [stopHoldNavigation]);
 
   const parentRef = useRef<HTMLDivElement | null>(null);
   const rowVirtualizer = useVirtualizer({
@@ -569,6 +642,32 @@ export function TreeExplorer({
       }
       const currentId = selectedAnchor && indexById.has(selectedAnchor) ? selectedAnchor : visibleRows[0].id;
       const currentIndex = indexById.get(currentId) ?? 0;
+      const moveSelectionBy = (direction: NavigationDirection) => {
+        const delta = direction === 'down' ? 1 : -1;
+        const nextIndex = Math.min(Math.max(currentIndex + delta, 0), visibleRows.length - 1);
+        selectSingle(visibleRows[nextIndex].id);
+      };
+
+      const startHoldNavigation = (direction: NavigationDirection) => {
+        holdDirectionRef.current = direction;
+        if (holdRafRef.current !== null) {
+          return;
+        }
+        holdLastTsRef.current = performance.now();
+        const tick = (ts: number) => {
+          const activeDirection = holdDirectionRef.current;
+          if (!activeDirection) {
+            holdRafRef.current = null;
+            return;
+          }
+          if (ts - holdLastTsRef.current >= 48) {
+            moveSelectionBy(activeDirection);
+            holdLastTsRef.current = ts;
+          }
+          holdRafRef.current = window.requestAnimationFrame(tick);
+        };
+        holdRafRef.current = window.requestAnimationFrame(tick);
+      };
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'a') {
         event.preventDefault();
@@ -578,14 +677,18 @@ export function TreeExplorer({
 
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        const nextIndex = Math.min(currentIndex + 1, visibleRows.length - 1);
-        selectSingle(visibleRows[nextIndex].id);
+        if (!event.repeat) {
+          moveSelectionBy('down');
+        }
+        startHoldNavigation('down');
         return;
       }
       if (event.key === 'ArrowUp') {
         event.preventDefault();
-        const nextIndex = Math.max(currentIndex - 1, 0);
-        selectSingle(visibleRows[nextIndex].id);
+        if (!event.repeat) {
+          moveSelectionBy('up');
+        }
+        startHoldNavigation('up');
         return;
       }
       if (event.key === 'ArrowLeft') {
@@ -612,8 +715,11 @@ export function TreeExplorer({
         }
         selectSingle(children[0]);
       }
+      if (event.key === 'Escape') {
+        stopHoldNavigation();
+      }
     },
-    [childrenById, emitSelected, expandedSet, indexById, nodesById, selectSingle, selectedAnchor, toggleExpand, visibleRows]
+    [childrenById, emitSelected, expandedSet, indexById, nodesById, selectSingle, selectedAnchor, stopHoldNavigation, toggleExpand, visibleRows]
   );
 
   const selectedScene = scene ?? scenes[0] ?? 'Scene';
@@ -623,6 +729,12 @@ export function TreeExplorer({
       className={['lu-tree-explorer', 'lu-card', className].filter(Boolean).join(' ')}
       style={style}
       onKeyDown={handleKeyDown}
+      onKeyUp={(event) => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          stopHoldNavigation();
+        }
+      }}
+      onBlur={stopHoldNavigation}
       tabIndex={0}
     >
       <header className="lu-tree-header">
@@ -694,6 +806,7 @@ export function TreeExplorer({
                 mainIcon={mainIcon}
                 extraIcons={getItemIcons?.(node) ?? []}
                 options={getItemOptions?.(node) ?? []}
+                menuOpen={menuOpenId === node.id}
                 rightSlot={renderRightSlot?.(node)}
                 onClick={handleRowClick}
                 onDoubleClick={handleRowDoubleClick}
@@ -703,6 +816,7 @@ export function TreeExplorer({
                 onDrop={handleRowDrop}
                 onDragEnd={handleRowDragEnd}
                 onOptionSelect={handleOptionSelect}
+                onMenuToggle={handleMenuToggle}
                 registerRowRef={registerRowRef}
               />
             );

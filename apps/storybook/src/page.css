@@ -47,7 +47,7 @@ body {
 
 .story-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
   gap: 14px;
 }
 
@@ -102,5 +102,5 @@ body {
 
 .lu-tree-scene-panel {
   min-height: 480px;
-  min-width: 460px;
+  min-width: 350px;
 }

@@ -175,7 +175,9 @@
   gap: 10px;
   padding: 10px;
   min-height: 420px;
-  min-width: 420px;
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
 }
 
 .lu-tree-header {
@@ -228,17 +230,42 @@
   left: 0;
   width: 100%;
   height: 34px;
-  display: grid;
-  grid-template-columns: 14px auto minmax(220px, 1fr) auto auto;
-  align-items: center;
-  gap: 8px;
+  display: block;
   border: 1px solid transparent;
   border-radius: var(--radius-compact);
   background: transparent;
+  z-index: 1;
+  cursor: default;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.lu-tree-row::before {
+  content: '';
+  position: absolute;
+  inset: 6px auto 6px 0;
+  width: var(--lu-indent, 0px);
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 10px,
+    color-mix(in oklab, var(--border) 72%, transparent) 10px 11px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lu-tree-row-shell {
+  position: relative;
+  margin-left: var(--lu-indent, 0px);
+  width: calc(100% - var(--lu-indent, 0px));
+  height: 100%;
+  display: grid;
+  grid-template-columns: 14px 20px minmax(0, 1fr) 64px 20px;
+  align-items: center;
+  gap: 8px;
   color: var(--text);
   text-align: left;
   padding-inline-end: 10px;
-  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease, transform 140ms ease;
+  z-index: 1;
 }
 
 .lu-tree-row:hover {
@@ -253,6 +280,10 @@
   box-shadow: 0 0 12px var(--glow-strong);
 }
 
+.lu-tree-row.is-menu-open {
+  z-index: 6;
+}
+
 .lu-tree-row.is-drop-target {
   border-color: var(--accent);
   box-shadow: 0 0 10px var(--glow);
@@ -263,34 +294,20 @@
 }
 
 .lu-tree-row-toggle {
+  width: 12px;
+  min-width: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--text2);
   font-size: 0.72rem;
-  min-width: 12px;
+  line-height: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   transition: transform 150ms ease, color 150ms ease;
 }
 
 .lu-tree-row-toggle.is-open {
-  transform: scale(1.05);
   color: var(--text);
-}
-
-.lu-tree-row::before {
-  content: '';
-  position: absolute;
-  inset: 6px auto 6px 0;
-  width: calc(var(--lu-depth, 0) * 14px);
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0 12px,
-    color-mix(in oklab, var(--border) 72%, transparent) 12px 13px
-  );
-  pointer-events: none;
-}
-
-.lu-tree-row-icons {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
 .lu-tree-row-icon {
@@ -308,9 +325,22 @@
 }
 
 .lu-tree-row-icon-alt {
-  min-width: 16px;
-  min-height: 16px;
-  font-size: 0.58rem;
+  min-width: 20px;
+  min-height: 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text2);
+  font-size: 0.88rem;
+  line-height: 1;
+}
+
+.lu-tree-row-label-wrap {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .lu-tree-row-label {
@@ -320,17 +350,84 @@
   font-size: 0.82rem;
 }
 
+.lu-tree-row-label-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .lu-tree-row-right {
+  width: 64px;
   color: var(--text2);
+  margin-inline-start: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.lu-tree-row-right .lu-tag {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.72rem;
+  justify-content: center;
+}
+
+.lu-tree-row-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  z-index: 7;
+}
+
+.lu-tree-row-menu-trigger {
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface2) 90%, transparent);
+  color: var(--text2);
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 0;
 }
 
 .lu-tree-row-menu {
-  min-height: 24px;
-  max-width: 132px;
+  position: absolute;
+  top: 22px;
+  right: 0;
+  min-width: 116px;
+  display: none;
+  grid-template-columns: 1fr;
   border: 1px solid var(--border);
   border-radius: var(--radius-compact);
-  background: color-mix(in oklab, var(--surface2) 90%, transparent);
+  background: color-mix(in oklab, var(--surface2) 94%, transparent);
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+
+.lu-tree-row-menu.is-open {
+  display: grid;
+}
+
+.lu-tree-row-menu-item {
+  min-height: 28px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
   color: var(--text2);
+  text-align: left;
+  padding-inline: 8px;
   font-size: 0.74rem;
-  padding-inline: 6px;
+}
+
+.lu-tree-row-menu-item:last-child {
+  border-bottom: 0;
+}
+
+.lu-tree-row-menu-item:hover {
+  background: color-mix(in oklab, var(--surface) 70%, var(--accent) 30%);
+  color: var(--text);
 }

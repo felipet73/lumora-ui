@@ -83,6 +83,8 @@ Notas de rendimiento:
 - Altura de fila fija (34px) para calculo estable del viewport.
 - Filas memoizadas (`React.memo`) para reducir re-render en scroll/seleccion.
 - Search con debounce (200ms) y `reveal + focus` del item seleccionado.
+- Teclas mantenidas (ArrowUp/ArrowDown) con loop controlado (`requestAnimationFrame`).
+- Seleccion por rango (Shift) ejecutada en `startTransition` para mejor respuesta en listas grandes.
 - Expand/collapse por doble click y por click en chevron (toggle explicito por fila).
 - Recomendado iniciar con pocos nodos expandidos en datasets grandes.
 - Soporta drag & drop (uno o varios seleccionados) via `onMoveNodes`.

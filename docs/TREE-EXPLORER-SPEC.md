@@ -10,6 +10,8 @@ Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects"
 - Cache de visibles: `visibleRows` se recalcula solo cuando cambia `data`, `expanded` o `search/tab`.
 - Fila fija: `34px` por fila para mantener estimacion estable y evitar layout thrashing.
 - Filas memoizadas: componente `Row` con `React.memo` y props minimas (`id`, `depth`, `selected`, `expanded`).
+- Navegacion con teclas mantenidas: loop con `requestAnimationFrame` y throttling (~48ms) para evitar bursts de eventos.
+- Rango (Shift) aplicado en `startTransition` para reducir bloqueos perceptibles en rangos grandes.
 
 ## Contrato de datos publico
 - `nodesById: Record<string, { id, name, type, parentId? }>`
@@ -67,3 +69,5 @@ Definir un TreeExplorer de alto rendimiento para paneles tipo "Scenes / Objects"
 - Condicion de aceptacion: scroll y seleccion sin freeze perceptible en entorno de desarrollo Storybook.
 - UI editor-like:
   - Row ancha, tipografia compacta, lineas de nivel, icono expand `+/-`, transicion sutil en toggle.
+- Perf observability:
+  - Story `TreeExplorer/50k` registra `performance.mark/measure` para commits de seleccion y expand/collapse.

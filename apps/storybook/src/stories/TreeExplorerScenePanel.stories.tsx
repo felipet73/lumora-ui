@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Panel, SidebarShell, TreeExplorer } from '@lumora/ui-react';
 import { makeTreeDataset, moveNodes } from './treeExplorerData';
+import { EyeOffIcon, EyeOpenIcon, LinkIcon, LockIcon, TypeIcon } from './treeExplorerIcons';
 
 export function TreeExplorerScenePanelStory() {
   const dataset = useMemo(() => makeTreeDataset(1200), []);
@@ -22,15 +23,18 @@ export function TreeExplorerScenePanelStory() {
           selectedIds={selectedIds}
           onExpandedChange={setExpandedIds}
           onSelectedChange={setSelectedIds}
+          getIcon={(type) => <TypeIcon type={type} />}
           scenes={['Scenes', 'Props', 'Animations']}
           scene={scene}
           onSceneChange={setScene}
           className="lu-tree-scene-panel"
           getItemIcons={(node) => {
-            if (node.type === 'mesh') return ['M', 'L'];
-            if (node.type === 'group') return ['G'];
-            if (node.type === 'light') return ['L', 'FX', 'S'];
-            return [];
+            const numeric = Number(node.id.replace('node-', ''));
+            const eye = Number.isNaN(numeric) || numeric % 2 === 0 ? <EyeOpenIcon /> : <EyeOffIcon />;
+            if (node.type === 'mesh') return [eye, <LockIcon />, <LinkIcon />];
+            if (node.type === 'group') return [eye, <LockIcon />];
+            if (node.type === 'light') return [eye, <LinkIcon />];
+            return [eye];
           }}
           getItemOptions={() => [
             { id: 'rename', label: 'Rename' },
