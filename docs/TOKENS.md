@@ -21,11 +21,16 @@
 - `--accent`: color de accion primaria.
 - `--accent-strong`: variante fuerte para hover/active.
 - `--focus`: anillo de foco accesible.
+- `--danger`: estado de error/prohibido (linea o texto).
+- `--danger-strong`: variante fuerte para estado prohibido/critico.
 
 ### Efectos
 - `--glow`: glow base.
 - `--glow-strong`: glow intensificado para hover.
+- `--danger-glow`: glow para feedback de error/prohibido.
 - `--shadow`: sombra base.
+- `--glass-bg`: superficie translucida para patrones glass/floating.
+- `--glass-border`: borde semitransparente para componentes glass.
 
 ## Tokens de forma (apoyo)
 - `--radius-default`

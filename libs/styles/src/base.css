@@ -3,6 +3,18 @@
   outline-offset: 2px;
 }
 
+.lu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  color: var(--text2);
+}
+
+.lu-icon.is-selected {
+  color: var(--accent);
+}
+
 .lu-card {
   background: color-mix(in oklab, var(--surface) 88%, transparent);
   color: var(--text);
@@ -87,4 +99,16 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
   box-shadow: 0 0 12px var(--glow);
+}
+
+.lu-danger-text {
+  color: var(--danger);
+}
+
+.lu-danger-border {
+  border-color: var(--danger);
+}
+
+.lu-danger-glow {
+  box-shadow: 0 0 12px var(--danger-glow);
 }

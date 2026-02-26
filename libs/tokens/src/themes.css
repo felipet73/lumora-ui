@@ -20,6 +20,11 @@
   --glow: rgba(255, 255, 255, 0.45);
   --glow-strong: rgba(255, 255, 255, 0.75);
   --focus: rgba(255, 255, 255, 0.7);
+  --glass-bg: color-mix(in oklab, var(--surface2) 72%, transparent);
+  --glass-border: color-mix(in oklab, var(--border) 84%, var(--accent) 16%);
+  --danger: rgba(255, 120, 120, 0.82);
+  --danger-strong: rgba(255, 150, 150, 0.96);
+  --danger-glow: rgba(255, 120, 120, 0.55);
   --shadow: 0 0 12px var(--glow);
 }
 
@@ -36,6 +41,11 @@
   --glow: rgba(120, 170, 255, 0.45);
   --glow-strong: rgba(120, 170, 255, 0.7);
   --focus: rgba(120, 170, 255, 0.75);
+  --glass-bg: color-mix(in oklab, var(--surface2) 72%, transparent);
+  --glass-border: color-mix(in oklab, var(--border) 80%, var(--accent) 20%);
+  --danger: rgba(255, 130, 150, 0.84);
+  --danger-strong: rgba(255, 160, 180, 0.96);
+  --danger-glow: rgba(255, 130, 150, 0.5);
   --shadow: 0 0 12px var(--glow);
 }
 
@@ -52,6 +62,11 @@
   --glow: rgba(0, 255, 255, 0.5);
   --glow-strong: rgba(0, 255, 255, 0.75);
   --focus: rgba(0, 255, 255, 0.75);
+  --glass-bg: color-mix(in oklab, var(--surface2) 70%, transparent);
+  --glass-border: color-mix(in oklab, var(--border) 82%, var(--accent) 18%);
+  --danger: rgba(255, 145, 145, 0.84);
+  --danger-strong: rgba(255, 172, 172, 0.96);
+  --danger-glow: rgba(255, 120, 120, 0.52);
   --shadow: 0 0 12px var(--glow);
 }
 
@@ -69,5 +84,10 @@
   --glow: rgba(30, 80, 255, 0.2);
   --glow-strong: rgba(30, 80, 255, 0.35);
   --focus: rgba(30, 80, 255, 0.55);
+  --glass-bg: color-mix(in oklab, var(--surface2) 84%, transparent);
+  --glass-border: color-mix(in oklab, var(--border) 86%, var(--accent) 14%);
+  --danger: rgba(210, 55, 75, 0.86);
+  --danger-strong: rgba(180, 35, 55, 0.96);
+  --danger-glow: rgba(210, 55, 75, 0.28);
   --shadow: 0 0 10px var(--glow);
 }

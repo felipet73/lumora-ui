@@ -1,41 +1,80 @@
 {
-  "name": "@lumora/ui-syncfusion",
-  "version": "0.0.1",
-  "private": false,
-  "type": "module",
-  "main": "dist/index.cjs",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+    "name": "@lumora/ui-syncfusion",
+    "version": "0.0.1",
+    "private": false,
+    "type": "module",
+    "main": "dist/index.cjs",
+    "module": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        },
+        "./syncfusion-overrides.css": "./src/syncfusion-overrides.css",
+        "./next": {
+            "types": "./dist/next/index.d.ts",
+            "import": "./dist/next/index.js",
+            "require": "./dist/next/index.cjs"
+        }
     },
-    "./syncfusion-overrides.css": "./src/syncfusion-overrides.css"
-  },
-  "files": [
-    "dist",
-    "src/syncfusion-overrides.css"
-  ],
-  "scripts": {
-    "dev": "echo dev:@lumora/ui-syncfusion",
-    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
-    "lint": "eslint \"src/**/*.{ts,tsx}\"",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "echo test:@lumora/ui-syncfusion"
-  },
-  "peerDependencies": {
-    "react": "^18.3.1 || ^19.0.0",
-    "react-dom": "^18.3.1 || ^19.0.0"
-  },
-  "dependencies": {
-    "@lumora/styles": "workspace:*",
-    "@lumora/tokens": "workspace:*",
-    "@lumora/ui-react": "workspace:*"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1"
-  }
+    "files": [
+        "dist",
+        "src/syncfusion-overrides.css"
+    ],
+    "scripts": {
+        "dev": "echo dev:@lumora/ui-syncfusion",
+        "build": "tsup src/index.ts src/next/index.ts --format esm,cjs --dts --clean",
+        "lint": "eslint \"src/**/*.{ts,tsx}\"",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "test": "echo test:@lumora/ui-syncfusion"
+    },
+    "peerDependencies": {
+        "react": "^18.3.1 || ^19.0.0",
+        "react-dom": "^18.3.1 || ^19.0.0"
+    },
+    "dependencies": {
+        "@lumora/styles": "workspace:*",
+        "@lumora/tokens": "workspace:*",
+        "@lumora/ui-react": "workspace:*",
+        "@syncfusion/ej2-base": "^32.2.0",
+        "@syncfusion/ej2-buttons": "^32.2.0",
+        "@syncfusion/ej2-calendars": "^32.2.0",
+        "@syncfusion/ej2-documenteditor": "^32.2.0",
+        "@syncfusion/ej2-dropdowns": "^32.2.0",
+        "@syncfusion/ej2-gantt": "^32.2.5",
+        "@syncfusion/ej2-grids": "^32.2.0",
+        "@syncfusion/ej2-inputs": "^32.2.0",
+        "@syncfusion/ej2-kanban": "^32.2.0",
+        "@syncfusion/ej2-layouts": "^32.2.0",
+        "@syncfusion/ej2-navigations": "^32.2.0",
+        "@syncfusion/ej2-popups": "^32.2.0",
+        "@syncfusion/ej2-react-base": "^32.2.0",
+        "@syncfusion/ej2-react-buttons": "^32.2.0",
+        "@syncfusion/ej2-react-calendars": "^32.2.0",
+        "@syncfusion/ej2-react-charts": "^32.2.0",
+        "@syncfusion/ej2-react-diagrams": "^32.2.0",
+        "@syncfusion/ej2-react-documenteditor": "^32.2.0",
+        "@syncfusion/ej2-react-dropdowns": "^32.2.0",
+        "@syncfusion/ej2-react-gantt": "^32.2.5",
+        "@syncfusion/ej2-react-grids": "^32.2.0",
+        "@syncfusion/ej2-react-inputs": "^32.2.0",
+        "@syncfusion/ej2-react-kanban": "^32.2.0",
+        "@syncfusion/ej2-react-navigations": "^32.2.0",
+        "@syncfusion/ej2-react-pdfviewer": "^32.2.0",
+        "@syncfusion/ej2-react-popups": "^32.2.0",
+        "@syncfusion/ej2-react-richtexteditor": "^32.2.0",
+        "@syncfusion/ej2-react-schedule": "^32.2.0",
+        "@syncfusion/ej2-react-spreadsheet": "^32.2.0",
+        "@syncfusion/ej2-react-treegrid": "^32.2.4",
+        "@syncfusion/ej2-richtexteditor": "^32.2.0",
+        "@syncfusion/ej2-schedule": "^32.2.0",
+        "@syncfusion/ej2-spreadsheet": "^32.2.0",
+        "@syncfusion/ej2-treegrid": "^32.2.4"
+    },
+    "devDependencies": {
+        "@types/react": "^18.3.12",
+        "@types/react-dom": "^18.3.1"
+    }
 }

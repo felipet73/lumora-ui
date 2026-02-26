@@ -32,7 +32,8 @@
   "dependencies": {
     "@tanstack/react-virtual": "^3.13.12",
     "@lumora/tokens": "workspace:*",
-    "@radix-ui/react-tooltip": "^1.2.8"
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "lucide-react": "^0.539.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

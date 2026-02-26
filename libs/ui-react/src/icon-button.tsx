@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Button } from './button';
 
 export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -7,9 +7,13 @@ export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'neutral' | 'accent';
 };
 
-export function IconButton({ icon, label, variant = 'neutral', className = '', ...props }: IconButtonProps) {
+export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+  { icon, label, variant = 'neutral', className = '', ...props }: IconButtonProps,
+  ref
+) {
   return (
     <Button
+      ref={ref}
       aria-label={label}
       title={label}
       variant={variant}
@@ -19,4 +23,4 @@ export function IconButton({ icon, label, variant = 'neutral', className = '', .
       {icon}
     </Button>
   );
-}
+});

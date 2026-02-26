@@ -53,33 +53,3 @@ export function LinkIcon() {
     </IconWrap>
   );
 }
-
-export function TypeIcon({ type }: { type: string }) {
-  const key = type.toLowerCase();
-  const glyph = key.includes('scene')
-    ? 'S'
-    : key.includes('light')
-      ? 'L'
-      : key.includes('group')
-        ? 'G'
-        : key.includes('camera')
-          ? 'C'
-          : key.includes('mesh')
-            ? 'M'
-            : key.includes('material')
-              ? 'MT'
-              : key.includes('texture')
-                ? 'TX'
-                : 'N';
-
-  return (
-    <IconWrap title={type}>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="12" cy="12" r="9" />
-        <text x="12" y="15.2" textAnchor="middle" fontSize="8" fill="currentColor" stroke="none">
-          {glyph}
-        </text>
-      </svg>
-    </IconWrap>
-  );
-}

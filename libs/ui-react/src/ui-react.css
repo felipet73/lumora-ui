@@ -16,6 +16,24 @@
   padding: 0;
 }
 
+.lu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  stroke-width: 1.9;
+  transition: color 120ms ease, transform 120ms ease, filter 120ms ease;
+}
+
+.lu-icon.is-selected {
+  color: var(--accent);
+}
+
+.lu-icon.is-disabled {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
 .lu-input-shell {
   display: grid;
   gap: 6px;
@@ -157,17 +175,18 @@
 
 .lu-tooltip-content {
   max-width: 220px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-border, var(--border));
   border-radius: var(--radius-compact);
-  background: color-mix(in oklab, var(--surface2) 94%, transparent);
+  background: color-mix(in oklab, var(--glass-bg, var(--surface2)) 88%, transparent);
   color: var(--text);
-  box-shadow: var(--shadow);
+  box-shadow: 0 0 8px var(--glow), var(--shadow);
   padding: 8px 10px;
   font-size: 0.85rem;
+  z-index: 1200;
 }
 
 .lu-tooltip-arrow {
-  fill: color-mix(in oklab, var(--surface2) 94%, transparent);
+  fill: color-mix(in oklab, var(--glass-bg, var(--surface2)) 88%, transparent);
 }
 
 .lu-tree-explorer {
@@ -211,7 +230,32 @@
   box-shadow: var(--shadow);
 }
 
+.lu-tree-quick-actions {
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}
+
+.lu-tree-quick-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lu-tree-quick-actions-inline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+
+.lu-tree-quick-action-btn {
+  min-height: 30px;
+  padding-inline: 10px;
+  font-size: 0.75rem;
+}
+
 .lu-tree-list {
+  position: relative;
   overflow: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-default);
@@ -223,6 +267,381 @@
   position: relative;
   width: 100%;
   transition: height 180ms ease;
+}
+
+.lu-tree-list-inner.is-muted {
+  opacity: 0.42;
+  filter: saturate(0.7);
+  transition: height 180ms ease, opacity 140ms ease, filter 140ms ease;
+}
+
+.lu-tree-loading {
+  min-height: 300px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+
+.lu-tree-list-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--surface) 38%, transparent);
+  backdrop-filter: blur(0.8px);
+  -webkit-backdrop-filter: blur(0.8px);
+  z-index: 3;
+  border-radius: inherit;
+}
+
+.lu-tree-list-overlay.is-searching {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface2) 38%, transparent) 0%,
+      color-mix(in oklab, var(--surface) 28%, transparent) 100%
+    );
+}
+
+.lu-tree-overlay-head {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lu-tree-overlay-badge {
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid color-mix(in oklab, var(--border) 44%, var(--accent) 56%);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface2) 84%, transparent);
+  box-shadow: 0 0 8px var(--glow);
+  color: var(--text2);
+  font-size: 0.72rem;
+  padding-inline: 8px;
+}
+
+.lu-tree-overlay-content {
+  min-height: 0;
+}
+
+.lu-apu-inspector {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 560px;
+  width: min(860px, 100%);
+  overflow: hidden;
+}
+
+.lu-apu-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+}
+
+.lu-apu-head-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.lu-apu-head-classification {
+  display: grid;
+  gap: 8px;
+}
+
+.lu-apu-view-toggle {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.lu-apu-view-toggle .lu-apu-mini-btn.is-active {
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
+  color: var(--text);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-apu-classification-select {
+  min-height: 30px;
+  font-size: 0.76rem;
+}
+
+.lu-apu-mapped {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lu-apu-mapped-label {
+  color: var(--text2);
+  font-size: 0.74rem;
+}
+
+.lu-apu-notice {
+  color: var(--text2);
+  font-size: 0.72rem;
+}
+
+.lu-apu-head-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lu-apu-context,
+.lu-apu-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lu-apu-list {
+  position: relative;
+  overflow: auto;
+  min-height: 420px;
+}
+
+.lu-apu-list-inner {
+  position: relative;
+  width: 100%;
+}
+
+.lu-apu-virtual-row {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  padding: 6px 10px;
+}
+
+.lu-apu-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+  box-shadow: var(--shadow);
+  padding: 8px;
+}
+
+.lu-apu-row.is-selected {
+  border-color: color-mix(in oklab, var(--border) 28%, var(--accent) 72%);
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-apu-expand-btn {
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+}
+
+.lu-apu-main {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.lu-apu-name {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.22;
+  max-height: 2.44em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lu-apu-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lu-apu-version {
+  min-height: 28px;
+  max-width: 190px;
+  font-size: 0.74rem;
+}
+
+.lu-apu-expanded {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  background: color-mix(in oklab, var(--surface2) 90%, transparent);
+  padding: 8px;
+  max-height: 340px;
+  overflow: auto;
+}
+
+.lu-apu-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+}
+
+.lu-apu-group-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding: 6px;
+}
+
+.lu-apu-group-toggle {
+  justify-content: flex-start;
+  min-height: 28px;
+  font-size: 0.75rem;
+}
+
+.lu-apu-group-lines {
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+}
+
+.lu-apu-line-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) auto 72px 82px 88px auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.lu-apu-line-name {
+  min-width: 0;
+  color: var(--text2);
+  font-size: 0.74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-apu-inline-input {
+  min-height: 28px;
+  font-size: 0.72rem;
+  padding-inline: 8px;
+}
+
+.lu-apu-line-subtotal {
+  color: var(--text);
+  font-size: 0.74rem;
+  text-align: right;
+}
+
+.lu-apu-line-actions {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.lu-apu-mini-btn {
+  min-height: 28px;
+  font-size: 0.7rem;
+  padding-inline: 8px;
+}
+
+.lu-apu-searching {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid color-mix(in oklab, var(--border) 40%, var(--accent) 60%);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+  box-shadow: 0 0 8px var(--glow);
+  color: var(--text2);
+  font-size: 0.72rem;
+  padding-inline: 8px;
+}
+
+.lu-tree-loading-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text2);
+  font-size: 0.76rem;
+}
+
+.lu-tree-loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in oklab, var(--border) 78%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 999px;
+  animation: lu-tree-spin 0.9s linear infinite;
+}
+
+.lu-tree-skeleton-list {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.lu-tree-skeleton-row {
+  height: 34px;
+  display: grid;
+  grid-template-columns: 14px 20px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 4px;
+}
+
+.lu-tree-skeleton-toggle,
+.lu-tree-skeleton-icon,
+.lu-tree-skeleton-label,
+.lu-tree-skeleton-right {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--surface2) 78%, transparent) 15%,
+    color-mix(in oklab, var(--accent) 18%, transparent) 50%,
+    color-mix(in oklab, var(--surface2) 78%, transparent) 85%
+  );
+  background-size: 200% 100%;
+  animation: lu-tree-skeleton-wave 1.3s ease-in-out infinite;
+}
+
+.lu-tree-skeleton-toggle {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-inline-start: var(--lu-skeleton-offset, 0px);
+}
+
+.lu-tree-skeleton-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+}
+
+.lu-tree-skeleton-label {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.lu-tree-skeleton-right {
+  width: 56px;
+  height: 18px;
+  border-radius: 999px;
+  justify-self: end;
 }
 
 .lu-tree-row {
@@ -237,6 +656,7 @@
   z-index: 1;
   cursor: default;
   transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease, transform 140ms ease;
+  user-select: none;
 }
 
 .lu-tree-row::before {
@@ -284,13 +704,114 @@
   z-index: 6;
 }
 
-.lu-tree-row.is-drop-target {
-  border-color: var(--accent);
+.lu-tree-row.is-dragging {
+  opacity: 1;
+  border-color: color-mix(in oklab, var(--border) 25%, var(--accent) 75%);
+  background: color-mix(in oklab, var(--surface2) 76%, var(--accent) 24%);
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-tree-drag-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface2) 84%, var(--accent) 16%);
+  color: var(--text);
+  box-shadow: 0 0 10px var(--glow);
+  font-size: 0.74rem;
+  padding: 6px 8px;
+}
+
+.lu-tree-drag-banner.is-fixed {
+  justify-self: end;
+  max-width: 220px;
+}
+
+.lu-tree-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-9999px, -9999px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 9999;
+  border: 1px solid color-mix(in oklab, var(--border) 24%, var(--accent) 76%);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface2) 78%, var(--accent) 22%);
+  color: var(--text);
+  box-shadow: 0 0 12px var(--glow-strong);
+  font-size: 0.74rem;
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+
+.lu-tree-drag-preview-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.lu-tree-drag-preview-count {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.lu-tree-drag-preview-label {
+  color: var(--text);
+}
+
+.lu-tree-drag-preview-label.is-single {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lu-tree-row.is-drop-inside {
+  background: color-mix(in oklab, var(--surface2) 84%, var(--accent) 16%);
+  border-color: color-mix(in oklab, var(--border) 32%, var(--accent) 68%);
   box-shadow: 0 0 10px var(--glow);
 }
 
-.lu-tree-row.is-dragging {
-  opacity: 0.65;
+.lu-tree-row.is-drop-before::after,
+.lu-tree-row.is-drop-after::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-tree-row.is-drop-before::after {
+  top: 0;
+}
+
+.lu-tree-row.is-drop-after::after {
+  bottom: 0;
+}
+
+.lu-tree-row.is-drop-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 10px var(--danger-glow);
+}
+
+.lu-tree-row.is-drop-invalid.is-drop-inside {
+  background: color-mix(in oklab, var(--surface2) 80%, var(--danger) 20%);
+  border-color: var(--danger-strong);
+}
+
+.lu-tree-row.is-drop-invalid::after {
+  background: var(--danger);
+  box-shadow: 0 0 10px var(--danger-glow);
 }
 
 .lu-tree-row-toggle {
@@ -322,6 +843,14 @@
   color: var(--text2);
   font-size: 0.68rem;
   font-weight: 700;
+}
+
+.lu-tree-row:hover .lu-tree-row-icon .lu-icon {
+  color: var(--text);
+}
+
+.lu-tree-row.is-selected .lu-tree-row-icon .lu-icon {
+  color: var(--accent);
 }
 
 .lu-tree-row-icon-alt {
@@ -431,4 +960,1363 @@
 .lu-tree-row-menu-item:hover {
   background: color-mix(in oklab, var(--surface) 70%, var(--accent) 30%);
   color: var(--text);
+}
+
+@keyframes lu-tree-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lu-tree-skeleton-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.lu-glass-bar {
+  position: sticky;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 6px;
+  width: 100%;
+  min-height: 72px;
+  border: 1px solid color-mix(in oklab, var(--glass-border, var(--border)) 65%, transparent);
+  border-radius: 16px;
+  background: var(--glass-bg, color-mix(in oklab, var(--surface2) 76%, transparent));
+  box-shadow:
+    0 10px 30px color-mix(in oklab, var(--shadow) 45%, transparent),
+    0 0 18px var(--glow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 7px 12px;
+  overflow: visible;
+}
+
+.lu-glass-bar:hover,
+.lu-glass-bar:focus-within,
+.lu-glass-bar:has(.lu-glass-dropdown-menu.is-open),
+.lu-glass-bar:has(.lu-profile-menu.is-open) {
+  z-index: 140;
+}
+
+.lu-glass-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--text) 14%, transparent) 0%,
+    transparent 86%
+  );
+  pointer-events: none;
+}
+
+.lu-glass-bar.is-top {
+  top: 10px;
+}
+
+.lu-glass-bar.is-bottom {
+  bottom: 10px;
+}
+
+.lu-glass-main {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+}
+
+.lu-glass-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+}
+
+.lu-glass-top {
+  min-width: 0;
+}
+
+.lu-glass-bottom {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lu-glass-divider {
+  width: 1px;
+  min-height: 22px;
+  background: color-mix(in oklab, var(--glass-border, var(--border)) 70%, transparent);
+}
+
+.lu-glass-chip {
+  border: 1px solid var(--glass-border, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--glass-bg, var(--surface2)) 74%, transparent);
+  color: var(--text2);
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.lu-glass-chip:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--border) 38%, var(--accent) 62%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-breadcrumbs {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.lu-breadcrumbs-item-wrap {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lu-breadcrumbs-link {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--text2);
+  font-size: 0.78rem;
+}
+
+.lu-breadcrumbs-link.is-current {
+  color: var(--text);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--glow) 55%, transparent);
+}
+
+.lu-breadcrumbs-chip {
+  min-height: 22px;
+  padding: 0 8px;
+  border-color: color-mix(in oklab, var(--glass-border, var(--border)) 55%, transparent);
+  background: color-mix(in oklab, var(--glass-bg, var(--surface2)) 56%, transparent);
+}
+
+.lu-breadcrumbs-current-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--glow);
+}
+
+.lu-breadcrumbs-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lu-breadcrumbs-label {
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lu-breadcrumbs-sep {
+  display: inline-flex;
+  align-items: center;
+  color: color-mix(in oklab, var(--muted) 65%, transparent);
+}
+
+.lu-breadcrumbs-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.lu-glass-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.lu-glass-toolbar-strip {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.lu-toolbar-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.lu-toolbar-strip::before,
+.lu-toolbar-strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.lu-toolbar-strip::before {
+  left: 0;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--glass-bg) 92%, transparent), transparent);
+}
+
+.lu-toolbar-strip::after {
+  right: 0;
+  background: linear-gradient(270deg, color-mix(in oklab, var(--glass-bg) 92%, transparent), transparent);
+}
+
+.lu-toolbar-strip.has-left-overflow::before {
+  opacity: 1;
+}
+
+.lu-toolbar-strip.has-right-overflow::after {
+  opacity: 1;
+}
+
+.lu-toolbar-strip-viewport {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.lu-toolbar-strip-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.lu-toolbar-strip-viewport.is-grabbing {
+  cursor: grabbing;
+}
+
+.lu-toolbar-strip-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: max-content;
+}
+
+.lu-toolbar-scroll-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--glass-border, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--glass-bg) 88%, transparent);
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  flex-shrink: 0;
+}
+
+.lu-toolbar-scroll-btn.is-disabled {
+  opacity: 0.45;
+}
+
+.lu-glass-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--glass-border, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--glass-bg, var(--surface2)) 74%, transparent);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.lu-glass-tabs-pill {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  border: 1px solid color-mix(in oklab, var(--border) 22%, var(--accent) 78%);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 18%, var(--glass-bg, var(--surface2)));
+  box-shadow: 0 0 14px var(--glow-strong);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lu-glass-tabs-pill::before {
+  content: '';
+  position: absolute;
+  inset: 1px 6px auto;
+  height: 42%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--text) 18%, transparent), transparent);
+  pointer-events: none;
+}
+
+.lu-glass-tab {
+  position: relative;
+  z-index: 1;
+  min-height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text2);
+  font-size: 0.75rem;
+  padding: 0 10px;
+}
+
+.lu-glass-tab.is-active {
+  color: var(--text);
+}
+
+.lu-glass-action {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid var(--glass-border, var(--border));
+  color: var(--text2);
+  flex-shrink: 0;
+  transition: transform 120ms ease, color 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.lu-glass-action.is-icon {
+  width: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.lu-glass-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  color: var(--text);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-glass-action:active {
+  transform: translateY(0);
+  background: color-mix(in oklab, var(--glass-bg) 66%, var(--accent) 34%);
+  color: var(--accent);
+}
+
+.lu-glass-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.lu-glass-action.is-primary {
+  color: var(--text);
+  border-color: color-mix(in oklab, var(--border) 35%, var(--accent) 65%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-glass-action.is-danger {
+  color: var(--danger);
+  border-color: color-mix(in oklab, var(--border) 35%, var(--danger) 65%);
+  box-shadow: 0 0 10px var(--danger-glow);
+}
+
+.lu-glass-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  width: 16px;
+  height: 16px;
+}
+
+.lu-glass-action-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+
+.lu-glass-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lu-glass-divider-vert {
+  width: 1px;
+  min-height: 20px;
+  background: color-mix(in oklab, var(--glass-border, var(--border)) 70%, transparent);
+}
+
+.lu-glass-dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+  z-index: 80;
+}
+
+.lu-glass-dropdown-menu {
+  position: absolute;
+  top: auto;
+  bottom: calc(100% + 6px);
+  right: 0;
+  min-width: 132px;
+  display: none;
+  flex-direction: column;
+  border: 1px solid var(--glass-border, var(--border));
+  border-radius: 12px;
+  background: var(--glass-bg, color-mix(in oklab, var(--surface2) 80%, transparent));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  z-index: 160;
+}
+
+.lu-glass-dropdown-menu.is-floating {
+  position: fixed;
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: auto;
+  z-index: 1800;
+}
+
+.lu-glass-dropdown-menu.is-open {
+  display: flex;
+}
+
+.lu-glass-dropdown-item {
+  min-height: 30px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  text-align: left;
+  padding: 0 10px;
+}
+
+.lu-glass-dropdown-item:last-child {
+  border-bottom: 0;
+}
+
+.lu-glass-dropdown-item:hover {
+  background: color-mix(in oklab, var(--surface) 66%, var(--accent) 34%);
+  color: var(--text);
+}
+
+.lu-glass-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  color: var(--muted);
+}
+
+.lu-glass-search-input {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  min-width: 170px;
+  font-size: 0.78rem;
+}
+
+.lu-glass-search-input:focus {
+  outline: none;
+}
+
+.lu-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.lu-avatar-chip {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  margin-inline-start: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--text2);
+  font-size: 0.62rem;
+  font-weight: 700;
+  border: 2px solid var(--glass-border, var(--border));
+  transition: transform 140ms ease, box-shadow 140ms ease, z-index 140ms ease;
+}
+
+.lu-avatar-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 10px var(--glow);
+  z-index: 4;
+}
+
+.lu-avatar-stack .lu-avatar-chip:first-child {
+  margin-inline-start: 0;
+}
+
+.lu-avatar-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lu-avatar-rest {
+  font-size: 0.64rem;
+}
+
+.lu-avatar-status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border, var(--border));
+  background: var(--muted);
+}
+
+.lu-avatar-status.is-online {
+  background: var(--accent);
+}
+
+.lu-avatar-status.is-busy {
+  background: var(--danger);
+}
+
+.lu-avatar-status.is-away {
+  background: color-mix(in oklab, var(--text2) 60%, var(--accent) 40%);
+}
+
+.lu-profile-chip {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px 0 4px;
+  color: var(--text);
+}
+
+.lu-profile-chip .lu-icon.is-open {
+  transform: rotate(180deg);
+}
+
+.lu-profile-chip.is-active {
+  border-color: color-mix(in oklab, var(--border) 28%, var(--accent) 72%);
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-profile-avatar {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--glass-border, var(--border));
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--glass-border) 60%, transparent), 0 0 10px var(--glow);
+}
+
+.lu-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lu-profile-name {
+  max-width: 108px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.76rem;
+}
+
+.lu-profile-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border, var(--border));
+  background: var(--muted);
+}
+
+.lu-profile-status.is-online {
+  background: var(--accent);
+}
+
+.lu-profile-status.is-busy {
+  background: var(--danger);
+}
+
+.lu-profile-status.is-away {
+  background: color-mix(in oklab, var(--text2) 60%, var(--accent) 40%);
+}
+
+.lu-glass-right-slot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lu-profile-menu-wrap {
+  position: relative;
+  z-index: 90;
+}
+
+.lu-profile-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 190px;
+  display: none;
+  flex-direction: column;
+  border: 1px solid var(--glass-border, var(--border));
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--glass-bg) 88%, transparent);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  z-index: 170;
+}
+
+.lu-profile-menu.is-open {
+  display: flex;
+}
+
+.lu-profile-menu-item {
+  min-height: 34px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 74%, transparent);
+  background: transparent;
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  text-align: left;
+}
+
+.lu-profile-menu-item:last-child {
+  border-bottom: 0;
+}
+
+.lu-profile-menu-item:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--glass-bg) 66%, var(--accent) 34%);
+}
+
+.lu-profile-menu-item.is-danger {
+  color: var(--danger);
+}
+
+.lu-profile-menu-item.is-danger:hover {
+  background: color-mix(in oklab, var(--glass-bg) 66%, var(--danger) 34%);
+}
+
+.lu-profile-menu-item-icon {
+  width: 16px;
+  min-width: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .lu-glass-bottom {
+    display: grid;
+    gap: 8px;
+  }
+
+  .lu-glass-main,
+  .lu-glass-side,
+  .lu-glass-tabs,
+  .lu-toolbar-strip {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .lu-glass-divider {
+    display: none;
+  }
+
+  .lu-glass-search-input {
+    min-width: 120px;
+  }
+}
+
+.lu-floating-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: color-mix(in oklab, var(--bg) 74%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.lu-floating-overlay.is-contained {
+  position: absolute;
+}
+
+.lu-floating-panel {
+  position: fixed;
+  z-index: 220;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border: 1px solid color-mix(in oklab, var(--glass-border, var(--border)) 72%, transparent);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--glass-bg, var(--surface2)) 82%, transparent);
+  box-shadow: 0 14px 28px color-mix(in oklab, var(--shadow) 45%, transparent), 0 0 16px var(--glow);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.lu-floating-panel.is-contained {
+  position: absolute;
+}
+
+.lu-floating-panel.is-dragging {
+  cursor: grabbing;
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
+  box-shadow: 0 16px 32px color-mix(in oklab, var(--shadow) 50%, transparent), 0 0 20px var(--glow-strong);
+}
+
+.lu-floating-panel__header {
+  min-height: 46px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  background: color-mix(in oklab, var(--surface2) 84%, transparent);
+  cursor: grab;
+  user-select: none;
+}
+
+.lu-floating-panel__header:active {
+  cursor: grabbing;
+}
+
+.lu-floating-panel__grip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.lu-floating-panel__grip span {
+  width: 3px;
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--glass-border, var(--border)) 75%, transparent);
+}
+
+.lu-floating-panel__titles {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.lu-floating-panel__title {
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.83rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-floating-panel__subtitle {
+  min-width: 0;
+  color: var(--text2);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-floating-panel__right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.lu-floating-panel__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lu-floating-panel__action-btn {
+  width: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.lu-floating-panel__action-btn.is-close:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: color-mix(in oklab, var(--border) 35%, var(--danger) 65%);
+  box-shadow: 0 0 10px var(--danger-glow);
+}
+
+.lu-floating-panel__chevron {
+  display: inline-flex;
+  transition: transform 150ms ease;
+}
+
+.lu-floating-panel__chevron.is-open {
+  transform: rotate(-90deg);
+}
+
+.lu-floating-panel__body {
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  color: var(--text);
+}
+
+.lu-floating-panel__footer {
+  border-top: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+  padding: 10px 12px;
+  background: color-mix(in oklab, var(--surface2) 84%, transparent);
+}
+
+.lu-floating-panel__collapsed {
+  grid-template-rows: auto;
+  width: max-content;
+  min-width: 280px;
+}
+
+.lu-floating-panel__collapsed .lu-floating-panel__header {
+  border-bottom: 0;
+}
+
+.lu-floating-panel,
+.lu-dock-preview {
+  transition: transform 180ms ease, width 180ms ease, height 180ms ease, left 180ms ease, top 180ms ease;
+}
+
+.lu-floating-panel.is-resizing {
+  cursor: nwse-resize;
+}
+
+.lu-floating-panel.lu-docked {
+  box-shadow: 0 16px 28px color-mix(in oklab, var(--shadow) 55%, transparent), 0 0 18px var(--glow);
+}
+
+.lu-dock-preview {
+  position: fixed;
+  z-index: 219;
+  pointer-events: none;
+  border: 1px solid color-mix(in oklab, var(--border) 28%, var(--accent) 72%);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+  box-shadow: 0 0 14px var(--glow);
+}
+
+.lu-dock-preview.is-contained {
+  position: absolute;
+}
+
+.lu-snap-guides {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1290;
+}
+
+.lu-snap-guide {
+  position: absolute;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-snap-guide.is-vertical {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-0.5px);
+}
+
+.lu-snap-guide.is-horizontal {
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-0.5px);
+}
+
+.lu-panel-resize-handle {
+  position: absolute;
+  z-index: 6;
+}
+
+.lu-panel-resize-handle.is-e,
+.lu-panel-resize-handle.is-w {
+  top: 8px;
+  bottom: 8px;
+  width: 8px;
+}
+
+.lu-panel-resize-handle.is-e {
+  right: -4px;
+  cursor: ew-resize;
+}
+
+.lu-panel-resize-handle.is-w {
+  left: -4px;
+  cursor: ew-resize;
+}
+
+.lu-panel-resize-handle.is-n,
+.lu-panel-resize-handle.is-s {
+  left: 8px;
+  right: 8px;
+  height: 8px;
+}
+
+.lu-panel-resize-handle.is-n {
+  top: -4px;
+  cursor: ns-resize;
+}
+
+.lu-panel-resize-handle.is-s {
+  bottom: -4px;
+  cursor: ns-resize;
+}
+
+.lu-panel-resize-handle.is-se,
+.lu-panel-resize-handle.is-sw,
+.lu-panel-resize-handle.is-ne,
+.lu-panel-resize-handle.is-nw {
+  width: 12px;
+  height: 12px;
+}
+
+.lu-panel-resize-handle.is-se {
+  right: -4px;
+  bottom: -4px;
+  cursor: nwse-resize;
+}
+
+.lu-panel-resize-handle.is-sw {
+  left: -4px;
+  bottom: -4px;
+  cursor: nesw-resize;
+}
+
+.lu-panel-resize-handle.is-ne {
+  right: -4px;
+  top: -4px;
+  cursor: nesw-resize;
+}
+
+.lu-panel-resize-handle.is-nw {
+  left: -4px;
+  top: -4px;
+  cursor: nwse-resize;
+}
+
+.lu-min-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 1300;
+  border: 1px solid color-mix(in oklab, var(--glass-border, var(--border)) 70%, transparent);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--glass-bg, var(--surface2)) 86%, transparent);
+  box-shadow: 0 0 14px var(--glow), var(--shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 8px;
+}
+
+.lu-min-bar.is-contained {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+}
+
+.lu-min-bar-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.lu-min-bar-track::-webkit-scrollbar {
+  display: none;
+}
+
+.lu-min-item-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lu-min-item {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: var(--text2);
+}
+
+.lu-min-item:hover {
+  color: var(--text);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-min-item-label {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-min-item-close {
+  width: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lu-min-item-close:hover {
+  color: var(--danger);
+  border-color: color-mix(in oklab, var(--border) 35%, var(--danger) 65%);
+  box-shadow: 0 0 10px var(--danger-glow);
+}
+
+.lu-command-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: start center;
+  padding-top: 10vh;
+}
+
+.lu-command-palette {
+  width: min(720px, calc(100vw - 24px));
+  max-height: min(74vh, 680px);
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--glass-border, var(--border)) 70%, transparent);
+  background: color-mix(in oklab, var(--glass-bg, var(--surface2)) 90%, transparent);
+  box-shadow: 0 0 20px var(--glow), var(--shadow);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.lu-command-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  padding: 10px 12px;
+}
+
+.lu-command-search-icon {
+  color: var(--text2);
+}
+
+.lu-command-input {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  min-height: 34px;
+  font-size: 0.94rem;
+}
+
+.lu-command-input:focus {
+  outline: none;
+}
+
+.lu-command-shortcut {
+  font-size: 0.74rem;
+  color: var(--text2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+
+.lu-command-results {
+  overflow: auto;
+  padding: 10px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.lu-command-empty {
+  color: var(--text2);
+  font-size: 0.86rem;
+  padding: 12px;
+}
+
+.lu-command-group {
+  display: grid;
+  gap: 6px;
+}
+
+.lu-command-group-title {
+  font-size: 0.73rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 2px;
+}
+
+.lu-command-group-items {
+  display: grid;
+  gap: 6px;
+}
+
+.lu-command-item {
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface2) 82%, transparent);
+  color: var(--text);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.lu-command-item:hover {
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-command-item.is-selected {
+  border-color: color-mix(in oklab, var(--border) 24%, var(--accent) 76%);
+  background: color-mix(in oklab, var(--surface2) 74%, var(--accent) 26%);
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-command-item-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+}
+
+.lu-command-item-main {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.lu-command-item-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-command-item-subtitle {
+  color: var(--text2);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-classification {
+  position: relative;
+  width: min(520px, 100%);
+}
+
+.lu-classification-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding-inline: 10px;
+}
+
+.lu-classification-trigger-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lu-classification-trigger-breadcrumb {
+  min-width: 0;
+  color: var(--text2);
+  font-size: 0.7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lu-classification-popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  min-height: 320px;
+  max-height: 520px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 8px;
+  z-index: 180;
+  padding: 10px;
+}
+
+.lu-classification-head {
+  display: grid;
+  gap: 8px;
+}
+
+.lu-classification-format-select {
+  min-height: 32px;
+  font-size: 0.76rem;
+}
+
+.lu-classification-results {
+  display: grid;
+  gap: 6px;
+  max-height: 180px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+  padding: 6px;
+}
+
+.lu-classification-result {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-compact);
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+  color: var(--text);
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 7px 8px;
+}
+
+.lu-classification-result:hover {
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-classification-result-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.lu-classification-result-path {
+  color: var(--text2);
+  font-size: 0.7rem;
+}
+
+.lu-classification-searching {
+  color: var(--text2);
+  font-size: 0.72rem;
+  padding: 4px 2px;
+}
+
+.lu-classification-tree {
+  min-height: 180px;
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  padding: 6px;
+}
+
+.lu-classification-node {
+  width: 100%;
+  min-height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-compact);
+  background: transparent;
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 12px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  text-align: left;
+}
+
+.lu-classification-node:hover {
+  border-color: color-mix(in oklab, var(--border) 34%, var(--accent) 66%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-classification-node.is-selected {
+  border-color: color-mix(in oklab, var(--border) 24%, var(--accent) 76%);
+  background: color-mix(in oklab, var(--surface2) 72%, var(--accent) 28%);
+}
+
+.lu-classification-node-toggle {
+  color: var(--text2);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.lu-classification-node-label {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-classification-node-code {
+  color: var(--text2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
 }

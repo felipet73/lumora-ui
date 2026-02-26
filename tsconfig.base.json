@@ -19,7 +19,9 @@
       "@lumora/tokens": ["libs/tokens/src/index.ts"],
       "@lumora/styles": ["libs/styles/src/index.ts"],
       "@lumora/ui-react": ["libs/ui-react/src/index.ts"],
-      "@lumora/ui-syncfusion": ["libs/ui-syncfusion/src/index.ts"]
+      "@lumora/ui-react/devtools/mock-data": ["libs/ui-react/src/devtools/mock-data.ts"],
+      "@lumora/ui-syncfusion": ["libs/ui-syncfusion/src/index.ts"],
+      "@lumora/ui-apu": ["libs/ui-apu/src/index.ts"]
     }
   }
 }

@@ -53,6 +53,10 @@ export default [
               onlyDependOnLibsWithTags: ['scope:ui-react', 'scope:tokens', 'scope:styles']
             },
             {
+              sourceTag: 'scope:ui-apu',
+              onlyDependOnLibsWithTags: ['scope:ui-react', 'scope:ui-syncfusion', 'scope:tokens', 'scope:styles']
+            },
+            {
               sourceTag: 'scope:tokens',
               onlyDependOnLibsWithTags: []
             },

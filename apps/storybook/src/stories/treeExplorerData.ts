@@ -13,7 +13,6 @@ export function makeTreeDataset(totalNodes: number): TreeDataset {
   const nodesById: Record<string, TreeExplorerNode> = {};
   const childrenById: Record<string, string[]> = {};
   const rootIds: string[] = [];
-  const expandedIds: string[] = [];
   const parentQueue: string[] = [];
   let created = 0;
 
@@ -58,7 +57,8 @@ export function moveNodes(
   childrenById: Record<string, string[]>,
   rootIds: string[],
   sourceIds: string[],
-  targetId: string
+  targetId: string,
+  position: 'inside' | 'before' | 'after' = 'inside'
 ) {
   const nextNodesById: Record<string, TreeExplorerNode> = {};
   for (const [id, node] of Object.entries(nodesById)) {
@@ -91,12 +91,27 @@ export function moveNodes(
     };
   }
 
-  nextChildrenById[targetId] ??= [];
-  for (const sourceId of filteredSources) {
-    if (moving.has(sourceId)) {
-      nextNodesById[sourceId] = { ...nextNodesById[sourceId], parentId: targetId };
-      nextChildrenById[targetId].push(sourceId);
+  if (position === 'inside') {
+    nextChildrenById[targetId] ??= [];
+    for (const sourceId of filteredSources) {
+      if (moving.has(sourceId)) {
+        nextNodesById[sourceId] = { ...nextNodesById[sourceId], parentId: targetId };
+        nextChildrenById[targetId].push(sourceId);
+      }
     }
+  } else {
+    const targetParentId = nextNodesById[targetId]?.parentId;
+    const siblingList = targetParentId ? (nextChildrenById[targetParentId] ??= []) : rootIds;
+    const targetIndex = siblingList.indexOf(targetId);
+    const insertIndex = targetIndex < 0 ? siblingList.length : position === 'before' ? targetIndex : targetIndex + 1;
+
+    for (const sourceId of filteredSources) {
+      if (!moving.has(sourceId)) {
+        continue;
+      }
+      nextNodesById[sourceId] = { ...nextNodesById[sourceId], parentId: targetParentId };
+    }
+    siblingList.splice(insertIndex, 0, ...filteredSources);
   }
 
   return {

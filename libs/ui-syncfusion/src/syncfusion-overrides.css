@@ -1,43 +1,18 @@
+/* Base shell + common Syncfusion control surface */
 .lu-syncfusion {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
 }
 
-.lu-syncfusion .e-control {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.lu-syncfusion table,
-.lu-syncfusion ul,
-.lu-syncfusion li,
-.lu-syncfusion th,
-.lu-syncfusion td {
+.lu-syncfusion .e-control,
+.lu-syncfusion .e-control * {
   color: var(--text);
   border-color: var(--border);
 }
 
-.lu-syncfusion tr:hover,
-.lu-syncfusion .e-appointment:hover,
-.lu-syncfusion .e-row:hover {
-  background: color-mix(in oklab, var(--surface) 80%, var(--accent) 20%);
-}
-
-.lu-syncfusion .e-selection,
-.lu-syncfusion .e-active,
-.lu-syncfusion [aria-selected="true"] {
-  background: color-mix(in oklab, var(--surface) 68%, var(--accent) 32%);
-  color: var(--text);
-  border-color: var(--accent);
-}
-
-.lu-syncfusion :focus-visible,
-.lu-syncfusion .e-focused {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 12px var(--glow);
+.lu-syncfusion .e-control {
+  background: var(--surface);
 }
 
 .lu-syncfusion-header {
@@ -46,29 +21,634 @@
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   color: var(--text);
+  background: color-mix(in oklab, var(--surface) 88%, var(--surface2) 12%);
+}
+
+.lu-syncfusion-header span {
+  color: var(--text2);
+  font-size: 12px;
 }
 
 .lu-syncfusion-body {
   padding: 12px;
 }
 
-.lu-syncfusion .e-grid {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.lu-syncfusion .e-grid th,
-.lu-syncfusion .e-grid td {
-  padding: 8px 10px;
+/* Internal inputs (editor/filter/search fields) */
+.lu-syncfusion .e-input,
+.lu-syncfusion input,
+.lu-syncfusion textarea,
+.lu-syncfusion select,
+.lu-syncfusion .e-input-group {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent);
+  color: var(--text);
   border: 1px solid var(--border);
 }
 
+.lu-syncfusion .e-input::placeholder,
+.lu-syncfusion input::placeholder,
+.lu-syncfusion textarea::placeholder {
+  color: var(--muted);
+}
+
+.lu-syncfusion .e-btn {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+  color: var(--text);
+  padding: 4px 10px;
+}
+
+.lu-syncfusion .e-btn:hover {
+  border-color: color-mix(in oklab, var(--border) 32%, var(--accent) 68%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+/* Classification dropdown-tree overrides */
+.lu-syncfusion .e-ddt.lu-syncfusion-classification-tree {
+  display: grid;
+  gap: 4px;
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  padding: 6px;
+}
+
+.lu-syncfusion .lu-syncfusion-classification-shell {
+  display: grid;
+  gap: 8px;
+}
+
+.lu-syncfusion .lu-syncfusion-classification-trigger {
+  width: 100%;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.lu-syncfusion .lu-syncfusion-classification-trigger-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-syncfusion .lu-syncfusion-classification-node {
+  min-height: 30px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  padding: 0 8px;
+}
+
+.lu-syncfusion .lu-syncfusion-classification-node:hover {
+  border-color: color-mix(in oklab, var(--border) 34%, var(--accent) 66%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-syncfusion .lu-syncfusion-classification-node.is-selected {
+  border-color: color-mix(in oklab, var(--border) 26%, var(--accent) 74%);
+  background: color-mix(in oklab, var(--surface2) 72%, var(--accent) 28%);
+}
+
+.lu-syncfusion .lu-syncfusion-classification-toggle {
+  color: var(--text2);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.lu-syncfusion .lu-syncfusion-classification-label {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-syncfusion .lu-ico {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+}
+
+.lu-syncfusion .lu-ico.lu-ico-folder::before {
+  content: '▣';
+  font-size: 10px;
+}
+
+.lu-syncfusion .lu-ico.lu-ico-leaf::before {
+  content: '•';
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* LumoraDropDownTree (Syncfusion DDT wrapper) */
+.lu-syncfusion .e-ddt.lu-ddt {
+  width: 100%;
+}
+
+.lu-syncfusion .e-ddt.lu-ddt.e-control-wrapper,
+.lu-syncfusion .e-ddt.lu-ddt.e-input-group,
+.lu-syncfusion .e-ddt.lu-ddt .e-input-group {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+.lu-syncfusion .e-ddt.lu-ddt input.e-input,
+.lu-syncfusion .e-ddt.lu-ddt .e-input {
+  color: var(--text);
+  background: transparent;
+}
+
+.lu-syncfusion .e-ddt.lu-ddt .e-clear-icon,
+.lu-syncfusion .e-ddt.lu-ddt .e-ddt-icon,
+.lu-syncfusion .e-ddt.lu-ddt .e-icons {
+  color: var(--text2);
+}
+
+.lu-syncfusion .e-ddt.lu-ddt.e-input-focus,
+.lu-syncfusion .e-ddt.lu-ddt.e-control-wrapper.e-input-focus,
+.lu-syncfusion .e-ddt.lu-ddt.e-input-group.e-input-focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--focus) 35%, transparent), 0 0 10px var(--glow);
+}
+
+.e-popup.lu-ddt-popup,
+.e-ddt.e-popup.lu-ddt-popup {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px color-mix(in oklab, var(--shadow) 75%, transparent), 0 0 14px var(--glow);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.e-popup.lu-ddt-popup .e-treeview,
+.e-popup.lu-ddt-popup .e-list-parent,
+.e-popup.lu-ddt-popup .e-treeview .e-ul {
+  background: transparent !important;
+  color: var(--text);
+}
+
+.e-popup.lu-ddt-popup .e-fullrow,
+.e-ddt.e-popup.lu-ddt-popup .e-fullrow {
+  background: transparent !important;
+}
+
+.e-popup.lu-ddt-popup .e-content,
+.e-ddt.e-popup.lu-ddt-popup .e-content {
+  background: transparent;
+}
+
+.e-popup.lu-ddt-popup .e-list-item,
+.e-ddt.e-popup.lu-ddt-popup .e-list-item {
+  color: var(--text);
+  border-radius: 8px;
+  margin: 2px 6px;
+  min-height: 30px;
+}
+
+.e-popup.lu-ddt-popup .e-list-item:hover,
+.e-ddt.e-popup.lu-ddt-popup .e-list-item:hover {
+  background: color-mix(in oklab, var(--accent) 6%, transparent);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--glow) 60%, transparent);
+}
+
+.e-popup.lu-ddt-popup .e-list-item .e-list-text,
+.e-popup.lu-ddt-popup .e-list-item .e-text-content,
+.e-popup.lu-ddt-popup .e-list-item .e-icons,
+.e-ddt.e-popup.lu-ddt-popup .e-list-item .e-list-text,
+.e-ddt.e-popup.lu-ddt-popup .e-list-item .e-text-content,
+.e-ddt.e-popup.lu-ddt-popup .e-list-item .e-icons {
+  color: var(--text);
+}
+
+.e-popup.lu-ddt-popup .e-list-item.e-active,
+.e-popup.lu-ddt-popup .e-list-item.e-node-focus,
+.e-popup.lu-ddt-popup .e-list-item[aria-selected='true'],
+.e-ddt.e-popup.lu-ddt-popup .e-list-item.e-active,
+.e-ddt.e-popup.lu-ddt-popup .e-list-item.e-node-focus,
+.e-ddt.e-popup.lu-ddt-popup .e-list-item[aria-selected='true'] {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface2));
+  border: 1px solid color-mix(in oklab, var(--accent) 38%, var(--border));
+  box-shadow: 0 0 6px color-mix(in oklab, var(--glow) 55%, transparent);
+}
+
+.e-popup.lu-ddt-popup .e-ddt-header,
+.e-popup.lu-ddt-popup .e-ddt-footer,
+.e-ddt.e-popup.lu-ddt-popup .e-ddt-header,
+.e-ddt.e-popup.lu-ddt-popup .e-ddt-footer {
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  border-color: var(--border);
+}
+
+.lu-ddt-item {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.lu-ddt-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+}
+
+.lu-ddt-item__text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.lu-ddt-item__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.lu-ddt-item__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.lu-ddt-item__chip {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* Grid overrides: header, rows, hover, selection */
+.lu-syncfusion .e-grid {
+  --lu-row-hover-bg: color-mix(in oklab, var(--accent) 12%, transparent);
+  --lu-row-selected-bg: color-mix(in oklab, var(--accent) 22%, transparent);
+  --lu-row-selected-glow: 0 0 12px var(--glow-strong);
+
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.lu-syncfusion .e-grid thead th {
+  padding: 8px 10px;
+  color: var(--text2);
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.lu-syncfusion .e-grid tbody td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--surface);
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.lu-syncfusion .e-grid tbody tr:hover td,
+.lu-syncfusion .e-grid tbody tr.e-row:hover td {
+  background: color-mix(in oklab, var(--surface) 88%, var(--lu-row-hover-bg) 12%);
+  border-color: color-mix(in oklab, var(--border) 45%, var(--accent) 55%);
+}
+
+.lu-syncfusion .e-grid tbody tr.e-selection td,
+.lu-syncfusion .e-grid tbody tr.e-active td,
+.lu-syncfusion .e-grid tbody tr[aria-selected='true'] td {
+  background: color-mix(in oklab, var(--surface) 82%, var(--lu-row-selected-bg) 18%);
+  color: var(--text);
+  border-color: color-mix(in oklab, var(--border) 38%, var(--accent) 62%);
+  box-shadow: var(--lu-row-selected-glow);
+}
+
+.lu-syncfusion .e-grid tbody td:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--focus) 55%, transparent);
+}
+
+/* Grid hardening for EJ2 base theme specificity */
+.lu-syncfusion .e-grid .e-gridheader,
+.lu-syncfusion .e-grid .e-gridcontent,
+.lu-syncfusion .e-grid .e-gridfooter {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.lu-syncfusion .e-grid .e-headercell,
+.lu-syncfusion .e-grid .e-headercelldiv {
+  color: var(--text) !important;
+  background: color-mix(in oklab, var(--surface2) 84%, transparent) !important;
+  border-color: var(--border) !important;
+  font-weight: 600;
+}
+
+/* Flatten EJ2 header internals to avoid dark "pill" labels */
+.lu-syncfusion .e-grid .e-gridheader table,
+.lu-syncfusion .e-grid .e-headercontent table {
+  border-collapse: collapse;
+  background: color-mix(in oklab, var(--surface2) 84%, transparent) !important;
+}
+
+.lu-syncfusion .e-grid .e-headercell {
+  min-height: 36px;
+  padding: 0 10px !important;
+  vertical-align: middle;
+}
+
+.lu-syncfusion .e-grid .e-headercell .e-headercelldiv {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--text) !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-overflow: ellipsis;
+}
+
+.lu-syncfusion .e-grid .e-headercell .e-icons,
+.lu-syncfusion .e-grid .e-headercell .e-sortfilterdiv {
+  background: transparent !important;
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion .e-grid .e-rowcell {
+  color: var(--text) !important;
+  background: color-mix(in oklab, var(--surface) 96%, transparent) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-grid .e-row:hover .e-rowcell,
+.lu-syncfusion .e-grid .e-row.e-hover .e-rowcell {
+  color: var(--text) !important;
+  background: color-mix(in oklab, var(--surface) 86%, var(--accent) 14%) !important;
+  border-color: color-mix(in oklab, var(--border) 42%, var(--accent) 58%) !important;
+}
+
+.lu-syncfusion .e-grid .e-row.e-selectionbackground .e-rowcell,
+.lu-syncfusion .e-grid .e-row.e-active .e-rowcell,
+.lu-syncfusion .e-grid .e-row[aria-selected='true'] .e-rowcell {
+  color: var(--text) !important;
+  background: color-mix(in oklab, var(--surface2) 68%, var(--accent) 32%) !important;
+  border-color: color-mix(in oklab, var(--border) 32%, var(--accent) 68%) !important;
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-syncfusion .e-grid .e-summaryrow .e-summarycell,
+.lu-syncfusion .e-grid .e-gridfooter td {
+  color: var(--text) !important;
+  background: color-mix(in oklab, var(--surface2) 80%, transparent) !important;
+  border-color: var(--border) !important;
+  font-weight: 600;
+}
+
+.lu-syncfusion .e-grid .e-content,
+.lu-syncfusion .e-grid .e-gridcontent {
+  scrollbar-color: color-mix(in oklab, var(--border) 44%, var(--accent) 56%) var(--surface);
+}
+
+.lu-syncfusion .e-grid.lu-grid-enterprise .e-gridfooter {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+
+.lu-grid-fill-height .lu-syncfusion-body {
+  min-height: 320px;
+}
+
+.lu-grid-footer-value {
+  display: inline-flex;
+  max-width: none;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  font-variant-numeric: tabular-nums;
+}
+
+.lu-grid-icon-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+.lu-grid-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lu-grid-icon-label {
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lu-grid-type-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.lu-grid-type-text {
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.lu-grid-badge {
+  min-height: 20px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+  color: var(--text2);
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lu-grid-badge.is-accent {
+  border-color: color-mix(in oklab, var(--border) 35%, var(--accent) 65%);
+  color: var(--accent);
+}
+
+.lu-grid-badge.is-danger {
+  border-color: color-mix(in oklab, var(--border) 35%, var(--danger) 65%);
+  color: var(--danger);
+}
+
+/* Native Syncfusion context menu styled with Lumora tokens */
+.e-contextmenu-wrapper {
+  position: absolute !important;
+  top: 0 !important;
+  z-index: 300 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  box-shadow: var(--shadow), 0 0 12px var(--glow) !important;
+  backdrop-filter: blur(10px);
+}
+
+.e-contextmenu-wrapper .e-menu-item {
+  color: var(--text2) !important;
+  min-height: 30px;
+}
+
+.e-contextmenu-wrapper .e-menu-item.e-focused,
+.e-contextmenu-wrapper .e-menu-item:hover {
+  color: var(--text) !important;
+  background: color-mix(in oklab, var(--surface) 68%, var(--accent) 32%) !important;
+}
+
+.e-contextmenu-wrapper .e-menu-item.lu-grid-menu-danger {
+  color: var(--danger) !important;
+}
+
+.e-contextmenu-wrapper .e-menu-item.lu-grid-menu-danger.e-focused,
+.e-contextmenu-wrapper .e-menu-item.lu-grid-menu-danger:hover {
+  background: color-mix(in oklab, var(--surface) 68%, var(--danger) 32%) !important;
+  box-shadow: 0 0 10px var(--danger-glow);
+}
+
+/* Lumora custom context menu fallback (used by LumoraGrid) */
+.lu-grid-context-menu {
+  position: fixed;
+  min-width: 220px;
+  display: grid;
+  z-index: 3000;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface2) 92%, transparent);
+  box-shadow: var(--shadow), 0 0 12px var(--glow);
+  backdrop-filter: blur(10px);
+  padding: 4px;
+}
+
+.lu-grid-context-separator {
+  height: 1px;
+  background: color-mix(in oklab, var(--border) 72%, transparent);
+  margin: 4px 0;
+}
+
+.lu-grid-context-item {
+  min-height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.lu-grid-context-item:hover:not(:disabled) {
+  color: var(--text);
+  background: color-mix(in oklab, var(--surface) 68%, var(--accent) 32%);
+}
+
+.lu-grid-context-item.is-danger {
+  color: var(--danger);
+}
+
+.lu-grid-context-item.is-danger:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--surface) 68%, var(--danger) 32%);
+  box-shadow: 0 0 10px var(--danger-glow);
+}
+
+.lu-grid-context-item.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lu-grid-context-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lu-grid-context-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lu-grid-context-shortcut {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+/* Scheduler overrides: header, cells, appointments, selection */
 .lu-syncfusion .e-schedule {
   list-style: none;
   display: grid;
   gap: 8px;
   margin: 0;
   padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lu-syncfusion .e-schedule .e-schedule-toolbar,
+.lu-syncfusion .e-schedule .e-date-header-wrap,
+.lu-syncfusion .e-schedule .e-header-cells,
+.lu-syncfusion .e-schedule .e-work-cells {
+  background: color-mix(in oklab, var(--surface) 88%, var(--surface2) 12%);
+  border: 1px solid var(--border);
+  color: var(--text2);
 }
 
 .lu-syncfusion .e-appointment {
@@ -79,5 +659,1875 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 8px 10px;
+  background: color-mix(in oklab, var(--surface) 92%, var(--surface2) 8%);
+}
+
+.lu-syncfusion .e-appointment:hover {
+  border-color: color-mix(in oklab, var(--border) 28%, var(--accent) 72%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-syncfusion .e-schedule .e-appointment.e-selected,
+.lu-syncfusion .e-schedule [aria-selected='true'] {
+  background: color-mix(in oklab, var(--surface) 66%, var(--accent) 34%);
+  border-color: var(--accent);
+}
+
+.lu-syncfusion .e-schedule .e-work-cells:hover,
+.lu-syncfusion .e-schedule .e-month-view .e-work-cells:hover {
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+}
+
+.lu-syncfusion .e-schedule .e-selected-cell,
+.lu-syncfusion .e-schedule .e-work-cells.e-selected-cell {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+
+/* Kanban overrides: board surface, cards, hover, selected */
+.lu-syncfusion .e-kanban {
   background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lu-syncfusion .e-kanban .e-header-cells,
+.lu-syncfusion .e-kanban .e-kanban-header,
+.lu-syncfusion .e-kanban .e-header-row,
+.lu-syncfusion .e-kanban .e-header-table,
+.lu-syncfusion .e-kanban .e-header-cells .e-header-text {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent);
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+
+.lu-syncfusion .e-kanban .e-content-row,
+.lu-syncfusion .e-kanban .e-content-cells,
+.lu-syncfusion .e-kanban .e-card-wrapper,
+.lu-syncfusion .e-kanban .e-kanban-content,
+.lu-syncfusion .e-kanban .e-kanban-table {
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.lu-syncfusion .e-kanban .e-card {
+  background: color-mix(in oklab, var(--surface) 94%, transparent);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  border-radius: 10px;
+}
+
+.lu-syncfusion .e-kanban .e-card:hover {
+  border-color: color-mix(in oklab, var(--border) 25%, var(--accent) 75%);
+  box-shadow: 0 0 12px var(--glow-strong);
+}
+
+.lu-syncfusion .e-kanban .e-card .e-card-header,
+.lu-syncfusion .e-kanban .e-card .e-card-content,
+.lu-syncfusion .e-kanban .e-card .e-card-header-title,
+.lu-syncfusion .e-kanban .e-card .e-card-content * {
+  background: transparent;
+  color: inherit;
+}
+
+.lu-syncfusion .e-kanban .e-card.e-selection,
+.lu-syncfusion .e-kanban .e-card[aria-selected='true'] {
+  background: color-mix(in oklab, var(--surface) 62%, var(--accent) 38%);
+}
+
+.lu-syncfusion .e-kanban .e-card.e-dragged-clone,
+.lu-syncfusion .e-kanban .e-target-dragged-clone {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px var(--glow-strong);
+}
+
+.lu-syncfusion .e-kanban .e-swimlane-header,
+.lu-syncfusion .e-kanban .e-swimlane-row,
+.lu-syncfusion .e-kanban .e-swimlane-header .e-header-wrap {
+  background: color-mix(in oklab, var(--surface2) 82%, transparent);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.lu-syncfusion .lu-kanban-colhead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.lu-syncfusion .lu-kanban-colhead__title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lu-syncfusion .lu-kanban-colhead__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.lu-syncfusion .lu-kanban-card {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lu-syncfusion .lu-kanban-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lu-syncfusion .lu-kanban-card__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.lu-syncfusion .lu-kanban-card__avatar {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: color-mix(in oklab, var(--surface2) 85%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: 0 0 8px var(--glow);
+}
+
+.lu-syncfusion .lu-kanban-card__desc {
+  margin: 0;
+  color: var(--text2);
+  font-size: 12px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.lu-syncfusion .lu-kanban-card__chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Chart surface */
+.lu-syncfusion .e-chart {
+  background: color-mix(in oklab, var(--surface) 90%, var(--surface2) 10%);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+}
+
+.lu-syncfusion .lu-chart.e-chart,
+.lu-syncfusion .lu-chart.e-accumulationchart {
+  background: color-mix(in oklab, var(--surface) 94%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--border) 45%, transparent);
+}
+
+.lu-syncfusion .e-chart text,
+.lu-syncfusion .e-accumulationchart text,
+.lu-syncfusion .e-chart .e-axis-label,
+.lu-syncfusion .e-accumulationchart .e-legend-text,
+.lu-syncfusion .e-chart .e-legend-text {
+  fill: var(--text2) !important;
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion .e-chart .e-axis-title,
+.lu-syncfusion .e-chart .e-chart-title,
+.lu-syncfusion .e-accumulationchart .e-chart-title {
+  fill: var(--text) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-chart .e-major-grid-lines,
+.lu-syncfusion .e-chart .e-minor-grid-lines,
+.lu-syncfusion .e-chart .e-grid-line,
+.lu-syncfusion .e-chart .e-axis-line {
+  stroke: color-mix(in oklab, var(--border) 70%, transparent) !important;
+  opacity: 0.55;
+}
+
+.e-tooltip-wrap.e-control.e-chart-tooltip,
+.e-tooltip-wrap.e-popup,
+.e-tooltip-wrap {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 20px color-mix(in oklab, var(--shadow) 70%, transparent), 0 0 12px var(--glow) !important;
+  backdrop-filter: blur(10px);
+}
+
+.e-tooltip-wrap text,
+.e-tooltip-wrap .e-tip-content,
+.e-tooltip-wrap div {
+  color: var(--text) !important;
+  fill: var(--text) !important;
+}
+
+.lu-syncfusion .e-accumulationchart .e-legend-item:hover,
+.lu-syncfusion .e-chart .e-legend-item:hover {
+  filter: drop-shadow(0 0 6px var(--glow));
+}
+
+/* Spreadsheet overrides */
+.lu-syncfusion .e-spreadsheet {
+  display: block !important;
+  gap: 0 !important;
+}
+
+.lu-syncfusion .e-spreadsheet-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Spreadsheet layout stabilization */
+.lu-syncfusion .e-spreadsheet .e-ribbon,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab-header,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content,
+.lu-syncfusion .e-spreadsheet .e-main-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content {
+  min-height: 92px !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-main-panel {
+  min-height: 360px !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel {
+  min-height: 52px !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab-header {
+  min-height: 40px !important;
+  align-items: center !important;
+}
+
+.lu-syncfusion .e-sheet {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lu-syncfusion .e-sheet th,
+.lu-syncfusion .e-sheet td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  color: var(--text);
+}
+
+.lu-syncfusion .e-sheet th {
+  color: var(--text2);
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+}
+
+/* Document editor overrides */
+.lu-syncfusion .e-documenteditor {
+  display: grid;
+  gap: 10px;
+}
+
+.lu-syncfusion .e-doc-link {
+  color: var(--accent);
+}
+
+.lu-syncfusion .e-doc-content {
+  width: 100%;
+  min-height: 180px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 90%, var(--surface2) 10%);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+}
+
+/* Pdf viewer overrides */
+.lu-syncfusion .e-pdfviewer {
+  display: grid;
+  gap: 10px;
+}
+
+.lu-syncfusion .e-pv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lu-syncfusion .e-pv-status {
+  color: var(--text2);
+  font-size: 12px;
+}
+
+.lu-syncfusion .e-pv-frame {
+  width: 100%;
+  min-height: 240px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface) 94%, transparent);
+}
+
+/* Rich text editor overrides */
+.lu-syncfusion .e-richtexteditor {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+}
+
+.lu-syncfusion .e-rte-toolbar,
+.lu-syncfusion .e-richtexteditor .e-rte-toolbar {
+  display: flex;
+  gap: 6px;
+  background: color-mix(in oklab, var(--surface2) 88%, transparent);
+  border-color: var(--border);
+}
+
+.lu-syncfusion .e-rte-input,
+.lu-syncfusion .e-richtexteditor .e-rte-content,
+.lu-syncfusion .e-richtexteditor .e-rte-content .e-content,
+.lu-syncfusion .e-richtexteditor .e-source-content,
+.lu-syncfusion .e-richtexteditor .e-rte-content textarea {
+  width: 100%;
+  min-height: 160px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface) 92%, var(--surface2) 8%);
+  color: var(--text);
+  padding: 10px 12px;
+}
+
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-tbar-btn,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item button {
+  color: var(--text);
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  border-color: var(--border);
+}
+
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-tbar-btn:hover,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item button:hover {
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.lu-syncfusion .e-richtexteditor a {
+  color: var(--accent);
+}
+
+.lu-syncfusion .e-richtexteditor.e-focused {
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* Diagram overrides */
+.lu-syncfusion .e-diagram-node-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.lu-syncfusion .e-diagram-node {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface) 90%, var(--surface2) 10%);
+  color: var(--text);
+  text-align: left;
+  padding: 8px 10px;
+}
+
+.lu-syncfusion .e-diagram-node span {
+  color: var(--text2);
+  font-size: 12px;
+}
+
+.lu-syncfusion .e-diagram-node:hover {
+  border-color: color-mix(in oklab, var(--border) 28%, var(--accent) 72%);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+/* Focus ring consistency */
+.lu-syncfusion :focus-visible,
+.lu-syncfusion .e-focused {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px var(--glow);
+}
+
+/* Force overrides (Syncfusion runtime specificity) */
+.lu-syncfusion span.e-input-group.e-control-wrapper.e-show-dd-icon.e-ddt,
+.lu-syncfusion span.e-input-group.e-control-wrapper.e-ddt,
+.lu-syncfusion .e-input-group.e-control-wrapper.e-ddt,
+.lu-syncfusion .e-ddt.e-input-group,
+.lu-syncfusion .e-ddt.e-input-group.e-control-wrapper {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--border) 60%, transparent) !important;
+}
+
+.lu-syncfusion span.e-input-group.e-control-wrapper.e-ddt input.e-input,
+.lu-syncfusion .e-ddt.e-input-group input.e-input,
+.lu-syncfusion .e-ddt.e-input-group input,
+.lu-syncfusion .e-ddt.e-input-group .e-input,
+.lu-syncfusion .e-ddt .e-input {
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-ddt .e-input-group-icon,
+.lu-syncfusion .e-ddt .e-clear-icon,
+.lu-syncfusion .e-ddt .e-ddt-icon,
+.lu-syncfusion .e-ddt .e-icons {
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion span.e-input-group.e-control-wrapper.e-ddt.e-input-focus,
+.lu-syncfusion .e-ddt.e-input-group.e-control-wrapper.e-input-focus,
+.lu-syncfusion .e-ddt.e-input-group.e-input-focus {
+  border-color: var(--focus) !important;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--focus) 35%, transparent), 0 0 10px var(--glow) !important;
+}
+
+.e-popup.lu-ddt-popup,
+.e-popup.lu-ddt-popup .e-treeview,
+.e-popup.lu-ddt-popup .e-list-parent,
+.e-popup.lu-ddt-popup .e-treeview .e-ul,
+.e-popup.lu-ddt-popup .e-content {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  color: var(--text) !important;
+}
+
+.e-popup.lu-ddt-popup .e-fullrow {
+  background: transparent !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item,
+.e-popup.lu-ddt-popup .e-list-item .e-text-content,
+.e-popup.lu-ddt-popup .e-list-item .e-list-text,
+.e-popup.lu-ddt-popup .e-list-item .e-icons {
+  color: var(--text) !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item:hover,
+.e-popup.lu-ddt-popup .e-hover > .e-fullrow {
+  background: color-mix(in oklab, var(--accent) 6%, transparent) !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item.e-active,
+.e-popup.lu-ddt-popup .e-list-item.e-node-focus,
+.e-popup.lu-ddt-popup .e-list-item[aria-selected='true'],
+.e-popup.lu-ddt-popup .e-active > .e-fullrow,
+.e-popup.lu-ddt-popup .e-node-focus > .e-fullrow {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface2)) !important;
+  border-color: color-mix(in oklab, var(--accent) 38%, var(--border)) !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item.e-has-child.e-active,
+.e-popup.lu-ddt-popup .e-list-item.e-has-child.e-node-focus,
+.e-popup.lu-ddt-popup .e-list-item.e-has-child[aria-selected='true'],
+.e-popup.lu-ddt-popup .e-list-item.e-has-child.e-active > .e-fullrow,
+.e-popup.lu-ddt-popup .e-list-item.e-has-child.e-node-focus > .e-fullrow {
+  background: color-mix(in oklab, var(--accent) 6%, var(--surface2)) !important;
+  border-color: color-mix(in oklab, var(--accent) 24%, var(--border)) !important;
+  box-shadow: none !important;
+}
+
+.lu-syncfusion .e-kanban .e-kanban-table .e-header-cells,
+.lu-syncfusion .e-kanban .e-kanban-header .e-header-cells,
+.lu-syncfusion .e-kanban .e-header-row .e-header-cells,
+.lu-syncfusion .e-kanban .e-kanban-table thead .e-header-cells {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  color: var(--text2) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-kanban .e-kanban-table .e-content-cells,
+.lu-syncfusion .e-kanban .e-content-row .e-content-cells,
+.lu-syncfusion .e-kanban .e-kanban-content,
+.lu-syncfusion .e-kanban .e-content-row {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-kanban .e-kanban-table .e-card,
+.lu-syncfusion .e-kanban .e-kanban-table .e-card.e-template,
+.lu-syncfusion .e-kanban .e-card,
+.lu-syncfusion .e-kanban .e-card.e-template {
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.lu-syncfusion .e-kanban .e-card .e-card-header,
+.lu-syncfusion .e-kanban .e-card .e-card-content,
+.lu-syncfusion .e-kanban .e-card .e-card-header-title,
+.lu-syncfusion .e-kanban .e-card .e-card-content * {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* Force overrides (Scheduler + RTE + Spreadsheet runtime specificity) */
+.lu-syncfusion .e-schedule .e-toolbar .e-toolbar-items,
+.lu-syncfusion .e-schedule .e-schedule-toolbar .e-toolbar-items,
+.lu-syncfusion .e-schedule .e-schedule-toolbar .e-toolbar-items.e-tbar-pos,
+.lu-syncfusion .e-schedule .e-toolbar,
+.lu-syncfusion .e-schedule .e-toolbar-extended,
+.lu-syncfusion .e-schedule .e-toolbar-left,
+.lu-syncfusion .e-schedule .e-toolbar-right {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-schedule .e-toolbar .e-toolbar-item .e-tbar-btn,
+.lu-syncfusion .e-schedule .e-toolbar .e-toolbar-item button,
+.lu-syncfusion .e-schedule .e-toolbar .e-icons,
+.lu-syncfusion .e-schedule .e-toolbar .e-btn-icon {
+  background: color-mix(in oklab, var(--surface) 86%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-schedule .e-vertical-view .e-time-cells-wrap table td,
+.lu-syncfusion .e-schedule .e-vertical-view .e-time-cells-wrap table td span,
+.lu-syncfusion .e-schedule .e-vertical-view .e-date-header-wrap table tbody td,
+.lu-syncfusion .e-schedule .e-vertical-view .e-date-header-wrap table tbody td.e-header-cells,
+.lu-syncfusion .e-schedule .e-vertical-view .e-content-wrap table td,
+.lu-syncfusion .e-schedule .e-month-view .e-work-cells,
+.lu-syncfusion .e-schedule .e-month-view .e-work-days,
+.lu-syncfusion .e-schedule .e-vertical-view .e-work-cells,
+.lu-syncfusion .e-schedule .e-vertical-view .e-header-cells,
+.lu-syncfusion .e-schedule .e-vertical-view .e-allday-cells,
+.lu-syncfusion .e-schedule .e-vertical-view .e-all-day-cells {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  color: var(--text2) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-schedule .e-vertical-view .e-work-cells,
+.lu-syncfusion .e-schedule .e-month-view .e-work-cells,
+.lu-syncfusion .e-schedule .e-vertical-view .e-date-header-wrap table tbody td.e-header-cells {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-schedule .e-quick-popup-wrapper,
+.lu-syncfusion .e-schedule-dialog,
+.lu-syncfusion .e-more-popup-wrapper,
+.e-quick-popup-wrapper,
+.e-schedule-dialog,
+.e-more-popup-wrapper {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-richtexteditor .e-toolbar .e-toolbar-items,
+.lu-syncfusion .e-richtexteditor .e-rte-toolbar .e-toolbar-items,
+.lu-syncfusion .e-richtexteditor .e-toolbar-wrapper,
+.lu-syncfusion .e-richtexteditor .e-toolbar,
+.lu-syncfusion .e-richtexteditor .e-toolbar-extended,
+.lu-syncfusion .e-richtexteditor .e-toolbar-items {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-richtexteditor .e-rte-content,
+.lu-syncfusion .e-richtexteditor .e-rte-content .e-content,
+.lu-syncfusion .e-richtexteditor .e-content,
+.lu-syncfusion .e-richtexteditor .e-source-content,
+.lu-syncfusion .e-richtexteditor .e-rte-content textarea,
+.lu-syncfusion .e-richtexteditor .e-rte-content iframe {
+  background: color-mix(in oklab, var(--surface) 92%, var(--surface2) 8%) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-richtexteditor .e-toolbar .e-toolbar-item .e-tbar-btn,
+.lu-syncfusion .e-richtexteditor .e-toolbar .e-toolbar-item button,
+.lu-syncfusion .e-richtexteditor .e-toolbar .e-icons {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel,
+.lu-syncfusion .e-spreadsheet .e-main-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-content,
+.lu-syncfusion .e-spreadsheet table,
+.lu-syncfusion .e-spreadsheet tbody,
+.lu-syncfusion .e-spreadsheet tr,
+.lu-syncfusion .e-spreadsheet td,
+.lu-syncfusion .e-spreadsheet th {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-spreadsheet th,
+.lu-syncfusion .e-spreadsheet .e-header-row,
+.lu-syncfusion .e-spreadsheet .e-column-header,
+.lu-syncfusion .e-spreadsheet .e-row-header {
+  background: color-mix(in oklab, var(--surface2) 86%, transparent) !important;
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel,
+.lu-syncfusion .e-spreadsheet .e-ribbon,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel .e-input-group,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel input,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel .e-formula-bar {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item {
+  background: transparent !important;
+  color: var(--text2) !important;
+  border-color: transparent !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item.e-active {
+  background: color-mix(in oklab, var(--accent) 14%, var(--surface2)) !important;
+  color: var(--text) !important;
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--border)) !important;
+  box-shadow: 0 0 10px var(--glow) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-add-sheet-tab,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-sheet-rename,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-sheets-list {
+  color: var(--text) !important;
+}
+
+/* Final pass: DDT selection/hover aligned to content block (avoid full-row harsh highlight) */
+.e-popup.lu-ddt-popup .e-fullrow,
+.e-popup.lu-ddt-popup .e-hover > .e-fullrow,
+.e-popup.lu-ddt-popup .e-active > .e-fullrow,
+.e-popup.lu-ddt-popup .e-node-focus > .e-fullrow {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item .lu-ddt-item {
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item:hover .lu-ddt-item {
+  background: color-mix(in oklab, var(--accent) 4%, transparent) !important;
+  border-color: color-mix(in oklab, var(--accent) 16%, transparent) !important;
+  box-shadow: 0 0 4px color-mix(in oklab, var(--glow) 30%, transparent) !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item.e-active .lu-ddt-item,
+.e-popup.lu-ddt-popup .e-list-item.e-node-focus .lu-ddt-item,
+.e-popup.lu-ddt-popup .e-list-item[aria-selected='true'] .lu-ddt-item {
+  background: color-mix(in oklab, var(--accent) 7%, var(--surface2)) !important;
+  border-color: color-mix(in oklab, var(--accent) 24%, var(--border)) !important;
+  box-shadow: 0 0 6px color-mix(in oklab, var(--glow) 36%, transparent) !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item.e-has-child.e-active .lu-ddt-item,
+.e-popup.lu-ddt-popup .e-list-item.e-has-child.e-node-focus .lu-ddt-item,
+.e-popup.lu-ddt-popup .e-list-item.e-has-child[aria-selected='true'] .lu-ddt-item {
+  background: color-mix(in oklab, var(--accent) 4%, var(--surface2)) !important;
+  border-color: color-mix(in oklab, var(--accent) 16%, var(--border)) !important;
+  box-shadow: 0 0 4px color-mix(in oklab, var(--glow) 24%, transparent) !important;
+}
+
+/* Final pass: Calendar readability */
+.lu-syncfusion .e-calendar .e-content span,
+.lu-syncfusion .e-calendar .e-content .e-day,
+.lu-syncfusion .e-calendar .e-content .e-cell span {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-calendar .e-header .e-title,
+.lu-syncfusion .e-calendar .e-header .e-title span {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-calendar .e-content td.e-disabled span {
+  color: var(--muted) !important;
+  opacity: 0.75 !important;
+}
+
+/* Final pass: Spreadsheet fixed width feel + footer/tabs readability */
+.lu-syncfusion .e-spreadsheet,
+.lu-syncfusion .e-spreadsheet .e-main-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel,
+.lu-syncfusion .e-spreadsheet .e-ribbon {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel {
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-items,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab-header {
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-text-wrap {
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active .e-text-wrap {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface2)) !important;
+  color: var(--text) !important;
+  border-color: color-mix(in oklab, var(--accent) 24%, var(--border)) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active .e-text-wrap {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface2)) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-template.e-active,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-template.e-active .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-template.e-active .e-text-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item.e-template.e-active,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item.e-template.e-active .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item.e-template.e-active .e-text-wrap {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface2)) !important;
+  background-color: color-mix(in oklab, var(--accent) 10%, var(--surface2)) !important;
+  color: var(--text) !important;
+  border-color: color-mix(in oklab, var(--accent) 24%, var(--border)) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-add-sheet-tab,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-sheets-list,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-sheet-rename {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab-header,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-items {
+  background-color: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-text-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-tab-text,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-btn-text {
+  color: var(--text2) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active .e-text-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active .e-tab-text,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active .e-btn-text {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel * {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab-header .e-toolbar-item {
+  min-width: 72px !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-panel .e-select-all-cell,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel:not(.e-rtl) .e-select-all-cell,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel .e-selectall {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-panel .e-select-all-cell:hover,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel .e-selectall:hover,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel:not(.e-rtl) .e-select-all-cell:hover .e-selectall:not(.e-highlight) {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  border-color: color-mix(in oklab, var(--border) 90%, transparent) !important;
+}
+
+/* Spreadsheet ribbon/layout stability */
+.lu-syncfusion .e-spreadsheet,
+.lu-syncfusion .e-spreadsheet .e-ribbon,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content,
+.lu-syncfusion .e-spreadsheet .e-main-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content .e-toolbar,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content .e-toolbar-items {
+  min-width: max-content !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-main-panel {
+  min-height: 520px !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel {
+  min-height: 74px !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-btn,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-tbar-btn {
+  background: color-mix(in oklab, var(--surface) 90%, transparent) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-icons,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-btn-icon,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-add-sheet-tab .e-icons,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-tbar-btn-text {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item:hover,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-btn:hover,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-hover {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface)) !important;
+  box-shadow: 0 0 8px var(--glow) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay .e-btn,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay .e-tbar-btn {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  border-color: var(--border) !important;
+  color: var(--text2) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay .e-icons,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay .e-btn-icon,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay .e-tbar-btn-text {
+  color: var(--text2) !important;
+  opacity: 1 !important;
+}
+
+/* Spreadsheet context menu (same pattern as LumoraGrid) */
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu,
+.e-spreadsheet .e-contextmenu-wrapper {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 24px color-mix(in oklab, var(--shadow) 75%, transparent), 0 0 12px var(--glow) !important;
+  backdrop-filter: blur(10px);
+}
+
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item,
+.e-spreadsheet .e-contextmenu-wrapper .e-menu-item {
+  color: var(--text) !important;
+  background: transparent !important;
+}
+
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item:hover,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item.e-focused,
+.e-spreadsheet .e-contextmenu-wrapper .e-menu-item:hover,
+.e-spreadsheet .e-contextmenu-wrapper .e-menu-item.e-focused {
+  background: color-mix(in oklab, var(--accent) 8%, transparent) !important;
+  color: var(--text) !important;
+}
+
+/* Spreadsheet popup menus/dropdowns (rendered in body/portal) */
+.e-menu-wrapper.e-spreadsheet-contextmenu,
+.e-spreadsheet .e-menu-parent,
+.e-menu-parent,
+.e-ribbon-popup,
+.e-dropdown-popup,
+.e-popup.e-ribbon-popup,
+.e-popup.e-dropdown-popup {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: 0 10px 24px color-mix(in oklab, var(--shadow) 75%, transparent), 0 0 12px var(--glow) !important;
+  backdrop-filter: blur(10px);
+}
+
+.e-ribbon-popup .e-content,
+.e-ribbon-popup .e-ul,
+.e-ribbon-popup .e-menu-parent,
+.e-ribbon-popup .e-menu-wrapper,
+.e-dropdown-popup .e-content,
+.e-dropdown-popup .e-popup-content,
+.e-dropdown-popup .e-list-parent,
+.e-dropdown-popup .e-ul,
+.e-dropdown-popup ul,
+.e-menu-parent .e-ul,
+.e-menu-parent ul {
+  background: transparent !important;
+  color: var(--text) !important;
+  border-color: transparent !important;
+}
+
+.e-ribbon-popup .e-menu-item,
+.e-dropdown-popup .e-item,
+.e-dropdown-popup .e-list-item,
+.e-menu-parent .e-menu-item,
+.e-menu-parent li,
+.e-ribbon-popup .e-menu-item *,
+.e-dropdown-popup .e-item *,
+.e-dropdown-popup .e-list-item *,
+.e-menu-parent .e-menu-item *,
+.e-menu-parent li * {
+  color: var(--text) !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+
+.e-ribbon-popup .e-menu-item:hover,
+.e-ribbon-popup .e-menu-item.e-focused,
+.e-dropdown-popup .e-item:hover,
+.e-dropdown-popup .e-item.e-hover,
+.e-dropdown-popup .e-item.e-active,
+.e-dropdown-popup .e-list-item:hover,
+.e-dropdown-popup .e-list-item.e-focused,
+.e-dropdown-popup .e-list-item.e-active,
+.e-dropdown-popup [aria-selected='true'],
+.e-menu-parent .e-menu-item:hover,
+.e-menu-parent .e-menu-item.e-focused,
+.e-menu-parent li:hover,
+.e-menu-parent li.e-focused {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface)) !important;
+  color: var(--text) !important;
+}
+
+.e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active,
+.e-spreadsheet .e-sheet-tab-panel .e-tab-header .e-toolbar-item.e-active {
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface)) !important;
+  border: 1px solid color-mix(in oklab, var(--border) 35%, var(--accent) 65%) !important;
+  color: var(--text) !important;
+  box-shadow: 0 0 10px var(--glow) !important;
+}
+
+.e-spreadsheet .e-sheet-tab-panel .e-tab-header .e-toolbar-item.e-active .e-tab-wrap,
+.e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap {
+  background: transparent !important;
+}
+
+/* Spreadsheet exact panels that keep reverting to light theme */
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel .e-input-group,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel input,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel textarea,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel .e-formula-bar,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab-header,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-left,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-right {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* Force toolbar button text color (Syncfusion toolbar internals) */
+.lu-syncfusion .e-toolbar .e-toolbar-item .e-tbar-btn .e-tbar-btn-text,
+.lu-syncfusion .e-richtexteditor .e-toolbar .e-toolbar-item .e-tbar-btn .e-tbar-btn-text,
+.lu-syncfusion .e-schedule .e-toolbar .e-toolbar-item .e-tbar-btn .e-tbar-btn-text {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .e-toolbar .e-toolbar-item.e-overlay .e-tbar-btn .e-tbar-btn-text,
+.lu-syncfusion .e-toolbar .e-toolbar-item .e-tbar-btn:disabled .e-tbar-btn-text {
+  color: var(--muted) !important;
+  opacity: 0.8 !important;
+}
+
+.lu-syncfusion .e-toolbar .e-toolbar-item.e-overlay,
+.lu-syncfusion .e-toolbar .e-toolbar-item.e-overlay .e-tbar-btn,
+.lu-syncfusion .e-toolbar .e-toolbar-item.e-overlay .e-btn {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+}
+
+/* Kanban header text readability */
+.lu-syncfusion .e-kanban .e-kanban-table .e-header-cells .e-header-text,
+.lu-syncfusion .e-kanban .e-kanban-header .e-header-cells .e-header-text,
+.lu-syncfusion .e-kanban .e-header-row .e-header-cells .e-header-text {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+/* Kanban swimlane header text readability */
+.lu-syncfusion .e-kanban .e-kanban-table.e-content-table .e-content-row.e-swimlane-row .e-swimlane-text,
+.lu-syncfusion .e-kanban .e-kanban-table.e-content-table .e-content-row.e-swimlane-row .e-item-count,
+.lu-syncfusion .e-kanban .e-kanban-table.e-content-table .e-content-row.e-swimlane-row .e-item-count a {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+/* RTE toolbar dropdown buttons (formats etc.) */
+.lu-syncfusion .e-richtexteditor .e-rte-toolbar .e-toolbar-item .e-rte-dropdown-menu,
+.lu-syncfusion .e-richtexteditor .e-toolbar .e-toolbar-item .e-rte-dropdown-menu,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-dropdown-btn,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-dropdown-btn.e-btn {
+  background: color-mix(in oklab, var(--surface) 86%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-rte-dropdown-menu:hover,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-dropdown-btn:hover,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-dropdown-btn.e-btn:hover,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-rte-dropdown-menu.e-active {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface)) !important;
+  border-color: color-mix(in oklab, var(--border) 30%, var(--accent) 70%) !important;
+  color: var(--text) !important;
+  box-shadow: 0 0 10px var(--glow) !important;
+}
+
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-rte-dropdown-btn-text,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-rte-dropdown-btn .e-rte-dropdown-btn-text,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-dropdown-btn .e-btn-text,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-dropdown-btn .e-icons,
+.lu-syncfusion .e-richtexteditor .e-toolbar-item .e-rte-dropdown-menu .e-icons {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+/* RTE dropdown neutral state (wins over Syncfusion :not(...) rule) */
+.lu-syncfusion .e-richtexteditor .e-rte-toolbar .e-toolbar-item .e-rte-dropdown-menu:not(:hover):not(:focus):not(:active):not(.e-active),
+.lu-syncfusion .e-richtexteditor .e-toolbar .e-toolbar-item .e-rte-dropdown-menu:not(:hover):not(:focus):not(:active):not(.e-active) {
+  background: color-mix(in oklab, var(--surface) 86%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+
+.lu-syncfusion .e-richtexteditor .e-rte-toolbar .e-toolbar-item .e-rte-dropdown-menu:not(:hover):not(:focus):not(:active):not(.e-active) .e-rte-dropdown-btn-text,
+.lu-syncfusion .e-richtexteditor .e-rte-toolbar .e-toolbar-item .e-rte-dropdown-menu:not(:hover):not(:focus):not(:active):not(.e-active) .e-icons {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+/* Scheduler Agenda view force overrides */
+.lu-syncfusion .e-schedule .e-agenda-view,
+.lu-syncfusion .e-schedule .e-agenda-view .e-content-wrap,
+.lu-syncfusion .e-schedule .e-agenda-view .e-content-wrap table,
+.lu-syncfusion .e-schedule .e-agenda-view .e-content-wrap table tbody,
+.lu-syncfusion .e-schedule .e-agenda-view .e-content-wrap table tr,
+.lu-syncfusion .e-schedule .e-agenda-view .e-content-wrap table td,
+.lu-syncfusion .e-schedule .e-agenda-view .e-agenda-cells,
+.lu-syncfusion .e-schedule .e-agenda-view .e-day-date-header,
+.lu-syncfusion .e-schedule .e-agenda-view .e-date-time,
+.lu-syncfusion .e-schedule .e-agenda-view .e-agenda-item,
+.lu-syncfusion .e-schedule .e-agenda-view .e-appointment-wrap,
+.lu-syncfusion .e-schedule .e-agenda-view .e-empty-event,
+.lu-syncfusion .e-schedule .e-agenda-view .e-resource-column,
+.lu-syncfusion .e-schedule .e-agenda-view .e-day-date-header,
+.lu-syncfusion .e-schedule .e-agenda-view .e-day-date-header * {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-schedule .e-agenda-view .e-agenda-cells,
+.lu-syncfusion .e-schedule .e-agenda-view .e-date-time,
+.lu-syncfusion .e-schedule .e-agenda-view .e-resource-column {
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion .e-schedule .e-agenda-view .e-appointment,
+.lu-syncfusion .e-schedule .e-agenda-view .e-appointment * {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-schedule .e-agenda-view .e-agenda-cells:hover,
+.lu-syncfusion .e-schedule .e-agenda-view .e-content-wrap table td:hover {
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface)) !important;
+}
+
+/* RTE dropdown popup menu (rendered in body portal) */
+.e-rte-elements.e-dropdown-popup,
+.e-rte-elements.e-popup,
+.e-dropdown-popup.e-rte-elements {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--shadow) 70%, transparent), 0 0 12px var(--glow) !important;
+}
+
+.e-rte-elements.e-dropdown-popup .e-content,
+.e-rte-elements.e-dropdown-popup .e-list-parent,
+.e-rte-elements.e-dropdown-popup .e-ul,
+.e-rte-elements.e-dropdown-popup .e-list-item,
+.e-rte-elements.e-dropdown-popup .e-item,
+.e-rte-elements.e-dropdown-popup li {
+  background: transparent !important;
+  color: var(--text) !important;
+  border-color: transparent !important;
+}
+
+.e-rte-elements.e-dropdown-popup .e-list-item .e-text-content,
+.e-rte-elements.e-dropdown-popup .e-list-item .e-list-text,
+.e-rte-elements.e-dropdown-popup li .e-text-content,
+.e-rte-elements.e-dropdown-popup li {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+.e-rte-elements.e-dropdown-popup .e-list-item:hover,
+.e-rte-elements.e-dropdown-popup .e-item:hover,
+.e-rte-elements.e-dropdown-popup li:hover,
+.e-rte-elements.e-dropdown-popup .e-hover,
+.e-rte-elements.e-dropdown-popup .e-focused {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface)) !important;
+  color: var(--text) !important;
+}
+
+.e-rte-elements.e-dropdown-popup .e-list-item.e-active,
+.e-rte-elements.e-dropdown-popup .e-item.e-active,
+.e-rte-elements.e-dropdown-popup .e-active,
+.e-rte-elements.e-dropdown-popup [aria-selected='true'] {
+  background: color-mix(in oklab, var(--accent) 14%, var(--surface)) !important;
+  color: var(--text) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, var(--border) 55%) !important;
+}
+
+/* DocumentEditor force overrides */
+.lu-syncfusion .e-documenteditor,
+.lu-syncfusion .e-documenteditor-container,
+.lu-syncfusion .e-documenteditor .e-de-ctn,
+.lu-syncfusion .e-documenteditor .e-de-tool-ctnr,
+.lu-syncfusion .e-documenteditor .e-toolbar,
+.lu-syncfusion .e-documenteditor .e-toolbar-items,
+.lu-syncfusion .e-documenteditor .e-de-status-bar {
+  background: color-mix(in oklab, var(--surface2) 90%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-documenteditor .e-de-ctn-content,
+.lu-syncfusion .e-documenteditor .e-de-pane,
+.lu-syncfusion .e-documenteditor .e-de-properties-pane,
+.lu-syncfusion .e-documenteditor .e-de-status-bar,
+.lu-syncfusion .e-documenteditor .e-de-op {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* PDF Viewer force overrides */
+.lu-syncfusion .e-pdfviewer,
+.lu-syncfusion .e-pv-viewer-container,
+.lu-syncfusion .e-pv-main-container,
+.lu-syncfusion .e-pv-sidebar-toolbar,
+.lu-syncfusion .e-pv-toolbar,
+.lu-syncfusion .e-pv-toolbar .e-toolbar,
+.lu-syncfusion .e-pv-toolbar .e-toolbar-items,
+.lu-syncfusion .e-pv-page-container,
+.lu-syncfusion .e-pv-bookmark-view,
+.lu-syncfusion .e-pv-thumbnail-view,
+.lu-syncfusion .e-pv-navigation-pane,
+.lu-syncfusion .e-pv-search-panel {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-pdfviewer .e-toolbar .e-toolbar-item,
+.lu-syncfusion .e-pdfviewer .e-toolbar .e-toolbar-item .e-tbar-btn,
+.lu-syncfusion .e-pdfviewer .e-toolbar .e-toolbar-item .e-icons,
+.lu-syncfusion .e-pdfviewer .e-toolbar .e-toolbar-item .e-tbar-btn-text {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+/* Base e-control surface must beat Syncfusion theme defaults */
+.lu-syncfusion .e-control {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* DocumentEditor sizing / overflow within panel */
+.lu-syncfusion .lu-doc,
+.lu-syncfusion .lu-doc.e-documenteditor,
+.lu-syncfusion .lu-doc .e-documenteditor,
+.lu-syncfusion .e-documenteditor,
+.lu-syncfusion .e-documenteditor-container,
+.lu-syncfusion .e-de-ctn {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.lu-syncfusion .lu-syncfusion-body {
+  overflow: hidden;
+}
+
+.lu-syncfusion .lu-pdf-fallback .e-pv-fallback-embed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.lu-syncfusion .lu-pdf-fallback .e-pv-fallback-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lu-syncfusion .lu-pdf-fallback .e-pv-frame {
+  width: 100%;
+  min-height: 320px;
+  flex: 1 1 auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+/* Gantt / TreeGrid / Calendar / Signature / Stepper overrides */
+.lu-syncfusion .e-gantt,
+.lu-syncfusion .e-gantt .e-grid,
+.lu-syncfusion .e-gantt .e-chart-root-container,
+.lu-syncfusion .e-gantt .e-gridheader,
+.lu-syncfusion .e-gantt .e-content,
+.lu-syncfusion .e-gantt .e-chart-scroll-container,
+.lu-syncfusion .e-treegrid,
+.lu-syncfusion .e-treegrid .e-gridheader,
+.lu-syncfusion .e-treegrid .e-content,
+.lu-syncfusion .e-treegrid .e-row,
+.lu-syncfusion .e-treegrid .e-grid,
+.lu-syncfusion .e-calendar,
+.lu-syncfusion .e-calendar .e-content,
+.lu-syncfusion .e-signature,
+.lu-syncfusion .e-stepper {
+  background: color-mix(in oklab, var(--surface) 92%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-gantt .e-headercell,
+.lu-syncfusion .e-treegrid .e-headercell,
+.lu-syncfusion .e-treegrid .e-headercelldiv,
+.lu-syncfusion .e-gantt .e-headercelldiv,
+.lu-syncfusion .e-stepper .e-step-label,
+.lu-syncfusion .e-stepper .e-step-text {
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-treegrid .e-row:hover,
+.lu-syncfusion .e-treegrid .e-row.e-selectionbackground,
+.lu-syncfusion .e-gantt .e-row:hover,
+.lu-syncfusion .e-gantt .e-row.e-selectionbackground,
+.lu-syncfusion .e-calendar td.e-focused-date,
+.lu-syncfusion .e-calendar td.e-selected span,
+.lu-syncfusion .e-stepper .e-step-container:hover {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface)) !important;
+  box-shadow: 0 0 10px var(--glow) !important;
+}
+
+.lu-syncfusion .e-signature {
+  border: 1px solid var(--border) !important;
+  border-radius: 12px;
+}
+
+.lu-syncfusion .lu-signature-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+/* Gantt/TreeGrid advanced UX (toolbar, context menu, aggregates) */
+.lu-syncfusion .e-gantt .e-toolbar,
+.lu-syncfusion .e-gantt .e-toolbar-items,
+.lu-syncfusion .e-treegrid .e-toolbar,
+.lu-syncfusion .e-treegrid .e-toolbar-items,
+.e-gantt .e-contextmenu-wrapper,
+.e-treegrid .e-contextmenu-wrapper,
+.e-contextmenu-wrapper.e-gantt,
+.e-contextmenu-wrapper.e-treegrid {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-gantt .e-toolbar .e-toolbar-item .e-tbar-btn,
+.lu-syncfusion .e-treegrid .e-toolbar .e-toolbar-item .e-tbar-btn,
+.lu-syncfusion .e-gantt .e-toolbar .e-toolbar-item .e-tbar-btn .e-tbar-btn-text,
+.lu-syncfusion .e-treegrid .e-toolbar .e-toolbar-item .e-tbar-btn .e-tbar-btn-text {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .lu-treegrid-aggregates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface2) 86%, transparent);
+}
+
+.lu-syncfusion .lu-treegrid-aggregate-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: color-mix(in oklab, var(--surface) 90%, transparent);
+  color: var(--text2);
+}
+
+.lu-syncfusion .lu-treegrid-aggregate-chip strong {
+  color: var(--text);
+}
+
+.lu-syncfusion .e-gantt .e-chart-row:hover,
+.lu-syncfusion .e-gantt .e-row:hover,
+.lu-syncfusion .e-treegrid .e-row:hover {
+  box-shadow: inset 0 0 0 9999px color-mix(in oklab, var(--accent) 4%, transparent) !important;
+}
+
+.lu-syncfusion .e-treegrid .e-rowcell,
+.lu-syncfusion .e-treegrid .e-gridrowindex,
+.lu-syncfusion .e-treegrid .e-detailrowcollapse,
+.lu-syncfusion .e-treegrid .e-detailrowexpand {
+  height: auto !important;
+  line-height: 1.2 !important;
+  vertical-align: middle !important;
+}
+
+.lu-syncfusion .e-treegrid .e-rowcell {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+.lu-syncfusion .e-treegrid .e-treecolumn-container,
+.lu-syncfusion .e-treegrid .e-treecell {
+  align-items: center !important;
+}
+
+.lu-syncfusion .e-hscroll .e-scroll-nav,
+.lu-syncfusion .e-grid .e-hscroll .e-scroll-nav,
+.lu-syncfusion .e-treegrid .e-hscroll .e-scroll-nav,
+.lu-syncfusion .e-gantt .e-hscroll .e-scroll-nav {
+  background: color-mix(in oklab, var(--surface2) 90%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* Gantt alignment / timeline surface fixes */
+.lu-syncfusion .e-gantt .e-gantt-chart .e-timeline-header-container,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-timeline-header-table-container,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-header-cell-label,
+.lu-syncfusion .e-gantt .e-chart-root-container,
+.lu-syncfusion .e-gantt .e-chart-scroll-element,
+.lu-syncfusion .e-gantt .e-chart-scroll-container,
+.lu-syncfusion .e-gantt .e-chart-rows-container,
+.lu-syncfusion .e-gantt .e-content {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-gantt .e-gantt-chart .e-timeline-header-container,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-timeline-top-header-cell,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-timeline-header-cell-label,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-timeline-single-header-outer-div,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-weekend-header-cell {
+  background: color-mix(in oklab, var(--surface2) 90%, transparent) !important;
+  border-color: var(--border) !important;
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion .e-gantt .e-gantt-chart .e-chart-row,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-chart-row-cell,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-chart-row-border,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-grid-lines-header,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-grid-lines {
+  border-color: color-mix(in oklab, var(--border) 80%, transparent) !important;
+}
+
+.lu-syncfusion .e-gantt .e-treegrid .e-rowcell,
+.lu-syncfusion .e-gantt .e-grid .e-rowcell {
+  height: auto !important;
+  line-height: 1.2 !important;
+  vertical-align: middle !important;
+}
+
+.lu-syncfusion .e-gantt .e-gantt-chart .e-taskbar-main-container,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-parent-taskbar-inner-div,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-child-progress-resizer,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-child-taskbar,
+.lu-syncfusion .e-gantt .e-gantt-chart .e-parent-taskbar {
+  border-radius: 8px !important;
+}
+
+/* Final visual polish: Spreadsheet + Document/PDF + Calendar/DDT/Scheduler */
+.lu-syncfusion .e-spreadsheet {
+  display: block !important;
+  gap: 0 !important;
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab-header,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab-header .e-toolbar-items,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-content,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar-items,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar-left,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar-right,
+.lu-syncfusion .e-spreadsheet .e-main-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel {
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-content {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content .e-item,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content .e-toolbar {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-content .e-toolbar-items {
+  min-width: max-content !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-tbar-btn,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-btn {
+  background: color-mix(in oklab, var(--surface2) 82%, transparent) !important;
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item.e-active,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active .e-tbar-btn,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-active .e-btn,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-tab .e-tab-header .e-toolbar-item.e-template.e-active,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item.e-template.e-active {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface)) !important;
+  color: var(--text) !important;
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--border) 60%) !important;
+  box-shadow: 0 0 10px var(--glow) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-items,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-left,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-right {
+  min-height: 52px !important;
+  align-items: center !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel .e-input-group,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel .e-input,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel input,
+.lu-syncfusion .e-spreadsheet .e-formula-bar-panel textarea,
+.lu-syncfusion .e-spreadsheet .e-formula-bar {
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-main-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-panel,
+.lu-syncfusion .e-spreadsheet .e-sheet-content,
+.lu-syncfusion .e-spreadsheet .e-virtualable,
+.lu-syncfusion .e-spreadsheet .e-main-content {
+  min-height: 460px !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-icons,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-btn-icon,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item .e-tbar-btn-text,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar-item .e-icons,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar-item .e-tbar-btn-text {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay .e-tbar-btn,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-toolbar-item.e-overlay .e-btn,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar-item.e-overlay,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar-item.e-overlay .e-tbar-btn,
+.lu-syncfusion .e-spreadsheet .e-ribbon .e-toolbar-item.e-overlay .e-btn {
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+  color: var(--text2) !important;
+  border-color: var(--border) !important;
+  opacity: 0.7 !important;
+}
+
+.e-menu-parent,
+.e-menu-parent .e-ul,
+.e-menu-parent ul,
+.e-menu-parent .e-menu-item,
+.e-menu-parent .e-menu-item .e-menu-text,
+.e-dropdown-popup,
+.e-ribbon-popup,
+.e-ribbon-popup .e-content,
+.e-ribbon-popup .e-popup-content,
+.e-ribbon-popup .e-list-parent,
+.e-ribbon-popup .e-list-item,
+.e-spreadsheet .e-spreadsheet-contextmenu,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-ul,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item {
+  background: color-mix(in oklab, var(--surface2) 94%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.e-menu-parent .e-menu-item:hover,
+.e-menu-parent .e-menu-item.e-focused,
+.e-menu-parent .e-menu-item.e-selected,
+.e-dropdown-popup .e-item:hover,
+.e-dropdown-popup .e-item.e-focused,
+.e-dropdown-popup .e-list-item:hover,
+.e-dropdown-popup .e-list-item.e-focused,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item:hover,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item.e-focused,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item.e-selected {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface)) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-calendar .e-content span,
+.lu-syncfusion .e-calendar .e-content td span,
+.lu-syncfusion .e-calendar .e-content .e-day,
+.lu-syncfusion .e-calendar .e-header .e-title {
+  color: var(--text) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .e-calendar .e-content td.e-disabled span,
+.lu-syncfusion .e-calendar .e-content td.e-disabled .e-day {
+  color: var(--text2) !important;
+  opacity: 0.6 !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item:hover .lu-ddt-item {
+  background: color-mix(in oklab, var(--accent) 5%, var(--surface)) !important;
+  box-shadow: 0 0 6px color-mix(in oklab, var(--glow) 60%, transparent) !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item.e-active .lu-ddt-item,
+.e-popup.lu-ddt-popup .e-list-item.e-node-focus .lu-ddt-item,
+.e-popup.lu-ddt-popup .e-list-item[aria-selected='true'] .lu-ddt-item {
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface)) !important;
+  box-shadow: 0 0 8px color-mix(in oklab, var(--glow) 65%, transparent) !important;
+}
+
+.e-popup.lu-ddt-popup .e-list-item.e-has-child.e-active .lu-ddt-item,
+.e-popup.lu-ddt-popup .e-list-item.e-has-child.e-node-focus .lu-ddt-item,
+.e-popup.lu-ddt-popup .e-list-item.e-has-child[aria-selected='true'] .lu-ddt-item {
+  background: color-mix(in oklab, var(--accent) 4%, var(--surface)) !important;
+  box-shadow: 0 0 5px color-mix(in oklab, var(--glow) 45%, transparent) !important;
+}
+
+.lu-syncfusion .e-schedule .e-schedule-toolbar,
+.lu-syncfusion .e-schedule .e-toolbar,
+.lu-syncfusion .e-schedule .e-toolbar-items,
+.lu-syncfusion .e-schedule .e-toolbar-left,
+.lu-syncfusion .e-schedule .e-toolbar-right,
+.lu-syncfusion .e-schedule .e-date-header-wrap,
+.lu-syncfusion .e-schedule .e-date-header-wrap table,
+.lu-syncfusion .e-schedule .e-date-header-wrap table td,
+.lu-syncfusion .e-schedule .e-time-cells-wrap,
+.lu-syncfusion .e-schedule .e-time-cells-wrap table,
+.lu-syncfusion .e-schedule .e-time-cells-wrap table td,
+.lu-syncfusion .e-schedule .e-time-cells-wrap table td span,
+.lu-syncfusion .e-schedule .e-content-wrap,
+.lu-syncfusion .e-schedule .e-content-wrap table,
+.lu-syncfusion .e-schedule .e-content-wrap table td {
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+  color: var(--text) !important;
+  border-color: color-mix(in oklab, var(--border) 80%, transparent) !important;
+}
+
+.lu-syncfusion .e-schedule .e-date-header-wrap table td,
+.lu-syncfusion .e-schedule .e-time-cells-wrap table td,
+.lu-syncfusion .e-schedule .e-time-cells-wrap table td span {
+  color: var(--text2) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .e-documenteditor,
+.lu-syncfusion .e-documenteditor-container,
+.lu-syncfusion .e-documenteditor .e-de-ctn,
+.lu-syncfusion .e-documenteditor .e-de-tool-ctnr,
+.lu-syncfusion .e-documenteditor .e-de-pane,
+.lu-syncfusion .e-documenteditor .e-de-properties-pane,
+.lu-syncfusion .e-documenteditor .e-de-status-bar {
+  background: color-mix(in oklab, var(--surface2) 92%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .lu-doc,
+.lu-syncfusion .lu-doc .e-documenteditor-container,
+.lu-syncfusion .lu-doc .e-de-ctn {
+  min-height: 560px !important;
+}
+
+.lu-syncfusion .lu-pdf,
+.lu-syncfusion .lu-pdf-fallback,
+.lu-syncfusion .lu-pdf .e-pv-main-container,
+.lu-syncfusion .lu-pdf .e-pv-viewer-container {
+  min-height: 520px !important;
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+}
+
+.lu-syncfusion .lu-pdf-fallback .e-pv-fallback-embed {
+  min-height: 520px !important;
+}
+
+.lu-syncfusion .lu-pdf-fallback .e-pv-frame {
+  min-height: 440px !important;
+  background: color-mix(in oklab, var(--surface2) 88%, transparent) !important;
+}
+
+/* Final visual polish v2: Scheduler dialogs, Spreadsheet sheet-list popup, DocEditor property controls, Stepper */
+.e-schedule-dialog,
+.e-schedule-dialog .e-dlg-content,
+.e-schedule-dialog .e-dlg-header-content,
+.e-schedule-dialog .e-footer-content,
+.e-quick-popup-wrapper,
+.e-quick-popup-wrapper .e-dlg-content,
+.e-quick-popup-wrapper .e-dlg-header-content,
+.e-quick-popup-wrapper .e-footer-content {
+  background: color-mix(in oklab, var(--surface2) 94%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.e-schedule-dialog .e-input-group,
+.e-schedule-dialog .e-input-group.e-control-wrapper,
+.e-schedule-dialog .e-input,
+.e-schedule-dialog input,
+.e-schedule-dialog textarea,
+.e-schedule-dialog .e-dropdownlist,
+.e-schedule-dialog .e-ddl,
+.e-quick-popup-wrapper .e-input-group,
+.e-quick-popup-wrapper .e-input-group.e-control-wrapper,
+.e-quick-popup-wrapper .e-input,
+.e-quick-popup-wrapper input,
+.e-quick-popup-wrapper textarea {
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.e-schedule-dialog label,
+.e-schedule-dialog .e-textlabel,
+.e-quick-popup-wrapper label {
+  color: var(--text2) !important;
+}
+
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-sheet-list,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-sheets-list,
+.lu-syncfusion .e-spreadsheet .e-sheet-tab-panel .e-add-sheet-tab {
+  color: var(--text) !important;
+}
+
+.e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item,
+.e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item .e-tab-wrap,
+.e-spreadsheet .e-sheet-tab-panel .e-tab .e-tab-header .e-toolbar-item .e-text-wrap {
+  color: var(--text) !important;
+}
+
+.e-menu-parent.e-spreadsheet-contextmenu,
+.e-menu-parent.e-spreadsheet-contextmenu .e-ul,
+.e-menu-parent.e-spreadsheet-contextmenu .e-menu-item,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-parent,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-ul,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu li,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-text,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-caret,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-icon {
+  background: color-mix(in oklab, var(--surface2) 94%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu li:hover,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item:hover,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item.e-focused,
+.e-contextmenu-wrapper.lu-spreadsheet-contextmenu .e-menu-item.e-selected {
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface)) !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-input-group,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-input-group.e-control-wrapper,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-input,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane input,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane textarea,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-dropdownlist,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-ddl,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-btn,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-dropdown-btn {
+  background: color-mix(in oklab, var(--surface) 94%, transparent) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-input-group .e-input-group-icon,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane .e-icons,
+.lu-syncfusion .e-documenteditor .e-de-ctnr-pane label {
+  color: var(--text2) !important;
+  opacity: 1 !important;
+}
+
+.lu-syncfusion .e-stepper,
+.lu-syncfusion .e-stepper .e-step-container,
+.lu-syncfusion .e-stepper .e-step,
+.lu-syncfusion .e-stepper .e-step-indicator,
+.lu-syncfusion .e-stepper .e-step-label-container {
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+.lu-syncfusion .e-stepper .e-step-indicator {
+  background: color-mix(in oklab, var(--surface2) 90%, transparent) !important;
+  border-color: var(--border) !important;
+}
+
+.lu-syncfusion .e-stepper .e-step.e-active .e-step-indicator,
+.lu-syncfusion .e-stepper .e-step-container.e-active .e-step-indicator {
+  background: color-mix(in oklab, var(--accent) 16%, var(--surface)) !important;
+  box-shadow: 0 0 10px var(--glow) !important;
+}
+
+.lu-syncfusion .e-stepper .e-step-icon,
+.lu-syncfusion .e-stepper .e-step-label,
+.lu-syncfusion .e-stepper .e-step-text {
+  color: var(--text) !important;
+  opacity: 1 !important;
 }

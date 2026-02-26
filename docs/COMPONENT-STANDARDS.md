@@ -11,6 +11,17 @@
 - Componentes React deben depender de `@lumora/tokens` + `@lumora/styles`.
 - Cualquier estado visual (hover/active/disabled/focus) usa `var(--token)`.
 
+## Iconografia
+- Kinds estandar para explorer/componentes: `scene`, `group`, `folder`, `element`, `class`, `system`, `layer`, `unknown`.
+- Para `kind="element"` usar mapping por `ifcClass` (fallback a icono generico si la clase no esta mapeada).
+- Tamanos estandar: `xs=14px`, `sm=16px`, `md=18px`.
+- Clase base: `lu-icon` (stroke uniforme y `currentColor`).
+- Stroke global recomendado: `1.9`.
+- Icon buttons (toolbar/panel controls): hit area minima `32x32`.
+- Color default: `var(--text2)`.
+- En seleccion (explorer/lista): `var(--accent)` (`.lu-icon.is-selected`).
+- En disabled: `var(--muted)` con opacidad reducida (`.lu-icon.is-disabled`).
+
 ## Comportamiento base por componente
 - `Button/IconButton`: variantes neutral/accent + tamanos sm/md/lg.
 - `Input/SearchInput`: estados hover/focus tokenizados.

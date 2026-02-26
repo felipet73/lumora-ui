@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Panel, SidebarShell, TreeExplorer } from '@lumora/ui-react';
+import { Panel, SidebarShell, TreeExplorer, TypeIcon } from '@lumora/ui-react';
 import { makeTreeDataset, moveNodes } from './treeExplorerData';
-import { EyeOffIcon, EyeOpenIcon, LinkIcon, LockIcon, TypeIcon } from './treeExplorerIcons';
+import { EyeOffIcon, EyeOpenIcon, LinkIcon, LockIcon } from './treeExplorerIcons';
 
 export function TreeExplorerScenePanelStory() {
   const dataset = useMemo(() => makeTreeDataset(1200), []);
@@ -45,8 +45,9 @@ export function TreeExplorerScenePanelStory() {
             // Placeholder action hook for story interaction.
             console.log('item option', node.id, optionId);
           }}
-          onMoveNodes={(sourceIds, targetId) => {
-            const moved = moveNodes(nodesById, childrenById, [...rootIds], sourceIds, targetId);
+          canDrop={({ draggedIds, targetId }) => !draggedIds.includes(targetId)}
+          onMove={({ draggedIds, targetId, position }) => {
+            const moved = moveNodes(nodesById, childrenById, [...rootIds], draggedIds, targetId, position);
             setNodesById(moved.nodesById);
             setChildrenById(moved.childrenById);
             setRootIds(moved.rootIds);

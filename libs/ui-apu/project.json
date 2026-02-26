@@ -1,0 +1,37 @@
+{
+  "name": "ui-apu",
+  "projectType": "library",
+  "root": "libs/ui-apu",
+  "sourceRoot": "libs/ui-apu/src",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/ui-apu",
+        "command": "corepack pnpm run build"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/ui-apu",
+        "command": "corepack pnpm run lint"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/ui-apu",
+        "command": "corepack pnpm run typecheck"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/ui-apu",
+        "command": "corepack pnpm run test"
+      }
+    }
+  },
+  "tags": ["scope:ui-apu", "type:lib"]
+}

@@ -1,16 +1,16 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { TreeExplorer } from '@lumora/ui-react';
-import { makeTreeDataset } from './treeExplorerData';
-import { EyeOffIcon, EyeOpenIcon, LinkIcon, LockIcon, TypeIcon } from './treeExplorerIcons';
+import { TreeExplorer, TypeIcon } from '@lumora/ui-react';
+import { generateTreeData } from '@lumora/ui-react/devtools/mock-data';
+import { EyeOffIcon, EyeOpenIcon, LinkIcon, LockIcon } from './treeExplorerIcons';
 
 export function TreeExplorer50kStory() {
-  const dataset = useMemo(() => makeTreeDataset(50000), []);
+  const dataset = useMemo(() => generateTreeData(50000, 4, 777), []);
   const scenes = useMemo(
     () => dataset.rootIds.slice(0, 8).map((id) => dataset.nodesById[id]?.name ?? id),
     [dataset.nodesById, dataset.rootIds]
   );
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [expandedIds, setExpandedIds] = useState<string[]>(dataset.expandedIds);
+  const [expandedIds, setExpandedIds] = useState<string[]>(dataset.rootIds.slice(0, 4));
   const [scene, setScene] = useState(scenes[0] ?? 'Main Scene');
   const [lastSelectedMeasure, setLastSelectedMeasure] = useState<number | null>(null);
   const [lastExpandedMeasure, setLastExpandedMeasure] = useState<number | null>(null);
